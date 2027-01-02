@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="pm_supplier_vetpharma" model="res.partner">
+        <field name="name">Gujarat VetPharma Distributors</field>
+        <field name="is_company" eval="True" />
+        <field name="supplier_rank">1</field>
+        <field name="city">Vadodara</field>
+        <field name="state_id" ref="base.state_in_gj" />
+        <field name="country_id" ref="base.in" />
+        <field name="phone">+91 265 233 4455</field>
+        <field name="email">orders@gujaratvetpharma.example.com</field>
+    </record>
+
+    <!-- Sample batches with expiry dates relative to today -->
+    <record id="pm_lot_amox_1" model="stock.lot">
+        <field name="name">AMX-2027-01</field>
+        <field name="product_id" model="product.product" search="[('product_tmpl_id', '=', ref('med_amoxicillin'))]" />
+        <field name="expiration_date" eval="DateTime.today() + relativedelta(days=18)" />
+    </record>
+    <record id="pm_lot_rabies_1" model="stock.lot">
+        <field name="name">RAB-2027-09</field>
+        <field name="product_id" model="product.product" search="[('product_tmpl_id', '=', ref('med_rabies_vaccine'))]" />
+        <field name="expiration_date" eval="DateTime.today() + relativedelta(days=180)" />
+    </record>
+    <record id="pm_lot_dewormer_1" model="stock.lot">
+        <field name="name">DRT-2026-88</field>
+        <field name="product_id" model="product.product" search="[('product_tmpl_id', '=', ref('med_dewormer'))]" />
+        <field name="expiration_date" eval="DateTime.today() + relativedelta(days=240)" />
+    </record>
+    <record id="pm_lot_eardrops_1" model="stock.lot">
+        <field name="name">OTI-2027-02</field>
+        <field name="product_id" model="product.product" search="[('product_tmpl_id', '=', ref('med_ear_drops'))]" />
+        <field name="expiration_date" eval="DateTime.today() - relativedelta(days=5)" />
+    </record>
+    <record id="pm_lot_vitamin_1" model="stock.lot">
+        <field name="name">VIT-2027-14</field>
+        <field name="product_id" model="product.product" search="[('product_tmpl_id', '=', ref('med_multivitamin'))]" />
+        <field name="expiration_date" eval="DateTime.today() + relativedelta(days=300)" />
+    </record>
+</odoo>

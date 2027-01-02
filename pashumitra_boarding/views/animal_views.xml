@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_animal_form_boarding" model="ir.ui.view">
+        <field name="name">animal.form.pashumitra.boarding</field>
+        <field name="model">animal</field>
+        <field name="inherit_id" ref="pashumitra_core.view_animal_form_pashumitra" />
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button
+                    name="action_view_boarding"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-home"
+                >
+                    <field name="boarding_count" widget="statinfo" string="Boarding" />
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

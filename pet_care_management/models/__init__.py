@@ -1,0 +1,18 @@
+from . import (
+    animal,
+    animal_configuration,
+    calendar_event,
+    mail_activity,
+    pet_appointment_service,
+    pet_vaccination,
+    product_template,
+    res_company,
+    res_config_settings,
+    res_partner,
+    resource_booking,
+    resource_booking_combination,
+    resource_booking_sale,
+    resource_booking_type,
+    sale_order,
+    sale_order_booking_confirm,
+)

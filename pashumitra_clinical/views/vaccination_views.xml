@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_pet_vaccination_list_clinical" model="ir.ui.view">
+        <field name="name">pet.vaccination.list.clinical</field>
+        <field name="model">pet.vaccination</field>
+        <field name="arch" type="xml">
+            <list
+                string="Vaccinations &amp; Due Alerts"
+                decoration-danger="due_status == 'overdue'"
+                decoration-warning="due_status == 'due_soon'"
+            >
+                <field name="pet_id" />
+                <field name="type_id" />
+                <field name="date" />
+                <field name="next_due_date" />
+                <field name="doctor_id" />
+                <field name="batch_number" optional="show" />
+                <field
+                    name="due_status"
+                    widget="badge"
+                    decoration-danger="due_status == 'overdue'"
+                    decoration-warning="due_status == 'due_soon'"
+                    decoration-success="due_status == 'up_to_date'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pet_vaccination_search_clinical" model="ir.ui.view">
+        <field name="name">pet.vaccination.search.clinical</field>
+        <field name="model">pet.vaccination</field>
+        <field name="arch" type="xml">
+            <search string="Vaccinations">
+                <field name="pet_id" />
+                <field name="type_id" />
+                <field name="batch_number" />
+                <filter name="overdue" string="Overdue" domain="[('due_status', '=', 'overdue')]" />
+                <filter name="due_soon" string="Due Soon" domain="[('due_status', '=', 'due_soon')]" />
+            </search>
+        </field>
+    </record>
+</odoo>

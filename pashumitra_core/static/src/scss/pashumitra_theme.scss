@@ -1,0 +1,213 @@
+// =============================================================================
+// PashuMitra Premium Veterinary Clinic Theme
+// Warm Ivory (#FAF6F0) · Peach (#F6D6C2 / #FFE8D6) · Coral (#E06D53 / #D95F43)
+// Clean White Cards (#FFFFFF) · Charcoal Ink (#2C2420)
+// =============================================================================
+
+:root {
+    --pm-ivory: #faf6f0;
+    --pm-ivory-deep: #f2ebe0;
+    --pm-white: #ffffff;
+    --pm-peach: #f6d6c2;
+    --pm-peach-soft: #fff2e8;
+    --pm-coral: #e06d53;
+    --pm-coral-dark: #c75339;
+    --pm-ink: #2c2420;
+    --pm-muted: #6e5f57;
+    --pm-border: #eadfd3;
+    --pm-success: #2f7d5b;
+    --pm-success-bg: #e6f4ee;
+    --pm-warning: #b76e16;
+    --pm-warning-bg: #fff4e0;
+    --pm-danger: #b9382c;
+    --pm-danger-bg: #fdebe9;
+    --pm-info: #2e678c;
+    --pm-info-bg: #e8f2f8;
+    --pm-radius: 14px;
+    --pm-radius-sm: 8px;
+    --pm-shadow: 0 4px 18px rgba(44, 36, 32, 0.06);
+    --pm-shadow-hover: 0 8px 26px rgba(44, 36, 32, 0.1);
+}
+
+// Base canvas & typography
+.o_web_client {
+    background-color: var(--pm-ivory);
+    color: var(--pm-ink);
+    font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+// Top navigation bar
+.o_main_navbar {
+    background: linear-gradient(90deg, #2c2420 0%, #3a2e28 100%) !important;
+    border-bottom: 2px solid var(--pm-coral) !important;
+    box-shadow: 0 2px 10px rgba(44, 36, 32, 0.15);
+
+    .o_menu_brand {
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: #fff6ee !important;
+    }
+
+    .o_nav_entry,
+    .dropdown-toggle {
+        color: #f3e9df !important;
+        border-radius: 8px;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &:hover,
+        &:focus {
+            background-color: rgba(224, 109, 83, 0.22) !important;
+            color: #ffffff !important;
+        }
+    }
+}
+
+// Control panel
+.o_control_panel {
+    background-color: var(--pm-white) !important;
+    border-bottom: 1px solid var(--pm-border) !important;
+    padding-top: 12px;
+    padding-bottom: 12px;
+
+    .o_breadcrumb .active {
+        color: var(--pm-ink);
+        font-weight: 700;
+    }
+}
+
+// Form sheets as elevated white cards
+.o_form_view {
+    .o_form_sheet_bg {
+        background-color: var(--pm-ivory) !important;
+        padding: 18px 20px;
+    }
+
+    .o_form_sheet {
+        background-color: var(--pm-white) !important;
+        border: 1px solid var(--pm-border) !important;
+        border-radius: var(--pm-radius) !important;
+        box-shadow: var(--pm-shadow) !important;
+        padding: 24px 28px !important;
+    }
+
+    .o_form_statusbar {
+        background-color: var(--pm-white) !important;
+        border-bottom: 1px solid var(--pm-border) !important;
+    }
+
+    .o_horizontal_separator {
+        color: var(--pm-coral-dark) !important;
+        border-bottom: 1px solid var(--pm-peach) !important;
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+    }
+}
+
+// Primary & secondary buttons
+.btn-primary,
+.o_form_button_save {
+    background-color: var(--pm-coral) !important;
+    border-color: var(--pm-coral) !important;
+    border-radius: var(--pm-radius-sm);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(217, 95, 67, 0.22);
+    transition: background-color 0.15s ease, transform 0.12s ease;
+
+    &:hover,
+    &:focus {
+        background-color: var(--pm-coral-dark) !important;
+        border-color: var(--pm-coral-dark) !important;
+        transform: translateY(-1px);
+    }
+}
+
+.btn-outline-primary {
+    color: var(--pm-coral-dark) !important;
+    border-color: var(--pm-coral) !important;
+    border-radius: var(--pm-radius-sm);
+
+    &:hover {
+        background-color: var(--pm-peach-soft) !important;
+    }
+}
+
+// List views
+.o_list_view {
+    background-color: var(--pm-ivory);
+    padding: 12px 16px;
+
+    .o_list_renderer {
+        background-color: var(--pm-white);
+        border: 1px solid var(--pm-border);
+        border-radius: var(--pm-radius);
+        box-shadow: var(--pm-shadow);
+        overflow: hidden;
+    }
+
+    .o_list_table thead th {
+        background-color: var(--pm-peach-soft) !important;
+        color: var(--pm-ink) !important;
+        font-weight: 700;
+        border-bottom: 1px solid var(--pm-peach) !important;
+    }
+
+    .o_list_table tbody tr.o_data_row:hover {
+        background-color: #fff9f4 !important;
+    }
+}
+
+// Kanban cards
+.o_kanban_view {
+    background-color: var(--pm-ivory) !important;
+
+    .o_kanban_record {
+        border-radius: var(--pm-radius) !important;
+        border: 1px solid var(--pm-border) !important;
+        background-color: var(--pm-white) !important;
+        box-shadow: var(--pm-shadow) !important;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--pm-shadow-hover) !important;
+            border-color: var(--pm-peach) !important;
+        }
+    }
+}
+
+// Alert banner on pet forms
+.pm-alert-banner {
+    border-radius: var(--pm-radius-sm);
+    border: 1px solid #f2c0ba;
+    background-color: var(--pm-danger-bg);
+    color: var(--pm-danger);
+    font-weight: 500;
+}
+
+// Stat buttons
+.oe_button_box .oe_stat_button {
+    border-color: var(--pm-border) !important;
+
+    .o_button_icon {
+        color: var(--pm-coral) !important;
+    }
+
+    &:hover {
+        background-color: var(--pm-peach-soft) !important;
+    }
+}
+
+// Notebook tabs
+.nav-tabs .nav-link.active {
+    color: var(--pm-coral-dark) !important;
+    border-bottom: 2px solid var(--pm-coral) !important;
+    font-weight: 700;
+}
+
+// Soft rounded badges
+.badge {
+    border-radius: 999px;
+    font-weight: 600;
+    padding: 0.35em 0.7em;
+}

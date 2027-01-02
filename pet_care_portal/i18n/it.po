@@ -1,0 +1,1040 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pet_care_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 16:51+0000\n"
+"PO-Revision-Date: 2026-12-25 16:51+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "<span class=\"text-muted\">Not recorded</span>"
+msgstr "<span class=\"text-muted\">Non registrato</span>"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_animal__activity_ids
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Age"
+msgstr "Età"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_animal__allergies
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Allergies"
+msgstr "Allergie"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "Anyone who is free"
+msgstr "Chiunque sia libero"
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_resource_booking
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Appointment"
+msgstr "Appuntamento"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__booking_activity_ids
+msgid "Appointment Activities"
+msgstr "Attività dell'appuntamento"
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_resource_booking_type
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_to_change
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_pet_and_type
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Appointment Type"
+msgstr "Tipo di appuntamento"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointments
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home_appointments
+msgid "Appointments"
+msgstr "Appuntamenti"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking_type__bookable_online
+msgid "Bookable Online"
+msgstr "Prenotabile online"
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_resource_booking_combination
+msgid "Bookable resource combinations"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Breed"
+msgstr "Razza"
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_calendar_attendee
+msgid "Calendar Attendee Information"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_calendar_event
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__meeting_id
+msgid "Calendar Event"
+msgstr "Evento in calendario"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_changes
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_cancel_appointment
+msgid "Cancel Appointment"
+msgstr "Annulla l'appuntamento"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home
+msgid "Choose a time that suits you"
+msgstr "Scegli l'orario che preferisci"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "Choose another pet or type"
+msgstr "Scegli un altro animale o tipo"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
+msgid "Coming Appointments"
+msgstr "Prossimi appuntamenti"
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Date"
+msgstr "Data"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_to_change
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Date and Time"
+msgstr "Data e ora"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__description
+msgid "Description"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_cancel_appointment
+msgid "Do you want to cancel this appointment?"
+msgstr "Vuoi annullare questo appuntamento?"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_to_change
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Doctor or Groomer"
+msgstr "Veterinario o toelettatore"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Duration"
+msgstr "Durata"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_week_links
+msgid "Earlier"
+msgstr "Prima"
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
+msgid "How Far Ahead"
+msgstr "Con quanto anticipo"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
+msgid "How many coming online appointments a pet owner can have"
+msgstr "Quanti prossimi appuntamenti online può avere un proprietario"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_move_appointment
+msgid "If they are not free at the new time, someone else will take the appointment."
+msgstr "Se non è libero al nuovo orario, l'appuntamento passa a qualcun altro."
+
+#. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking.py:0
+msgid "It is too late to move or cancel this appointment online. Please call us."
+msgstr "È troppo tardi per spostare o annullare questo appuntamento online. Chiamaci."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_cancel_appointment
+msgid "Keep Appointment"
+msgstr "Mantieni l'appuntamento"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_week_links
+msgid "Later"
+msgstr "Dopo"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__name
+msgid "Leave empty to name it after the pet, owner and type."
+msgstr "Lasciare vuoto per usare il nome dell'animale, il proprietario e il tipo."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
+msgid "Limit per Owner"
+msgstr "Limite per proprietario"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Location"
+msgstr "Luogo"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
+msgid "Log in"
+msgstr "Accedi"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "Make Appointment"
+msgstr "Conferma l'appuntamento"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_make_appointment
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home
+msgid "Make an Appointment"
+msgstr "Prendi un appuntamento"
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_mail_message
+msgid "Message"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_animal__message_ids
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__message_ids
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Messages"
+msgstr "Messaggi"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_animal__microchip_number
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Microchip Number"
+msgstr "Numero di microchip"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_changes
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_move_appointment
+msgid "Move Appointment"
+msgstr "Sposta l'appuntamento"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Neutered"
+msgstr "Sterilizzato"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_move_appointment
+msgid "New Date and Time"
+msgstr "Nuova data e ora"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Next Due Date"
+msgstr "Prossima scadenza"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "No"
+msgstr "No"
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_pet_care_no_owner_forms
+msgid "No Forms for Pet Owners"
+msgstr "Nessun modulo per i proprietari"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_time
+msgid "No time chosen yet"
+msgstr "Orario non ancora scelto"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Not recorded"
+msgstr "Non registrato"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "Note (optional)"
+msgstr "Nota (facoltativa)"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__owner_note
+msgid "Note from the Owner"
+msgstr "Nota del proprietario"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__is_online
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.resource_booking_view_search
+msgid "Online Appointment"
+msgstr "Appuntamento online"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_res_company__online_appointment_limit
+#: model:ir.model.fields,field_description:pet_care_portal.field_res_config_settings__online_appointment_limit
+msgid "Online Appointment Limit"
+msgstr "Limite di appuntamenti online"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.resource_booking_view_search
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
+msgid "Online Appointments"
+msgstr "Appuntamenti online"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_res_company__online_days_ahead
+#: model:ir.model.fields,field_description:pet_care_portal.field_res_config_settings__online_days_ahead
+msgid "Online Days Ahead"
+msgstr "Giorni di anticipo online"
+
+#. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/no_owner_forms.py:0
+msgid "Only staff can use this form."
+msgstr "Solo il personale può usare questo modulo."
+
+#. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking.py:0
+msgid "Only the owner of the pet can do this online."
+msgstr "Solo il proprietario dell'animale può farlo online."
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__sale_order_id
+msgid "Order Reference"
+msgstr "Riferimento ordine"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__user_id
+msgid "Organizer"
+msgstr "Organizzatore"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__partner_ids
+msgid "Owner"
+msgstr "Proprietario"
+
+#. module: pet_care_portal
+#: model:ir.model.constraint,message:pet_care_portal.constraint_res_company_online_appointment_limit_positive
+msgid "Owners must be able to have at least one coming online appointment."
+msgstr "I proprietari devono poter avere almeno un prossimo appuntamento online."
+
+#. module: pet_care_portal
+#: model:ir.model.constraint,message:pet_care_portal.constraint_res_company_online_days_ahead_positive
+msgid "Owners must be able to make online appointments at least one day ahead."
+msgstr "I proprietari devono poter prendere appuntamenti online con almeno un giorno di anticipo."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
+msgid "Past Appointments"
+msgstr "Appuntamenti passati"
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_animal
+#: model:ir.model.fields,field_description:pet_care_portal.field_pet_vaccination__pet_id
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_to_change
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_pet_and_type
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Pet"
+msgstr "Animale"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking_type__bookable_online
+msgid "Pet owners can make appointments of this type themselves, online."
+msgstr "I proprietari possono prendere da soli, online, gli appuntamenti di questo tipo."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pets
+msgid "Pets"
+msgstr "Animali"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Please Note"
+msgstr "Da sapere"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_make_appointment
+msgid "Please call us to make an appointment."
+msgstr "Chiamaci per prendere un appuntamento."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Quantity"
+msgstr "Quantità"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__partner_id
+msgid "Requester"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__sale_order_line_id
+msgid "Sale order line"
+msgstr "Riga ordine di vendita"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__sale_order_state
+msgid "Sale order state"
+msgstr "Stato ordine di vendita"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__sale_order_id
+msgid "Sales order of this appointment."
+msgstr "Ordine di vendita di questo appuntamento."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home_appointments
+msgid "See when to come and what was done"
+msgstr "Scopri quando venire e cosa è stato fatto"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home
+msgid "See your pets and their vaccinations"
+msgstr "Vedi i tuoi animali e le loro vaccinazioni"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Service"
+msgstr "Prestazione"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Services Performed"
+msgstr "Prestazioni eseguite"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Sex"
+msgstr "Sesso"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_pet_and_type
+msgid "Show Free Times"
+msgstr "Mostra gli orari liberi"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Species"
+msgstr "Specie"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Status"
+msgstr "Stato"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__sale_order_state
+msgid "Status of the sales order."
+msgstr "Stato dell'ordine di vendita."
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__categ_ids
+msgid "Tags"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "Tell us why you come, so that we can prepare."
+msgstr "Scrivici il motivo della visita, così possiamo prepararci."
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__is_online
+msgid "The owner made this appointment themselves, online."
+msgstr "Il proprietario ha preso questo appuntamento da solo, online."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
+msgid "There are no coming appointments."
+msgstr "Non ci sono prossimi appuntamenti."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "There are no free times. Choose someone else, or call us."
+msgstr "Non ci sono orari liberi. Scegli un'altra persona o chiamaci."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_move_appointment
+msgid "There are no free times. Please call us to move this appointment."
+msgstr "Non ci sono orari liberi. Chiamaci per spostare questo appuntamento."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
+msgid "There are no past appointments."
+msgstr "Non ci sono appuntamenti passati."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pets
+msgid "There are no pets in your account."
+msgstr "Non ci sono animali nel tuo account."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_make_appointment
+msgid ""
+"There are no pets in your account. Please call us to make an appointment."
+msgstr "Non ci sono animali nel tuo account. Chiamaci per prendere un appuntamento."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "There are no services on record."
+msgstr "Nessuna prestazione registrata."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "There are no vaccinations on record."
+msgstr "Non ci sono vaccinazioni registrate."
+
+#. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking.py:0
+msgid "This appointment cannot be moved or canceled any more."
+msgstr "Questo appuntamento non può più essere spostato o annullato."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
+msgid "This appointment does not belong to your account."
+msgstr "Questo appuntamento non appartiene al tuo account."
+
+#. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking.py:0
+msgid "This choice is not possible. Please choose again."
+msgstr "Questa scelta non è possibile. Scegli di nuovo."
+
+#. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking_type.py:0
+msgid "This time is not free any more. Please choose another one."
+msgstr "Questo orario non è più libero. Scegline un altro."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_week_links
+msgid "Time zone:"
+msgstr "Fuso orario:"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
+msgid "Until when pet owners can make an appointment online"
+msgstr "Fino a quando i proprietari possono prendere un appuntamento online"
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_pet_vaccination
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Vaccination"
+msgstr "Vaccinazione"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_animal__vaccination_ids
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Vaccinations"
+msgstr "Vaccinazioni"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Visit Outcome"
+msgstr "Esito della visita"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_animal__website_message_ids
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__website_message_ids
+msgid "Website Messages"
+msgstr "Messaggi sito web"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_animal__website_message_ids
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__website_message_ids
+msgid "Website communication history"
+msgstr "Cronologia comunicazioni sito web"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Weight"
+msgstr "Peso"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__owner_note
+msgid "What the owner wrote when they made this appointment online."
+msgstr "Che cosa ha scritto il proprietario quando ha preso questo appuntamento online."
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__meeting_id
+msgid "Where this appointment is in the calendar."
+msgstr "Dove si trova questo appuntamento nel calendario."
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__partner_ids
+msgid "Who is responsible for the pet and is reminded of the appointment."
+msgstr "Chi è responsabile dell'animale e riceve il promemoria dell'appuntamento."
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__user_id
+msgid "Who made this appointment. Emails to the owner are sent in their name."
+msgstr "Chi ha fissato questo appuntamento. Le e-mail al proprietario sono inviate a suo nome."
+
+#. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking.py:0
+msgid "Write your message on the page of the appointment."
+msgstr "Scrivi il messaggio nella pagina dell'appuntamento."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Yes"
+msgstr "Sì"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_changes
+msgid "You can move or cancel this appointment until"
+msgstr "Puoi spostare o annullare questo appuntamento fino al"
+
+#. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking_type.py:0
+msgid "You have reached the limit of coming online appointments, which is %s. Please call us to make another one."
+msgstr "Hai raggiunto il limite di prossimi appuntamenti online, che è %s. Chiamaci per prenderne un altro."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Your appointment is canceled."
+msgstr "Il tuo appuntamento è annullato."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Your appointment is confirmed."
+msgstr "Il tuo appuntamento è confermato."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Your appointment was moved."
+msgstr "Il tuo appuntamento è stato spostato."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
+msgid "coming online appointments"
+msgstr "prossimi appuntamenti online"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
+msgid "days ahead"
+msgstr "giorni di anticipo"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "kg"
+msgstr "kg"
+
+#. module: pet_care_portal
+#: model:mail.template,body_html:pet_care_portal.mail_template_online_canceled_staff
+msgid ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p><t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t> canceled an appointment online.</p>\n"
+"    <ul>\n"
+"        <li>Pet: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Appointment type: <strong t-out=\"object.type_id.name or ''\">Check-up</strong></li>\n"
+"        <li>Date and time: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Thursday 10 January 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"staff\">With: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"    </ul>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}/mail/view?model=resource.booking&amp;res_id={{ object.id }}\">View the appointment</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p><t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t> ha annullato un appuntamento online.</p>\n"
+"    <ul>\n"
+"        <li>Animale: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Tipo di appuntamento: <strong t-out=\"object.type_id.name or ''\">Visita di controllo</strong></li>\n"
+"        <li>Data e ora: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">giovedì 10 gennaio 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"staff\">Con: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"    </ul>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}/mail/view?model=resource.booking&amp;res_id={{ object.id }}\">Vedi l'appuntamento</a></p>\n"
+"</div>\n"
+"        "
+
+#. module: pet_care_portal
+#: model:mail.template,body_html:pet_care_portal.mail_template_online_made_staff
+msgid ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p><t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t> made an appointment online.</p>\n"
+"    <ul>\n"
+"        <li>Pet: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Appointment type: <strong t-out=\"object.type_id.name or ''\">Check-up</strong></li>\n"
+"        <li>Date and time: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Thursday 10 January 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"staff\">With: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"    </ul>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}/mail/view?model=resource.booking&amp;res_id={{ object.id }}\">View the appointment</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p><t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t> ha preso un appuntamento online.</p>\n"
+"    <ul>\n"
+"        <li>Animale: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Tipo di appuntamento: <strong t-out=\"object.type_id.name or ''\">Visita di controllo</strong></li>\n"
+"        <li>Data e ora: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">giovedì 10 gennaio 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"staff\">Con: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"    </ul>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}/mail/view?model=resource.booking&amp;res_id={{ object.id }}\">Vedi l'appuntamento</a></p>\n"
+"</div>\n"
+"        "
+
+#. module: pet_care_portal
+#: model:mail.template,body_html:pet_care_portal.mail_template_online_moved_staff
+msgid ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p><t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t> moved an appointment online.</p>\n"
+"    <p t-if=\"ctx.get('previous_staff_names')\">It is now with <strong><t t-out=\"staff\">Giulia Bianchi</t></strong> instead of <t t-out=\"ctx['previous_staff_names']\">Marco Verdi</t>.</p>\n"
+"    <ul>\n"
+"        <li>Pet: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Appointment type: <strong t-out=\"object.type_id.name or ''\">Check-up</strong></li>\n"
+"        <li>Date and time: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Thursday 10 January 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"ctx.get('previous_start')\">Before: <t t-out=\"format_datetime(ctx['previous_start'], tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Wednesday 9 January 2030, 10:00</t></li>\n"
+"        <li t-if=\"staff\">With: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"    </ul>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}/mail/view?model=resource.booking&amp;res_id={{ object.id }}\">View the appointment</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p><t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t> ha spostato un appuntamento online.</p>\n"
+"    <p t-if=\"ctx.get('previous_staff_names')\">Ora è con <strong><t t-out=\"staff\">Giulia Bianchi</t></strong> invece che con <t t-out=\"ctx['previous_staff_names']\">Marco Verdi</t>.</p>\n"
+"    <ul>\n"
+"        <li>Animale: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Tipo di appuntamento: <strong t-out=\"object.type_id.name or ''\">Visita di controllo</strong></li>\n"
+"        <li>Data e ora: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">giovedì 10 gennaio 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"ctx.get('previous_start')\">Prima: <t t-out=\"format_datetime(ctx['previous_start'], tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">mercoledì 9 gennaio 2030, 10:00</t></li>\n"
+"        <li t-if=\"staff\">Con: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"    </ul>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}/mail/view?model=resource.booking&amp;res_id={{ object.id }}\">Vedi l'appuntamento</a></p>\n"
+"</div>\n"
+"        "
+
+#. module: pet_care_portal
+#: model:mail.template,body_html:pet_care_portal.mail_template_online_canceled_owner
+msgid ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p>Hello <t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t>,</p>\n"
+"    <p>Your appointment is canceled.</p>\n"
+"    <ul>\n"
+"        <li>Pet: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Appointment type: <strong t-out=\"object.type_id.name or ''\">Check-up</strong></li>\n"
+"        <li>Date and time: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Thursday 10 January 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"staff\">With: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"    </ul>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}{{ object.access_url }}\">View the appointment</a></p>\n"
+"    <p t-out=\"(object.type_id.company_id or user.company_id).name or ''\">Pet Care</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p>Ciao <t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t>,</p>\n"
+"    <p>Il tuo appuntamento è annullato.</p>\n"
+"    <ul>\n"
+"        <li>Animale: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Tipo di appuntamento: <strong t-out=\"object.type_id.name or ''\">Visita di controllo</strong></li>\n"
+"        <li>Data e ora: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">giovedì 10 gennaio 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"staff\">Con: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"    </ul>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}{{ object.access_url }}\">Vedi l'appuntamento</a></p>\n"
+"    <p t-out=\"(object.type_id.company_id or user.company_id).name or ''\">Pet Care</p>\n"
+"</div>\n"
+"        "
+
+#. module: pet_care_portal
+#: model:mail.template,body_html:pet_care_portal.mail_template_online_made_owner
+msgid ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p>Hello <t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t>,</p>\n"
+"    <p>Your appointment is confirmed.</p>\n"
+"    <ul>\n"
+"        <li>Pet: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Appointment type: <strong t-out=\"object.type_id.name or ''\">Check-up</strong></li>\n"
+"        <li>Date and time: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Thursday 10 January 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"staff\">With: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"        <li t-if=\"object.location\">Where: <t t-out=\"object.location\">Via Roma 1</t></li>\n"
+"    </ul>\n"
+"    <p t-if=\"object.requester_advice\" t-out=\"object.requester_advice\"/>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}{{ object.get_portal_url() }}\">View the appointment</a></p>\n"
+"    <p t-out=\"(object.type_id.company_id or user.company_id).name or ''\">Pet Care</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p>Ciao <t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t>,</p>\n"
+"    <p>Il tuo appuntamento è confermato.</p>\n"
+"    <ul>\n"
+"        <li>Animale: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Tipo di appuntamento: <strong t-out=\"object.type_id.name or ''\">Visita di controllo</strong></li>\n"
+"        <li>Data e ora: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">giovedì 10 gennaio 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"staff\">Con: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"        <li t-if=\"object.location\">Dove: <t t-out=\"object.location\">Via Roma 1</t></li>\n"
+"    </ul>\n"
+"    <p t-if=\"object.requester_advice\" t-out=\"object.requester_advice\"/>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}{{ object.get_portal_url() }}\">Vedi l'appuntamento</a></p>\n"
+"    <p t-out=\"(object.type_id.company_id or user.company_id).name or ''\">Pet Care</p>\n"
+"</div>\n"
+"        "
+
+#. module: pet_care_portal
+#: model:mail.template,body_html:pet_care_portal.mail_template_online_moved_owner
+msgid ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p>Hello <t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t>,</p>\n"
+"    <p>Your appointment was moved.</p>\n"
+"    <p t-if=\"ctx.get('previous_staff_names')\">It is now with <strong><t t-out=\"staff\">Giulia Bianchi</t></strong> instead of <t t-out=\"ctx['previous_staff_names']\">Marco Verdi</t>.</p>\n"
+"    <ul>\n"
+"        <li>Pet: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Appointment type: <strong t-out=\"object.type_id.name or ''\">Check-up</strong></li>\n"
+"        <li>Date and time: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Thursday 10 January 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"ctx.get('previous_start')\">Before: <t t-out=\"format_datetime(ctx['previous_start'], tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Wednesday 9 January 2030, 10:00</t></li>\n"
+"        <li t-if=\"staff\">With: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"        <li t-if=\"object.location\">Where: <t t-out=\"object.location\">Via Roma 1</t></li>\n"
+"    </ul>\n"
+"    <p t-if=\"object.requester_advice\" t-out=\"object.requester_advice\"/>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}{{ object.get_portal_url() }}\">View the appointment</a></p>\n"
+"    <p t-out=\"(object.type_id.company_id or user.company_id).name or ''\">Pet Care</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p>Ciao <t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t>,</p>\n"
+"    <p>Il tuo appuntamento è stato spostato.</p>\n"
+"    <p t-if=\"ctx.get('previous_staff_names')\">Ora è con <strong><t t-out=\"staff\">Giulia Bianchi</t></strong> invece che con <t t-out=\"ctx['previous_staff_names']\">Marco Verdi</t>.</p>\n"
+"    <ul>\n"
+"        <li>Animale: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Tipo di appuntamento: <strong t-out=\"object.type_id.name or ''\">Visita di controllo</strong></li>\n"
+"        <li>Data e ora: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">giovedì 10 gennaio 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"ctx.get('previous_start')\">Prima: <t t-out=\"format_datetime(ctx['previous_start'], tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">mercoledì 9 gennaio 2030, 10:00</t></li>\n"
+"        <li t-if=\"staff\">Con: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"        <li t-if=\"object.location\">Dove: <t t-out=\"object.location\">Via Roma 1</t></li>\n"
+"    </ul>\n"
+"    <p t-if=\"object.requester_advice\" t-out=\"object.requester_advice\"/>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}{{ object.get_portal_url() }}\">Vedi l'appuntamento</a></p>\n"
+"    <p t-out=\"(object.type_id.company_id or user.company_id).name or ''\">Pet Care</p>\n"
+"</div>\n"
+"        "
+
+#. module: pet_care_portal
+#: model:mail.template,name:pet_care_portal.mail_template_online_canceled_staff
+msgid "Appointments: Canceled Online, to the Doctor or Groomer"
+msgstr "Appuntamenti: annullato online, al veterinario o toelettatore"
+
+#. module: pet_care_portal
+#: model:mail.template,name:pet_care_portal.mail_template_online_canceled_owner
+msgid "Appointments: Canceled Online, to the Owner"
+msgstr "Appuntamenti: annullato online, al proprietario"
+
+#. module: pet_care_portal
+#: model:mail.template,name:pet_care_portal.mail_template_online_made_staff
+msgid "Appointments: Made Online, to the Doctor or Groomer"
+msgstr "Appuntamenti: preso online, al veterinario o toelettatore"
+
+#. module: pet_care_portal
+#: model:mail.template,name:pet_care_portal.mail_template_online_made_owner
+msgid "Appointments: Made Online, to the Owner"
+msgstr "Appuntamenti: preso online, al proprietario"
+
+#. module: pet_care_portal
+#: model:mail.template,name:pet_care_portal.mail_template_online_moved_staff
+msgid "Appointments: Moved Online, to the Doctor or Groomer"
+msgstr "Appuntamenti: spostato online, al veterinario o toelettatore"
+
+#. module: pet_care_portal
+#: model:mail.template,name:pet_care_portal.mail_template_online_moved_owner
+msgid "Appointments: Moved Online, to the Owner"
+msgstr "Appuntamenti: spostato online, al proprietario"
+
+#. module: pet_care_portal
+#: model:mail.template,description:pet_care_portal.mail_template_online_canceled_staff
+msgid ""
+"Sent to the doctor or groomer when a pet owner canceled an appointment "
+"online"
+msgstr ""
+"Inviato al veterinario o toelettatore quando un proprietario ha annullato un"
+" appuntamento online"
+
+#. module: pet_care_portal
+#: model:mail.template,description:pet_care_portal.mail_template_online_made_staff
+msgid ""
+"Sent to the doctor or groomer when a pet owner made an appointment online"
+msgstr ""
+"Inviato al veterinario o toelettatore quando un proprietario ha preso un "
+"appuntamento online"
+
+#. module: pet_care_portal
+#: model:mail.template,description:pet_care_portal.mail_template_online_moved_staff
+msgid ""
+"Sent to the doctor or groomer when a pet owner moved an appointment online, "
+"also to the one who had it before"
+msgstr ""
+"Inviato al veterinario o toelettatore quando un proprietario ha spostato un "
+"appuntamento online, anche a chi lo aveva prima"
+
+#. module: pet_care_portal
+#: model:mail.template,description:pet_care_portal.mail_template_online_canceled_owner
+msgid "Sent to the pet owner when they canceled an appointment online"
+msgstr "Inviato al proprietario quando ha annullato un appuntamento online"
+
+#. module: pet_care_portal
+#: model:mail.template,description:pet_care_portal.mail_template_online_made_owner
+msgid "Sent to the pet owner when they made an appointment online"
+msgstr "Inviato al proprietario quando ha preso un appuntamento online"
+
+#. module: pet_care_portal
+#: model:mail.template,description:pet_care_portal.mail_template_online_moved_owner
+msgid "Sent to the pet owner when they moved an appointment online"
+msgstr "Inviato al proprietario quando ha spostato un appuntamento online"
+
+#. module: pet_care_portal
+#: model:mail.template,subject:pet_care_portal.mail_template_online_moved_staff
+msgid ""
+"{{ object.pet_id.name }}: appointment moved to {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }}"
+msgstr ""
+"{{ object.pet_id.name }}: appuntamento spostato al {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }}"
+
+#. module: pet_care_portal
+#: model:mail.template,subject:pet_care_portal.mail_template_online_canceled_staff
+msgid ""
+"{{ object.pet_id.name }}: appointment on {{ format_datetime(object.start, "
+"tz=object.type_id.resource_calendar_id.tz, dt_format='d MMMM y, HH:mm') }} "
+"canceled"
+msgstr ""
+"{{ object.pet_id.name }}: appuntamento del {{ format_datetime(object.start, "
+"tz=object.type_id.resource_calendar_id.tz, dt_format='d MMMM y, HH:mm') }} "
+"annullato"
+
+#. module: pet_care_portal
+#: model:mail.template,subject:pet_care_portal.mail_template_online_made_staff
+msgid ""
+"{{ object.pet_id.name }}: new online appointment on {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }}"
+msgstr ""
+"{{ object.pet_id.name }}: nuovo appuntamento online il {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }}"
+
+#. module: pet_care_portal
+#: model:mail.template,subject:pet_care_portal.mail_template_online_made_owner
+msgid ""
+"{{ object.pet_id.name }}: your appointment on {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }}"
+msgstr ""
+"{{ object.pet_id.name }}: il tuo appuntamento del {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }}"
+
+#. module: pet_care_portal
+#: model:mail.template,subject:pet_care_portal.mail_template_online_canceled_owner
+msgid ""
+"{{ object.pet_id.name }}: your appointment on {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }} is canceled"
+msgstr ""
+"{{ object.pet_id.name }}: il tuo appuntamento del {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }} è annullato"
+
+#. module: pet_care_portal
+#: model:mail.template,subject:pet_care_portal.mail_template_online_moved_owner
+msgid ""
+"{{ object.pet_id.name }}: your appointment was moved to {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }}"
+msgstr ""
+"{{ object.pet_id.name }}: il tuo appuntamento è stato spostato al {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }}"

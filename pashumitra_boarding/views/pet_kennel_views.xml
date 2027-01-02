@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_pet_kennel_kanban" model="ir.ui.view">
+        <field name="name">pet.kennel.kanban</field>
+        <field name="model">pet.kennel</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="code" />
+                <field name="name" />
+                <field name="species_type" />
+                <field name="state" />
+                <field name="daily_rate" />
+                <field name="current_pet_id" />
+                <templates>
+                    <t t-name="card">
+                        <div class="p-2">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong class="fs-5"><field name="code" /></strong>
+                                <field
+                                    name="state"
+                                    widget="badge"
+                                    decoration-success="state == 'available'"
+                                    decoration-danger="state == 'occupied'"
+                                    decoration-warning="state == 'cleaning'"
+                                    decoration-muted="state == 'maintenance'"
+                                />
+                            </div>
+                            <div class="text-muted small mb-2"><field name="name" /></div>
+                            <div class="d-flex justify-content-between align-items-center small">
+                                <span class="badge text-bg-light">
+                                    <t t-if="record.species_type.raw_value == 'dog'">Dog Zone</t>
+                                    <t t-else="">Cat Zone</t>
+                                </span>
+                                <strong>₹<field name="daily_rate" /> / night</strong>
+                            </div>
+                            <div t-if="record.current_pet_id.raw_value" class="mt-2 pt-2 border-top small">
+                                <i class="fa fa-paw me-1" title="Guest" />
+                                Guest: <strong><field name="current_pet_id" /></strong>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_pet_kennel_list" model="ir.ui.view">
+        <field name="name">pet.kennel.list</field>
+        <field name="model">pet.kennel</field>
+        <field name="arch" type="xml">
+            <list string="Boarding Kennels">
+                <field name="code" />
+                <field name="name" />
+                <field name="species_type" />
+                <field name="size" />
+                <field name="daily_rate" />
+                <field name="current_pet_id" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-success="state == 'available'"
+                    decoration-danger="state == 'occupied'"
+                    decoration-warning="state == 'cleaning'"
+                    decoration-muted="state == 'maintenance'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pet_kennel_form" model="ir.ui.view">
+        <field name="name">pet.kennel.form</field>
+        <field name="model">pet.kennel</field>
+        <field name="arch" type="xml">
+            <form string="Kennel">
+                <header>
+                    <button name="action_mark_available" string="Mark Available" type="object" class="btn-primary" invisible="state == 'available'" groups="pet_care_management.group_receptionist" />
+                    <button name="action_mark_cleaning" string="Mark Cleaning" type="object" invisible="state == 'cleaning'" groups="pet_care_management.group_receptionist" />
+                    <button name="action_mark_maintenance" string="Maintenance" type="object" invisible="state == 'maintenance'" groups="pet_care_management.group_manager" />
+                    <field name="state" widget="statusbar" statusbar_visible="available,occupied,cleaning,maintenance" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="code" placeholder="DOG-01" /></h1>
+                        <h3><field name="name" placeholder="Dog Suite 01" /></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="species_type" />
+                            <field name="size" />
+                            <field name="daily_rate" />
+                        </group>
+                        <group>
+                            <field name="current_boarding_id" />
+                            <field name="amenities" />
+                        </group>
+                    </group>
+                    <field name="notes" placeholder="Special kennel notes..." />
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="demo_med_record_bruno" model="pet.medical.record">
+        <field name="pet_id" ref="pashumitra_core.pm_pet_bruno" />
+        <field name="doctor_id" ref="pashumitra_core.pm_user_vet_1" />
+        <field name="weight">28.5</field>
+        <field name="temperature_c">38.6</field>
+        <field name="heart_rate_bpm">96</field>
+        <field name="chief_complaint">Mild ear scratching and redness</field>
+        <field name="symptoms">Mild erythema in right ear canal, no discharge odor.</field>
+        <field name="diagnosis">Early otitis externa (allergic flare)</field>
+        <field name="treatment_plan">Ear drops BD for 7 days; recheck after 10 days.</field>
+        <field name="follow_up_date" eval="DateTime.today() + relativedelta(days=10)" />
+    </record>
+
+    <record id="demo_rx_bruno" model="pet.prescription">
+        <field name="pet_id" ref="pashumitra_core.pm_pet_bruno" />
+        <field name="medical_record_id" ref="demo_med_record_bruno" />
+        <field name="doctor_id" ref="pashumitra_core.pm_user_vet_1" />
+        <field name="state">issued</field>
+        <field name="notes">Clean ears gently with cotton before applying drops. Complete full course.</field>
+    </record>
+    <record id="demo_rx_bruno_line_1" model="pet.prescription.line">
+        <field name="prescription_id" ref="demo_rx_bruno" />
+        <field name="product_id" model="product.product" search="[('product_tmpl_id', '=', ref('pashumitra_pharmacy.med_ear_drops'))]" />
+        <field name="dosage">3 drops</field>
+        <field name="frequency">bd</field>
+        <field name="duration_days">7</field>
+        <field name="route">topical</field>
+        <field name="quantity">1</field>
+        <field name="instructions">Right ear canal morning and night</field>
+    </record>
+
+    <record id="demo_grooming_luna" model="pet.grooming.record">
+        <field name="name">Luna — Full Grooming &amp; Nail Trim</field>
+        <field name="pet_id" ref="pashumitra_core.pm_pet_luna" />
+        <field name="groomer_id" ref="pashumitra_core.pm_user_groomer_1" />
+        <field name="coat_condition">good</field>
+        <field name="bath_shampoo">Oatmeal Sensitive Cat Shampoo</field>
+        <field name="style_notes">Calm throughout bath; preferred low-noise dryer.</field>
+        <field name="next_grooming_date" eval="DateTime.today() + relativedelta(days=45)" />
+    </record>
+
+    <record id="demo_wellness_milo" model="pet.wellness.plan">
+        <field name="pet_id" ref="pashumitra_core.pm_pet_milo" />
+        <field name="plan_type">puppy_starter</field>
+        <field name="state">active</field>
+        <field name="used_visits">1</field>
+        <field name="used_vaccines">1</field>
+        <field name="notes">Puppy Starter Pack active — next booster due next month.</field>
+    </record>
+    <record id="demo_wellness_bruno" model="pet.wellness.plan">
+        <field name="pet_id" ref="pashumitra_core.pm_pet_bruno" />
+        <field name="plan_type">annual_wellness</field>
+        <field name="state">active</field>
+        <field name="used_visits">2</field>
+        <field name="used_vaccines">1</field>
+        <field name="notes">Annual Wellness Plan active for 12 months.</field>
+    </record>
+
+    <record id="demo_vax_milo_rabies" model="pet.vaccination">
+        <field name="pet_id" ref="pashumitra_core.pm_pet_milo" />
+        <field name="type_id" ref="pet_care_management.vaccination_type_rabies" />
+        <field name="doctor_id" ref="pashumitra_core.pm_user_vet_1" />
+        <field name="date" eval="DateTime.today() - relativedelta(years=1, days=-14)" />
+        <field name="batch_number">RAB-2026-44</field>
+    </record>
+    <record id="demo_vax_sheru_rabies_overdue" model="pet.vaccination">
+        <field name="pet_id" ref="pashumitra_core.pm_pet_sheru" />
+        <field name="type_id" ref="pet_care_management.vaccination_type_rabies" />
+        <field name="doctor_id" ref="pashumitra_core.pm_user_vet_3" />
+        <field name="date" eval="DateTime.today() - relativedelta(years=1, days=12)" />
+        <field name="batch_number">RAB-2025-81</field>
+    </record>
+</odoo>

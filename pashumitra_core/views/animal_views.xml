@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_animal_form_pashumitra" model="ir.ui.view">
+        <field name="name">animal.form.pashumitra</field>
+        <field name="model">animal</field>
+        <field name="inherit_id" ref="pet_care_management.view_animal_form" />
+        <field name="arch" type="xml">
+            <sheet position="before">
+                <div
+                    class="alert alert-danger pm-alert-banner mb-2"
+                    role="alert"
+                    invisible="not care_alert"
+                >
+                    <i class="fa fa-exclamation-triangle me-2" title="Alert" />
+                    <strong>Clinic Alert: </strong>
+                    <field name="care_alert" readonly="1" class="d-inline" />
+                </div>
+            </sheet>
+            <xpath expr="//sheet/widget[@name='web_ribbon']" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button
+                        name="action_view_appointments"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-calendar-check-o"
+                        groups="resource_booking.group_user"
+                    >
+                        <field name="appointment_count" widget="statinfo" string="Visits" />
+                    </button>
+                </div>
+            </xpath>
+            <field name="age" position="after">
+                <field name="pet_code" readonly="1" />
+                <field name="owner_phone" />
+                <field name="temperament" />
+                <field name="is_boarded_friendly" />
+            </field>
+            <notebook position="inside">
+                <page string="Care &amp; Diet" name="pashumitra_care">
+                    <group>
+                        <group string="Alerts &amp; Boarding">
+                            <field name="care_alert" placeholder="e.g., Needs muzzle, sensitive ears..." />
+                            <field name="feeding_schedule" placeholder="e.g., 2 meals/day — 8 AM &amp; 7 PM" />
+                        </group>
+                        <group string="Diet &amp; Preferences">
+                            <field name="diet_notes" placeholder="Regular food, allowed treats, restrictions..." />
+                        </group>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <record id="view_animal_tree_pashumitra" model="ir.ui.view">
+        <field name="name">animal.list.pashumitra</field>
+        <field name="model">animal</field>
+        <field name="inherit_id" ref="pet_care_management.view_animal_tree" />
+        <field name="arch" type="xml">
+            <field name="name" position="before">
+                <field name="pet_code" optional="show" />
+            </field>
+            <field name="owner_id" position="after">
+                <field name="owner_phone" optional="show" />
+                <field
+                    name="temperament"
+                    widget="badge"
+                    decoration-success="temperament == 'calm'"
+                    decoration-warning="temperament in ('shy', 'senior')"
+                    decoration-info="temperament == 'energetic'"
+                    decoration-danger="temperament == 'caution'"
+                    optional="show"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_animal_kanban_pashumitra" model="ir.ui.view">
+        <field name="name">animal.kanban.pashumitra</field>
+        <field name="model">animal</field>
+        <field name="inherit_id" ref="pet_care_management.view_animal_kanban" />
+        <field name="arch" type="xml">
+            <field name="owner_id" position="after">
+                <field name="temperament" />
+                <field name="care_alert" />
+            </field>
+        </field>
+    </record>
+</odoo>

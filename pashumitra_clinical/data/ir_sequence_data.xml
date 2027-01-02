@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="seq_pashumitra_medical_record" model="ir.sequence">
+        <field name="name">PashuMitra Medical Record</field>
+        <field name="code">pashumitra.medical.record</field>
+        <field name="prefix">MED/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="seq_pashumitra_prescription" model="ir.sequence">
+        <field name="name">PashuMitra Prescription</field>
+        <field name="code">pashumitra.prescription</field>
+        <field name="prefix">RX/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="seq_pashumitra_wellness_plan" model="ir.sequence">
+        <field name="name">PashuMitra Wellness Plan</field>
+        <field name="code">pashumitra.wellness.plan</field>
+        <field name="prefix">WLP/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False" />
+    </record>
+</odoo>

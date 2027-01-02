@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- Pet Boarding Service Product (₹900/night) -->
+    <record id="service_pet_boarding" model="product.product">
+        <field name="name">Pet Boarding (per night)</field>
+        <field name="type">service</field>
+        <field name="invoice_policy">order</field>
+        <field name="purchase_ok" eval="False" />
+        <field name="categ_id" ref="pet_care_management.product_category_services" />
+        <field name="list_price">900.0</field>
+    </record>
+
+    <!-- 8 Dog Kennels -->
+    <record id="kennel_dog_01" model="pet.kennel">
+        <field name="code">DOG-01</field>
+        <field name="name">Dog Suite 01 (Garden View)</field>
+        <field name="species_type">dog</field>
+        <field name="size">large</field>
+        <field name="daily_rate">900.0</field>
+        <field name="amenities">AC, orthopedic bed, raised bowls, outdoor run access</field>
+    </record>
+    <record id="kennel_dog_02" model="pet.kennel">
+        <field name="code">DOG-02</field>
+        <field name="name">Dog Suite 02 (Garden View)</field>
+        <field name="species_type">dog</field>
+        <field name="size">large</field>
+        <field name="daily_rate">900.0</field>
+        <field name="amenities">AC, orthopedic bed, CCTV monitoring</field>
+    </record>
+    <record id="kennel_dog_03" model="pet.kennel">
+        <field name="code">DOG-03</field>
+        <field name="name">Dog Kennel 03</field>
+        <field name="species_type">dog</field>
+        <field name="size">medium</field>
+        <field name="daily_rate">900.0</field>
+        <field name="amenities">AC, cushioned mat, stainless bowls</field>
+    </record>
+    <record id="kennel_dog_04" model="pet.kennel">
+        <field name="code">DOG-04</field>
+        <field name="name">Dog Kennel 04</field>
+        <field name="species_type">dog</field>
+        <field name="size">medium</field>
+        <field name="daily_rate">900.0</field>
+        <field name="amenities">AC, cushioned mat, stainless bowls</field>
+    </record>
+    <record id="kennel_dog_05" model="pet.kennel">
+        <field name="code">DOG-05</field>
+        <field name="name">Dog Kennel 05</field>
+        <field name="species_type">dog</field>
+        <field name="size">medium</field>
+        <field name="daily_rate">900.0</field>
+        <field name="amenities">AC, quiet corner, cozy bedding</field>
+    </record>
+    <record id="kennel_dog_06" model="pet.kennel">
+        <field name="code">DOG-06</field>
+        <field name="name">Dog Kennel 06</field>
+        <field name="species_type">dog</field>
+        <field name="size">medium</field>
+        <field name="daily_rate">900.0</field>
+        <field name="amenities">AC, cozy bedding, play area access</field>
+    </record>
+    <record id="kennel_dog_07" model="pet.kennel">
+        <field name="code">DOG-07</field>
+        <field name="name">Dog Kennel 07 (Small Breeds)</field>
+        <field name="species_type">dog</field>
+        <field name="size">small</field>
+        <field name="daily_rate">900.0</field>
+        <field name="amenities">AC, plush bed, soft toys, extra warmth</field>
+    </record>
+    <record id="kennel_dog_08" model="pet.kennel">
+        <field name="code">DOG-08</field>
+        <field name="name">Dog Kennel 08 (Small Breeds)</field>
+        <field name="species_type">dog</field>
+        <field name="size">small</field>
+        <field name="daily_rate">900.0</field>
+        <field name="amenities">AC, plush bed, calm lighting</field>
+    </record>
+
+    <!-- 4 Cat Condos -->
+    <record id="kennel_cat_01" model="pet.kennel">
+        <field name="code">CAT-01</field>
+        <field name="name">Cat Condo 01 (Window Perch)</field>
+        <field name="species_type">cat</field>
+        <field name="size">suite</field>
+        <field name="daily_rate">900.0</field>
+        <field name="amenities">Quiet zone, multi-tier perch, scratching post, litter alcove</field>
+    </record>
+    <record id="kennel_cat_02" model="pet.kennel">
+        <field name="code">CAT-02</field>
+        <field name="name">Cat Condo 02 (Window Perch)</field>
+        <field name="species_type">cat</field>
+        <field name="size">suite</field>
+        <field name="daily_rate">900.0</field>
+        <field name="amenities">Quiet zone, hideaway cubby, pheromone diffuser</field>
+    </record>
+    <record id="kennel_cat_03" model="pet.kennel">
+        <field name="code">CAT-03</field>
+        <field name="name">Cat Condo 03</field>
+        <field name="species_type">cat</field>
+        <field name="size">medium</field>
+        <field name="daily_rate">900.0</field>
+        <field name="amenities">Acoustic separation, soft fleece bed, litter tray</field>
+    </record>
+    <record id="kennel_cat_04" model="pet.kennel">
+        <field name="code">CAT-04</field>
+        <field name="name">Cat Condo 04</field>
+        <field name="species_type">cat</field>
+        <field name="size">medium</field>
+        <field name="daily_rate">900.0</field>
+        <field name="amenities">Acoustic separation, vertical shelf, cozy blanket</field>
+    </record>
+</odoo>

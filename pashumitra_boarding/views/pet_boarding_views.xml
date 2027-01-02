@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_pet_boarding_list" model="ir.ui.view">
+        <field name="name">pet.boarding.list</field>
+        <field name="model">pet.boarding</field>
+        <field name="arch" type="xml">
+            <list string="Boarding Stays">
+                <field name="name" />
+                <field name="pet_id" />
+                <field name="owner_id" />
+                <field name="kennel_id" />
+                <field name="kennel_zone" optional="show" />
+                <field name="check_in" />
+                <field name="check_out" />
+                <field name="nights" />
+                <field name="estimated_total" sum="Total" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-info="state == 'reserved'"
+                    decoration-success="state in ('checked_in', 'invoiced')"
+                    decoration-warning="state == 'checked_out'"
+                    decoration-muted="state == 'canceled'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pet_boarding_form" model="ir.ui.view">
+        <field name="name">pet.boarding.form</field>
+        <field name="model">pet.boarding</field>
+        <field name="arch" type="xml">
+            <form string="Boarding Stay">
+                <header>
+                    <button name="action_reserve" string="Reserve" type="object" class="btn-primary" invisible="state != 'draft'" groups="pet_care_management.group_receptionist" />
+                    <button name="action_check_in" string="Check In" type="object" class="btn-primary" invisible="state not in ('draft', 'reserved')" groups="pet_care_management.group_receptionist" />
+                    <button name="action_check_out" string="Check Out" type="object" class="btn-primary" invisible="state != 'checked_in'" groups="pet_care_management.group_receptionist" />
+                    <button name="action_create_sales_order" string="Create / Open Invoice Order" type="object" class="btn-primary" invisible="state not in ('checked_out', 'invoiced')" groups="pet_care_management.group_receptionist" />
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ('checked_out', 'invoiced', 'canceled')" groups="pet_care_management.group_receptionist" />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,reserved,checked_in,checked_out,invoiced" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1" /></h1>
+                    </div>
+                    <group>
+                        <group string="Guest &amp; Kennel">
+                            <field name="pet_id" options="{'no_quick_create': True}" />
+                            <field name="owner_id" />
+                            <field name="pet_species_id" />
+                            <field name="kennel_id" options="{'no_create': True}" />
+                            <field name="emergency_contact" />
+                        </group>
+                        <group string="Stay &amp; Pricing">
+                            <field name="check_in" />
+                            <field name="check_out" />
+                            <field name="nights" />
+                            <field name="daily_rate" />
+                            <field name="estimated_total" />
+                            <field name="sale_order_id" invisible="not sale_order_id" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Care Instructions" name="care">
+                            <group>
+                                <field name="feeding_instructions" />
+                                <field name="medication_notes" />
+                                <field name="belongings" />
+                            </group>
+                        </page>
+                        <page string="Daily Care Logs" name="logs">
+                            <field name="daily_log_ids">
+                                <list editable="bottom">
+                                    <field name="log_time" />
+                                    <field name="activity_type" />
+                                    <field name="mood" />
+                                    <field name="notes" />
+                                    <field name="staff_id" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pet_boarding_calendar" model="ir.ui.view">
+        <field name="name">pet.boarding.calendar</field>
+        <field name="model">pet.boarding</field>
+        <field name="arch" type="xml">
+            <calendar string="Boarding Schedule" date_start="check_in" date_stop="check_out" color="kennel_id" mode="month">
+                <field name="pet_id" />
+                <field name="kennel_id" />
+                <field name="state" />
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_pet_boarding_pivot" model="ir.ui.view">
+        <field name="name">pet.boarding.pivot</field>
+        <field name="model">pet.boarding</field>
+        <field name="arch" type="xml">
+            <pivot string="Boarding Occupancy Analysis">
+                <field name="kennel_zone" type="row" />
+                <field name="kennel_id" type="row" />
+                <field name="nights" type="measure" />
+                <field name="estimated_total" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_pet_boarding_graph" model="ir.ui.view">
+        <field name="name">pet.boarding.graph</field>
+        <field name="model">pet.boarding</field>
+        <field name="arch" type="xml">
+            <graph string="Boarding Revenue Trend" type="bar">
+                <field name="check_in" interval="month" />
+                <field name="estimated_total" type="measure" />
+            </graph>
+        </field>
+    </record>
+</odoo>

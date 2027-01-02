@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_animal_form_clinical" model="ir.ui.view">
+        <field name="name">animal.form.pashumitra.clinical</field>
+        <field name="model">animal</field>
+        <field name="inherit_id" ref="pashumitra_core.view_animal_form_pashumitra" />
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button
+                    name="action_view_medical_records"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-stethoscope"
+                    groups="pet_care_management.group_doctor,pet_care_management.group_manager"
+                >
+                    <field name="medical_record_count" widget="statinfo" string="Medical" />
+                </button>
+                <button
+                    name="action_view_prescriptions"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-medkit"
+                    groups="pet_care_management.group_doctor,pet_care_management.group_receptionist"
+                >
+                    <field name="prescription_count" widget="statinfo" string="Rx" />
+                </button>
+                <button
+                    name="action_view_grooming_records"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-scissors"
+                >
+                    <field name="grooming_count" widget="statinfo" string="Grooming" />
+                </button>
+                <button
+                    name="action_view_wellness_plans"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-shield"
+                >
+                    <field name="wellness_plan_count" widget="statinfo" string="Plans" />
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_pet_medical_record_list" model="ir.ui.view">
+        <field name="name">pet.medical.record.list</field>
+        <field name="model">pet.medical.record</field>
+        <field name="arch" type="xml">
+            <list string="Medical History">
+                <field name="name" />
+                <field name="visit_date" />
+                <field name="pet_id" />
+                <field name="owner_id" />
+                <field name="doctor_id" />
+                <field name="chief_complaint" />
+                <field name="follow_up_date" optional="show" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pet_medical_record_form" model="ir.ui.view">
+        <field name="name">pet.medical.record.form</field>
+        <field name="model">pet.medical.record</field>
+        <field name="arch" type="xml">
+            <form string="Medical Record">
+                <header>
+                    <button
+                        name="action_create_prescription"
+                        string="Write Prescription (Rx)"
+                        type="object"
+                        class="btn-primary"
+                        groups="pet_care_management.group_doctor"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1" /></h1>
+                    </div>
+                    <group>
+                        <group string="Visit Details">
+                            <field name="pet_id" />
+                            <field name="owner_id" />
+                            <field name="doctor_id" options="{'no_create': True}" />
+                            <field name="appointment_id" />
+                            <field name="visit_date" />
+                        </group>
+                        <group string="Vitals">
+                            <field name="weight" />
+                            <field name="temperature_c" />
+                            <field name="heart_rate_bpm" />
+                            <field name="follow_up_date" />
+                        </group>
+                    </group>
+                    <group string="Clinical Notes">
+                        <field name="chief_complaint" />
+                        <field name="symptoms" />
+                        <field name="diagnosis" />
+                        <field name="treatment_plan" />
+                    </group>
+                    <notebook>
+                        <page string="Prescriptions" name="prescriptions">
+                            <field name="prescription_ids">
+                                <list>
+                                    <field name="name" />
+                                    <field name="date" />
+                                    <field name="doctor_id" />
+                                    <field name="state" widget="badge" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+</odoo>

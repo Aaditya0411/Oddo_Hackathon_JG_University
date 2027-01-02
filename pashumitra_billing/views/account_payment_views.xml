@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_account_payment_form_pashumitra" model="ir.ui.view">
+        <field name="name">account.payment.form.pashumitra</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form" />
+        <field name="arch" type="xml">
+            <field name="payment_method_line_id" position="after">
+                <field name="payment_channel" />
+                <field name="upi_reference" invisible="payment_channel != 'upi'" placeholder="e.g., 401298765432" />
+                <field name="card_last4" invisible="payment_channel != 'card'" placeholder="1234" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_account_payment_register_form_pashumitra" model="ir.ui.view">
+        <field name="name">account.payment.register.form.pashumitra</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form" />
+        <field name="arch" type="xml">
+            <field name="payment_method_line_id" position="after">
+                <field name="payment_channel" />
+                <field name="upi_reference" invisible="payment_channel != 'upi'" placeholder="UPI UTR / Ref No." />
+                <field name="card_last4" invisible="payment_channel != 'card'" placeholder="Last 4 digits" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_account_payment_tree_pashumitra" model="ir.ui.view">
+        <field name="name">account.payment.list.pashumitra</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_tree" />
+        <field name="arch" type="xml">
+            <field name="amount" position="before">
+                <field name="payment_channel" widget="badge" optional="show" />
+                <field name="upi_reference" optional="show" />
+            </field>
+        </field>
+    </record>
+</odoo>

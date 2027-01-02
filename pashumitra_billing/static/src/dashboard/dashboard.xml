@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<templates xml:space="preserve">
+    <t t-name="pashumitra_billing.Dashboard">
+        <div class="pm-dashboard">
+            <div class="pm-hero">
+                <div>
+                    <span class="pm-eyebrow">PASHUMITRA CLINIC HUB</span>
+                    <h1 t-esc="state.data.clinic_name || 'PashuMitra'" />
+                    <p t-esc="state.data.clinic_tagline" />
+                </div>
+                <button class="btn pm-refresh-btn" t-on-click="loadData">
+                    <i class="fa fa-refresh me-1" title="Refresh" /> Refresh Live Data
+                </button>
+            </div>
+
+            <div t-if="state.loading" class="pm-loading">
+                Loading live clinic metrics…
+            </div>
+
+            <t t-else="">
+                <!-- Primary KPI Grid -->
+                <div class="pm-kpi-grid">
+                    <div class="pm-kpi-card" t-on-click="() => this.openAction('pashumitra_core.action_pashumitra_families')">
+                        <div class="pm-kpi-label">Pet Families &amp; Pets</div>
+                        <div class="pm-kpi-value"><t t-esc="state.data.families" /></div>
+                        <div class="pm-kpi-sub"><t t-esc="state.data.pets" /> registered pets</div>
+                    </div>
+
+                    <div class="pm-kpi-card" t-on-click="() => this.openAction('resource_booking.resource_booking_action')">
+                        <div class="pm-kpi-label">Today's Appointments</div>
+                        <div class="pm-kpi-value"><t t-esc="state.data.appointments_today" /></div>
+                        <div class="pm-kpi-sub"><t t-esc="state.data.appointments_done" /> completed today</div>
+                    </div>
+
+                    <div class="pm-kpi-card pm-kpi-accent" t-on-click="() => this.openAction('pashumitra_billing.action_pashumitra_invoices')">
+                        <div class="pm-kpi-label">Monthly Revenue</div>
+                        <div class="pm-kpi-value"><t t-esc="formatMoney(state.data.monthly_revenue)" /></div>
+                        <div class="pm-kpi-sub">Pending: <t t-esc="formatMoney(state.data.pending_receivable)" /></div>
+                    </div>
+
+                    <div class="pm-kpi-card" t-on-click="() => this.openAction('pashumitra_boarding.action_pet_kennels')">
+                        <div class="pm-kpi-label">Kennel Occupancy</div>
+                        <div class="pm-kpi-value"><t t-esc="state.data.kennels_occupied" /> / <t t-esc="state.data.kennels_total" /></div>
+                        <div class="pm-kpi-sub"><t t-esc="occupancyPct" />% occupied right now</div>
+                    </div>
+                </div>
+
+                <!-- Middle Row: Boarding + Alerts + Payment Channels -->
+                <div class="pm-panel-grid">
+                    <div class="pm-card">
+                        <h3>Boarding Capacity (12 Kennels)</h3>
+                        <div class="pm-progress-row">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>Dog Kennels</span>
+                                <strong><t t-esc="state.data.dogs_occupied" /> / <t t-esc="state.data.dogs_total" /></strong>
+                            </div>
+                            <div class="pm-progress"><div class="pm-progress-bar pm-coral" t-attf-style="width: {{ dogPct }}%" /></div>
+                        </div>
+                        <div class="pm-progress-row mt-3">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>Cat Condos</span>
+                                <strong><t t-esc="state.data.cats_occupied" /> / <t t-esc="state.data.cats_total" /></strong>
+                            </div>
+                            <div class="pm-progress"><div class="pm-progress-bar pm-peach" t-attf-style="width: {{ catPct }}%" /></div>
+                        </div>
+                        <div class="pm-meta-row mt-3">
+                            <span>Active Wellness &amp; Starter Plans</span>
+                            <strong t-esc="state.data.active_plans" />
+                        </div>
+                    </div>
+
+                    <div class="pm-card">
+                        <h3>Actionable Alerts</h3>
+                        <div class="pm-alert-item pm-alert-danger" t-on-click="() => this.openAction('pashumitra_clinical.action_vaccinations_clinical')">
+                            <span>Overdue Vaccinations</span>
+                            <strong t-esc="state.data.vax_overdue" />
+                        </div>
+                        <div class="pm-alert-item pm-alert-warning" t-on-click="() => this.openAction('pashumitra_clinical.action_vaccinations_clinical')">
+                            <span>Vaccinations Due Soon</span>
+                            <strong t-esc="state.data.vax_due_soon" />
+                        </div>
+                        <div class="pm-alert-item pm-alert-danger" t-on-click="() => this.openAction('pashumitra_pharmacy.action_pharmacy_low_stock')">
+                            <span>Low-Stock Medicines</span>
+                            <strong t-esc="state.data.low_stock_count" />
+                        </div>
+                        <div class="pm-alert-item pm-alert-warning" t-on-click="() => this.openAction('pashumitra_pharmacy.action_pharmacy_expiry_lots')">
+                            <span>Expiring / Expired Batches</span>
+                            <strong t-esc="state.data.expiring_lots_count" />
+                        </div>
+                    </div>
+
+                    <div class="pm-card">
+                        <h3>Payments This Month</h3>
+                        <div class="pm-meta-row">
+                            <span>UPI</span>
+                            <strong t-esc="formatMoney(state.data.payment_breakdown.upi)" />
+                        </div>
+                        <div class="pm-meta-row">
+                            <span>Card</span>
+                            <strong t-esc="formatMoney(state.data.payment_breakdown.card)" />
+                        </div>
+                        <div class="pm-meta-row">
+                            <span>Cash</span>
+                            <strong t-esc="formatMoney(state.data.payment_breakdown.cash)" />
+                        </div>
+                        <div class="pm-meta-row">
+                            <span>Bank Transfer</span>
+                            <strong t-esc="formatMoney(state.data.payment_breakdown.bank)" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Appointments Table -->
+                <div class="pm-card mt-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h3 class="mb-0">Upcoming Appointments</h3>
+                        <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.openAction('resource_booking.resource_booking_action')">
+                            Open Calendar
+                        </button>
+                    </div>
+                    <div t-if="!state.data.upcoming_appointments.length" class="text-muted small py-3">
+                        No upcoming appointments scheduled yet. Click "Open Calendar" to book one.
+                    </div>
+                    <table t-else="" class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Pet</th>
+                                <th>Pet Family</th>
+                                <th>Type</th>
+                                <th>Staff &amp; Room</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.data.upcoming_appointments" t-as="a" t-key="a.id" class="pm-clickable-row" t-on-click="() => this.openAppointment(a.id)">
+                                <td><strong t-esc="a.pet" /></td>
+                                <td t-esc="a.owner" />
+                                <td t-esc="a.type" />
+                                <td t-esc="a.staff" />
+                                <td t-esc="a.start" />
+                                <td><span class="badge text-bg-light" t-esc="a.outcome" /></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

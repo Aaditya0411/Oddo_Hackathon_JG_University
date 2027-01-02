@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_pashumitra_lot_expiry_list" model="ir.ui.view">
+        <field name="name">stock.lot.list.pashumitra.expiry</field>
+        <field name="model">stock.lot</field>
+        <field name="arch" type="xml">
+            <list
+                string="Medicine Batches &amp; Expiry"
+                decoration-danger="expiry_status == 'expired'"
+                decoration-warning="expiry_status == 'expiring_soon'"
+                decoration-success="expiry_status == 'ok'"
+            >
+                <field name="name" string="Batch / Lot" />
+                <field name="product_id" />
+                <field name="product_qty" string="On Hand" />
+                <field name="expiration_date" />
+                <field name="days_to_expiry" />
+                <field
+                    name="expiry_status"
+                    widget="badge"
+                    decoration-danger="expiry_status == 'expired'"
+                    decoration-warning="expiry_status == 'expiring_soon'"
+                    decoration-success="expiry_status == 'ok'"
+                />
+            </list>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pet_kennel_doctor,pet.kennel.doctor,model_pet_kennel,pet_care_management.group_doctor,1,0,0,0
+access_pet_kennel_groomer,pet.kennel.groomer,model_pet_kennel,pet_care_management.group_groomer,1,0,0,0
+access_pet_kennel_receptionist,pet.kennel.receptionist,model_pet_kennel,pet_care_management.group_receptionist,1,1,0,0
+access_pet_kennel_manager,pet.kennel.manager,model_pet_kennel,pet_care_management.group_manager,1,1,1,1
+access_pet_boarding_doctor,pet.boarding.doctor,model_pet_boarding,pet_care_management.group_doctor,1,0,0,0
+access_pet_boarding_groomer,pet.boarding.groomer,model_pet_boarding,pet_care_management.group_groomer,1,0,0,0
+access_pet_boarding_receptionist,pet.boarding.receptionist,model_pet_boarding,pet_care_management.group_receptionist,1,1,1,0
+access_pet_boarding_manager,pet.boarding.manager,model_pet_boarding,pet_care_management.group_manager,1,1,1,1
+access_pet_boarding_log_doctor,pet.boarding.log.doctor,model_pet_boarding_log,pet_care_management.group_doctor,1,1,1,0
+access_pet_boarding_log_groomer,pet.boarding.log.groomer,model_pet_boarding_log,pet_care_management.group_groomer,1,1,1,0
+access_pet_boarding_log_receptionist,pet.boarding.log.receptionist,model_pet_boarding_log,pet_care_management.group_receptionist,1,1,1,0
+access_pet_boarding_log_manager,pet.boarding.log.manager,model_pet_boarding_log,pet_care_management.group_manager,1,1,1,1

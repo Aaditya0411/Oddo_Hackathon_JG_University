@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_pet_prescription_list" model="ir.ui.view">
+        <field name="name">pet.prescription.list</field>
+        <field name="model">pet.prescription</field>
+        <field name="arch" type="xml">
+            <list string="Prescriptions">
+                <field name="name" />
+                <field name="date" />
+                <field name="pet_id" />
+                <field name="owner_id" />
+                <field name="doctor_id" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-info="state == 'issued'"
+                    decoration-success="state == 'dispensed'"
+                    decoration-muted="state == 'canceled'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pet_prescription_form" model="ir.ui.view">
+        <field name="name">pet.prescription.form</field>
+        <field name="model">pet.prescription</field>
+        <field name="arch" type="xml">
+            <form string="Prescription">
+                <header>
+                    <button name="action_issue" string="Issue Rx" type="object" class="btn-primary" invisible="state != 'draft'" groups="pet_care_management.group_doctor" />
+                    <button name="action_dispense" string="Dispense from Pharmacy" type="object" class="btn-primary" invisible="state != 'issued'" groups="pet_care_management.group_receptionist,pet_care_management.group_doctor" />
+                    <button name="action_create_sales_order" string="Bill Medicines" type="object" invisible="state not in ('issued', 'dispensed')" groups="pet_care_management.group_receptionist" />
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ('dispensed', 'canceled')" groups="pet_care_management.group_doctor" />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,issued,dispensed" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1" /></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="pet_id" />
+                            <field name="owner_id" />
+                            <field name="medical_record_id" />
+                        </group>
+                        <group>
+                            <field name="doctor_id" options="{'no_create': True}" />
+                            <field name="date" />
+                            <field name="picking_id" invisible="not picking_id" />
+                            <field name="sale_order_id" invisible="not sale_order_id" />
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="state in ('dispensed', 'canceled')">
+                        <list editable="bottom">
+                            <field name="product_id" options="{'no_create': True}" />
+                            <field name="dosage" />
+                            <field name="frequency" />
+                            <field name="duration_days" />
+                            <field name="route" />
+                            <field name="quantity" />
+                            <field name="instructions" />
+                        </list>
+                    </field>
+                    <group>
+                        <field name="notes" placeholder="General care instructions, diet advice, red flags..." />
+                    </group>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+</odoo>

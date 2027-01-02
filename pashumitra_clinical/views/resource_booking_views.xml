@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_resource_booking_form_clinical" model="ir.ui.view">
+        <field name="name">resource.booking.form.pashumitra.clinical</field>
+        <field name="model">resource.booking</field>
+        <field name="inherit_id" ref="resource_booking.resource_booking_view_form" />
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button
+                    name="action_new_medical_record"
+                    string="New Medical Record"
+                    type="object"
+                    groups="pet_care_management.group_doctor"
+                />
+                <button
+                    name="action_new_grooming_record"
+                    string="New Grooming Record"
+                    type="object"
+                    groups="pet_care_management.group_groomer,pet_care_management.group_doctor"
+                />
+            </header>
+        </field>
+    </record>
+</odoo>

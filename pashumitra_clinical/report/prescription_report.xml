@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_report_prescription" model="ir.actions.report">
+        <field name="name">Prescription (Rx)</field>
+        <field name="model">pet.prescription</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pashumitra_clinical.report_prescription_document</field>
+        <field name="report_file">pashumitra_clinical.report_prescription_document</field>
+        <field name="print_report_name">'Prescription - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_pet_prescription" />
+    </record>
+
+    <template id="report_prescription_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: sans-serif; color: #2C2420;">
+                        <div style="border-bottom: 3px solid #E06D53; padding-bottom: 12px; margin-bottom: 18px;">
+                            <h2 style="margin: 0; color: #D95F43;">PashuMitra Veterinary Prescription (Rx)</h2>
+                            <p style="margin: 4px 0 0; color: #6E5F57;">
+                                <strong>Ref:</strong> <span t-field="o.name" /> ·
+                                <strong>Date:</strong> <span t-field="o.date" />
+                            </p>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Pet:</strong> <span t-field="o.pet_id.name" /> (<span t-field="o.pet_id.species_id" />)<br />
+                                <strong>Breed:</strong> <span t-field="o.pet_id.breed_id" /><br />
+                                <strong>Weight:</strong> <span t-field="o.pet_id.weight" /> kg
+                            </div>
+                            <div class="col-6 text-end">
+                                <strong>Pet Family:</strong> <span t-field="o.owner_id.name" /><br />
+                                <strong>Phone:</strong> <span t-field="o.owner_id.phone" /><br />
+                                <strong>Veterinarian:</strong> <span t-field="o.doctor_id.name" />
+                            </div>
+                        </div>
+                        <table class="table table-bordered" style="margin-top: 14px;">
+                            <thead style="background-color: #FFF2E8;">
+                                <tr>
+                                    <th>Medicine</th>
+                                    <th>Dosage</th>
+                                    <th>Frequency</th>
+                                    <th>Duration</th>
+                                    <th>Qty</th>
+                                    <th>Instructions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td><span t-field="line.product_id.display_name" /></td>
+                                    <td><span t-field="line.dosage" /></td>
+                                    <td><span t-field="line.frequency" /></td>
+                                    <td><span t-field="line.duration_days" /> days</td>
+                                    <td><span t-field="line.quantity" /></td>
+                                    <td><span t-field="line.instructions" /></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div t-if="o.notes" class="mt-3 p-3" style="background-color: #FAF6F0; border-left: 3px solid #E06D53;">
+                            <strong>Advice &amp; Notes:</strong>
+                            <p class="mb-0" t-field="o.notes" />
+                        </div>
+                        <div class="mt-5 text-end">
+                            <p style="margin-bottom: 2px;">______________________________</p>
+                            <strong><span t-field="o.doctor_id.name" /></strong><br />
+                            <span style="color: #6E5F57;">Registered Veterinarian · PashuMitra</span>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

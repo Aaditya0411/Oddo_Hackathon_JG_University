@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_partner_form_pashumitra" model="ir.ui.view">
+        <field name="name">res.partner.form.pashumitra</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button
+                    name="action_view_family_members"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-users"
+                    invisible="family_member_count == 0"
+                >
+                    <field name="family_member_count" widget="statinfo" string="Family" />
+                </button>
+            </div>
+            <notebook position="inside">
+                <page string="Pet Family" name="pashumitra_family">
+                    <group>
+                        <group string="Household Details">
+                            <field name="is_pet_family" />
+                            <field name="family_code" invisible="not family_code" />
+                            <field name="family_head_id" />
+                            <field name="preferred_doctor_id" options="{'no_create': True}" />
+                        </group>
+                        <group string="Emergency &amp; Preferences">
+                            <field name="emergency_contact_name" />
+                            <field name="emergency_contact_phone" />
+                            <field name="whatsapp_opt_in" />
+                            <field name="upi_id" placeholder="name@upi" />
+                        </group>
+                    </group>
+                    <separator string="Linked Family Members" />
+                    <field name="family_member_ids">
+                        <list>
+                            <field name="name" />
+                            <field name="phone" />
+                            <field name="email" />
+                            <field name="pet_count" />
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <record id="view_partner_search_pashumitra" model="ir.ui.view">
+        <field name="name">res.partner.search.pashumitra</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="family_code" />
+            </field>
+            <filter name="type_person" position="before">
+                <filter
+                    name="filter_pet_family"
+                    string="Pet Families"
+                    domain="[('is_pet_family', '=', True)]"
+                />
+                <separator />
+            </filter>
+        </field>
+    </record>
+</odoo>

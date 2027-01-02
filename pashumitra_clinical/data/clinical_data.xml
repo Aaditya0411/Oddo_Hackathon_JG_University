@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- Core PashuMitra Service Packages (exact hackathon pricing in INR) -->
+    <record id="service_puppy_starter_pack" model="product.product">
+        <field name="name">Puppy Starter Pack</field>
+        <field name="type">service</field>
+        <field name="invoice_policy">order</field>
+        <field name="purchase_ok" eval="False" />
+        <field name="categ_id" ref="pet_care_management.product_category_services" />
+        <field name="list_price">4500.0</field>
+        <field name="description_sale">Includes 2 vet check-ups, 3 core puppy vaccinations, deworming, and nutrition guidance.</field>
+    </record>
+    <record id="service_annual_wellness_plan" model="product.product">
+        <field name="name">Annual Wellness Plan (per year)</field>
+        <field name="type">service</field>
+        <field name="invoice_policy">order</field>
+        <field name="purchase_ok" eval="False" />
+        <field name="categ_id" ref="pet_care_management.product_category_services" />
+        <field name="list_price">8000.0</field>
+        <field name="description_sale">Year-round preventive care: 6 consultations, 2 annual vaccines, priority booking, and wellness reminders.</field>
+    </record>
+    <record id="service_pm_full_grooming" model="product.product">
+        <field name="name">Full Grooming Package</field>
+        <field name="type">service</field>
+        <field name="invoice_policy">order</field>
+        <field name="purchase_ok" eval="False" />
+        <field name="categ_id" ref="pet_care_management.product_category_services" />
+        <field name="list_price">1500.0</field>
+        <field name="description_sale">Complete bath, blow dry, breed haircut, nail trim, ear cleaning, and sanitary trim.</field>
+    </record>
+</odoo>

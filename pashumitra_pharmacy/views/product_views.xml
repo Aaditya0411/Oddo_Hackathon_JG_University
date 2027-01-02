@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_product_template_form_pharmacy" model="ir.ui.view">
+        <field name="name">product.template.form.pashumitra.pharmacy</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view" />
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button
+                    name="action_open_reorder_wizard"
+                    string="Reorder Stock"
+                    type="object"
+                    class="btn-primary"
+                    invisible="not is_pet_medicine"
+                    groups="pet_care_management.group_receptionist"
+                />
+            </header>
+            <notebook position="inside">
+                <page string="Veterinary Pharmacy" name="pashumitra_pharmacy">
+                    <group>
+                        <group string="Medicine Details">
+                            <field name="is_pet_medicine" />
+                            <field name="medicine_category" invisible="not is_pet_medicine" />
+                            <field name="dosage_form" invisible="not is_pet_medicine" />
+                            <field name="requires_prescription" invisible="not is_pet_medicine" />
+                        </group>
+                        <group string="Stock &amp; Storage" invisible="not is_pet_medicine">
+                            <field name="active_ingredient" />
+                            <field name="storage_instructions" />
+                            <field name="min_stock_alert_qty" />
+                            <field name="is_low_stock" widget="boolean_toggle" readonly="1" />
+                        </group>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <record id="view_pashumitra_medicine_list" model="ir.ui.view">
+        <field name="name">product.template.list.pashumitra.pharmacy</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list string="Veterinary Medicines" decoration-danger="is_low_stock">
+                <field name="name" />
+                <field name="medicine_category" />
+                <field name="dosage_form" />
+                <field name="requires_prescription" widget="boolean_toggle" />
+                <field name="qty_available" string="On Hand" />
+                <field name="min_stock_alert_qty" string="Min Qty" />
+                <field name="list_price" string="Price (INR)" />
+                <field name="is_low_stock" string="Low Stock" widget="badge" decoration-danger="is_low_stock" decoration-success="not is_low_stock" />
+                <button
+                    name="action_open_reorder_wizard"
+                    string="Reorder"
+                    type="object"
+                    icon="fa-shopping-cart"
+                    groups="pet_care_management.group_receptionist"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pashumitra_medicine_search" model="ir.ui.view">
+        <field name="name">product.template.search.pashumitra.pharmacy</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <search string="Medicines">
+                <field name="name" />
+                <field name="active_ingredient" />
+                <field name="medicine_category" />
+                <filter name="low_stock" string="Low Stock" domain="[('is_low_stock', '=', True)]" />
+                <filter name="rx_only" string="Prescription Required" domain="[('requires_prescription', '=', True)]" />
+                <separator />
+                <filter name="group_category" string="Category" context="{'group_by': 'medicine_category'}" />
+            </search>
+        </field>
+    </record>
+</odoo>

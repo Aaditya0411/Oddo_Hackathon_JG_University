@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_move_form_pashumitra" model="ir.ui.view">
+        <field name="name">account.move.form.pashumitra</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <field name="invoice_date" position="after">
+                <field name="pet_id" invisible="move_type not in ('out_invoice', 'out_refund')" />
+                <field name="payment_channel" invisible="move_type not in ('out_invoice', 'out_refund')" />
+                <field name="upi_reference" invisible="payment_channel != 'upi'" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_move_line_pivot_pashumitra" model="ir.ui.view">
+        <field name="name">account.move.line.pivot.pashumitra</field>
+        <field name="model">account.move.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Clinic Revenue Analytics">
+                <field name="product_id" type="row" />
+                <field name="date" interval="month" type="col" />
+                <field name="price_subtotal" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_pashumitra_invoices" model="ir.actions.act_window">
+        <field name="name">GST Invoices</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="domain">[('move_type', '=', 'out_invoice')]</field>
+        <field name="context">{'default_move_type': 'out_invoice'}</field>
+    </record>
+
+    <record id="action_pashumitra_payments" model="ir.actions.act_window">
+        <field name="name">Payments (Cash / Card / UPI)</field>
+        <field name="res_model">account.payment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('payment_type', '=', 'inbound')]</field>
+        <field name="context">{'default_payment_type': 'inbound'}</field>
+    </record>
+
+    <record id="action_pashumitra_revenue_analytics" model="ir.actions.act_window">
+        <field name="name">Revenue Analytics</field>
+        <field name="res_model">account.move.line</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="domain">[('move_id.move_type', '=', 'out_invoice'), ('move_id.state', '=', 'posted'), ('product_id', '!=', False)]</field>
+    </record>
+
+    <menuitem
+        id="menu_billing_invoices"
+        name="GST Invoices"
+        parent="pashumitra_core.menu_pashumitra_billing"
+        action="action_pashumitra_invoices"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_billing_payments"
+        name="Payments (Cash/Card/UPI)"
+        parent="pashumitra_core.menu_pashumitra_billing"
+        action="action_pashumitra_payments"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_billing_revenue"
+        name="Revenue Analytics"
+        parent="pashumitra_core.menu_pashumitra_billing"
+        action="action_pashumitra_revenue_analytics"
+        sequence="30"
+    />
+</odoo>

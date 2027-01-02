@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- PashuMitra India Clinic Company (INR, Asia/Kolkata, Gujarat) -->
+    <record id="pashumitra_company" model="res.company">
+        <field name="name">PashuMitra Veterinary &amp; Pet Care</field>
+        <field name="clinic_tagline">Compassionate Veterinary Care, Grooming &amp; Boarding</field>
+        <field name="clinic_registration_no">GJ-VET-2027-0418</field>
+        <field name="clinic_emergency_phone">+91 98250 11223</field>
+        <field name="street">14, Navrangpura Pet Wellness Avenue</field>
+        <field name="city">Ahmedabad</field>
+        <field name="zip">380009</field>
+        <field name="state_id" ref="base.state_in_gj" />
+        <field name="country_id" ref="base.in" />
+        <field name="currency_id" ref="base.INR" />
+        <field name="vat">24ABCDE1234F1Z5</field>
+        <field name="clinic_gstin">24ABCDE1234F1Z5</field>
+        <field name="phone">+91 79 2640 8899</field>
+        <field name="email">care@pashumitra.example.com</field>
+        <field name="external_report_layout_id" ref="web.external_layout_standard" />
+    </record>
+
+    <!-- 3 Veterinarians -->
+    <record id="pm_user_vet_1" model="res.users">
+        <field name="name">Dr. Aarav Mehta</field>
+        <field name="login">pm_vet_aarav</field>
+        <field name="password">pashumitra123</field>
+        <field name="email">aarav.mehta@pashumitra.example.com</field>
+        <field name="tz">Asia/Kolkata</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="company_ids" eval="[Command.set([ref('pashumitra_company')])]" />
+        <field name="groups_id" eval="[Command.set([ref('pet_care_management.group_doctor')])]" />
+    </record>
+    <record id="pm_user_vet_2" model="res.users">
+        <field name="name">Dr. Priya Nair</field>
+        <field name="login">pm_vet_priya</field>
+        <field name="password">pashumitra123</field>
+        <field name="email">priya.nair@pashumitra.example.com</field>
+        <field name="tz">Asia/Kolkata</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="company_ids" eval="[Command.set([ref('pashumitra_company')])]" />
+        <field name="groups_id" eval="[Command.set([ref('pet_care_management.group_doctor')])]" />
+    </record>
+    <record id="pm_user_vet_3" model="res.users">
+        <field name="name">Dr. Rohan Deshmukh</field>
+        <field name="login">pm_vet_rohan</field>
+        <field name="password">pashumitra123</field>
+        <field name="email">rohan.deshmukh@pashumitra.example.com</field>
+        <field name="tz">Asia/Kolkata</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="company_ids" eval="[Command.set([ref('pashumitra_company')])]" />
+        <field name="groups_id" eval="[Command.set([ref('pet_care_management.group_doctor')])]" />
+    </record>
+
+    <!-- 4 Groomers -->
+    <record id="pm_user_groomer_1" model="res.users">
+        <field name="name">Kiran Joshi</field>
+        <field name="login">pm_groomer_kiran</field>
+        <field name="password">pashumitra123</field>
+        <field name="email">kiran.joshi@pashumitra.example.com</field>
+        <field name="tz">Asia/Kolkata</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="company_ids" eval="[Command.set([ref('pashumitra_company')])]" />
+        <field name="groups_id" eval="[Command.set([ref('pet_care_management.group_groomer')])]" />
+    </record>
+    <record id="pm_user_groomer_2" model="res.users">
+        <field name="name">Neha Sharma</field>
+        <field name="login">pm_groomer_neha</field>
+        <field name="password">pashumitra123</field>
+        <field name="email">neha.sharma@pashumitra.example.com</field>
+        <field name="tz">Asia/Kolkata</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="company_ids" eval="[Command.set([ref('pashumitra_company')])]" />
+        <field name="groups_id" eval="[Command.set([ref('pet_care_management.group_groomer')])]" />
+    </record>
+    <record id="pm_user_groomer_3" model="res.users">
+        <field name="name">Vikram Solanki</field>
+        <field name="login">pm_groomer_vikram</field>
+        <field name="password">pashumitra123</field>
+        <field name="email">vikram.solanki@pashumitra.example.com</field>
+        <field name="tz">Asia/Kolkata</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="company_ids" eval="[Command.set([ref('pashumitra_company')])]" />
+        <field name="groups_id" eval="[Command.set([ref('pet_care_management.group_groomer')])]" />
+    </record>
+    <record id="pm_user_groomer_4" model="res.users">
+        <field name="name">Anjali Verma</field>
+        <field name="login">pm_groomer_anjali</field>
+        <field name="password">pashumitra123</field>
+        <field name="email">anjali.verma@pashumitra.example.com</field>
+        <field name="tz">Asia/Kolkata</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="company_ids" eval="[Command.set([ref('pashumitra_company')])]" />
+        <field name="groups_id" eval="[Command.set([ref('pet_care_management.group_groomer')])]" />
+    </record>
+
+    <!-- Receptionist & Manager -->
+    <record id="pm_user_receptionist" model="res.users">
+        <field name="name">Meera Patel</field>
+        <field name="login">pm_receptionist</field>
+        <field name="password">pashumitra123</field>
+        <field name="email">meera.patel@pashumitra.example.com</field>
+        <field name="tz">Asia/Kolkata</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="company_ids" eval="[Command.set([ref('pashumitra_company')])]" />
+        <field name="groups_id" eval="[Command.set([ref('pet_care_management.group_receptionist')])]" />
+    </record>
+    <record id="pm_user_manager" model="res.users">
+        <field name="name">Rajesh Patel</field>
+        <field name="login">pm_manager</field>
+        <field name="password">pashumitra123</field>
+        <field name="email">rajesh.patel@pashumitra.example.com</field>
+        <field name="tz">Asia/Kolkata</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="company_ids" eval="[Command.set([ref('pashumitra_company')])]" />
+        <field name="groups_id" eval="[Command.set([ref('pet_care_management.group_manager')])]" />
+    </record>
+
+    <!-- Allow admin to switch into PashuMitra Clinic -->
+    <record id="base.user_admin" model="res.users">
+        <field name="company_ids" eval="[Command.link(ref('pashumitra_company'))]" />
+        <field name="company_id" ref="pashumitra_company" />
+    </record>
+
+    <!-- Clinic Working Hours (Asia/Kolkata) -->
+    <record id="pm_calendar_clinic" model="resource.calendar">
+        <field name="name">PashuMitra Clinic Hours (Mon–Sat)</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="tz">Asia/Kolkata</field>
+        <field
+            name="attendance_ids"
+            eval="[
+                Command.clear(),
+                Command.create({'name': 'Morning/Afternoon', 'dayofweek': '0', 'hour_from': 9, 'hour_to': 19}),
+                Command.create({'name': 'Morning/Afternoon', 'dayofweek': '1', 'hour_from': 9, 'hour_to': 19}),
+                Command.create({'name': 'Morning/Afternoon', 'dayofweek': '2', 'hour_from': 9, 'hour_to': 19}),
+                Command.create({'name': 'Morning/Afternoon', 'dayofweek': '3', 'hour_from': 9, 'hour_to': 19}),
+                Command.create({'name': 'Morning/Afternoon', 'dayofweek': '4', 'hour_from': 9, 'hour_to': 19}),
+                Command.create({'name': 'Saturday', 'dayofweek': '5', 'hour_from': 9, 'hour_to': 18}),
+            ]"
+        />
+    </record>
+
+    <!-- 2 Consultation Rooms & 1 Grooming Bay -->
+    <record id="pm_room_1" model="resource.resource">
+        <field name="name">Consultation Room 1</field>
+        <field name="resource_type">material</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="calendar_id" ref="pm_calendar_clinic" />
+        <field name="tz">Asia/Kolkata</field>
+    </record>
+    <record id="pm_room_2" model="resource.resource">
+        <field name="name">Consultation Room 2</field>
+        <field name="resource_type">material</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="calendar_id" ref="pm_calendar_clinic" />
+        <field name="tz">Asia/Kolkata</field>
+    </record>
+    <record id="pm_grooming_bay_1" model="resource.resource">
+        <field name="name">Grooming Bay 1</field>
+        <field name="resource_type">material</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="calendar_id" ref="pm_calendar_clinic" />
+        <field name="tz">Asia/Kolkata</field>
+    </record>
+
+    <!-- Staff Resources -->
+    <record id="pm_res_vet_1" model="resource.resource">
+        <field name="name">Dr. Aarav Mehta</field>
+        <field name="resource_type">user</field>
+        <field name="user_id" ref="pm_user_vet_1" />
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="calendar_id" ref="pm_calendar_clinic" />
+        <field name="tz">Asia/Kolkata</field>
+    </record>
+    <record id="pm_res_vet_2" model="resource.resource">
+        <field name="name">Dr. Priya Nair</field>
+        <field name="resource_type">user</field>
+        <field name="user_id" ref="pm_user_vet_2" />
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="calendar_id" ref="pm_calendar_clinic" />
+        <field name="tz">Asia/Kolkata</field>
+    </record>
+    <record id="pm_res_vet_3" model="resource.resource">
+        <field name="name">Dr. Rohan Deshmukh</field>
+        <field name="resource_type">user</field>
+        <field name="user_id" ref="pm_user_vet_3" />
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="calendar_id" ref="pm_calendar_clinic" />
+        <field name="tz">Asia/Kolkata</field>
+    </record>
+    <record id="pm_res_groomer_1" model="resource.resource">
+        <field name="name">Kiran Joshi</field>
+        <field name="resource_type">user</field>
+        <field name="user_id" ref="pm_user_groomer_1" />
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="calendar_id" ref="pm_calendar_clinic" />
+        <field name="tz">Asia/Kolkata</field>
+    </record>
+    <record id="pm_res_groomer_2" model="resource.resource">
+        <field name="name">Neha Sharma</field>
+        <field name="resource_type">user</field>
+        <field name="user_id" ref="pm_user_groomer_2" />
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="calendar_id" ref="pm_calendar_clinic" />
+        <field name="tz">Asia/Kolkata</field>
+    </record>
+    <record id="pm_res_groomer_3" model="resource.resource">
+        <field name="name">Vikram Solanki</field>
+        <field name="resource_type">user</field>
+        <field name="user_id" ref="pm_user_groomer_3" />
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="calendar_id" ref="pm_calendar_clinic" />
+        <field name="tz">Asia/Kolkata</field>
+    </record>
+    <record id="pm_res_groomer_4" model="resource.resource">
+        <field name="name">Anjali Verma</field>
+        <field name="resource_type">user</field>
+        <field name="user_id" ref="pm_user_groomer_4" />
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="calendar_id" ref="pm_calendar_clinic" />
+        <field name="tz">Asia/Kolkata</field>
+    </record>
+
+    <!-- Booking Combinations: Vets + Consultation Rooms, Groomers + Grooming Bay -->
+    <record id="pm_combo_vet_1" model="resource.booking.combination">
+        <field name="name">Dr. Aarav Mehta · Room 1</field>
+        <field name="resource_ids" eval="[Command.set([ref('pm_res_vet_1'), ref('pm_room_1')])]" />
+    </record>
+    <record id="pm_combo_vet_2" model="resource.booking.combination">
+        <field name="name">Dr. Priya Nair · Room 2</field>
+        <field name="resource_ids" eval="[Command.set([ref('pm_res_vet_2'), ref('pm_room_2')])]" />
+    </record>
+    <record id="pm_combo_vet_3" model="resource.booking.combination">
+        <field name="name">Dr. Rohan Deshmukh · Room 1</field>
+        <field name="resource_ids" eval="[Command.set([ref('pm_res_vet_3'), ref('pm_room_1')])]" />
+    </record>
+    <record id="pm_combo_groomer_1" model="resource.booking.combination">
+        <field name="name">Kiran Joshi · Grooming Bay 1</field>
+        <field name="resource_ids" eval="[Command.set([ref('pm_res_groomer_1'), ref('pm_grooming_bay_1')])]" />
+    </record>
+    <record id="pm_combo_groomer_2" model="resource.booking.combination">
+        <field name="name">Neha Sharma · Grooming Bay 1</field>
+        <field name="resource_ids" eval="[Command.set([ref('pm_res_groomer_2'), ref('pm_grooming_bay_1')])]" />
+    </record>
+    <record id="pm_combo_groomer_3" model="resource.booking.combination">
+        <field name="name">Vikram Solanki · Grooming Bay 1</field>
+        <field name="resource_ids" eval="[Command.set([ref('pm_res_groomer_3'), ref('pm_grooming_bay_1')])]" />
+    </record>
+    <record id="pm_combo_groomer_4" model="resource.booking.combination">
+        <field name="name">Anjali Verma · Grooming Bay 1</field>
+        <field name="resource_ids" eval="[Command.set([ref('pm_res_groomer_4'), ref('pm_grooming_bay_1')])]" />
+    </record>
+
+    <!-- Appointment Types -->
+    <record id="pm_type_consultation" model="resource.booking.type">
+        <field name="name">Vet Consultation</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="duration">0.5</field>
+        <field name="resource_calendar_id" ref="pm_calendar_clinic" />
+        <field name="location">PashuMitra Clinic, Navrangpura, Ahmedabad</field>
+        <field
+            name="combination_rel_ids"
+            eval="[
+                Command.create({'combination_id': ref('pm_combo_vet_1')}),
+                Command.create({'combination_id': ref('pm_combo_vet_2')}),
+                Command.create({'combination_id': ref('pm_combo_vet_3')}),
+            ]"
+        />
+    </record>
+    <record id="pm_type_vaccination" model="resource.booking.type">
+        <field name="name">Vaccination Visit</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="duration">0.5</field>
+        <field name="resource_calendar_id" ref="pm_calendar_clinic" />
+        <field name="location">PashuMitra Clinic, Navrangpura, Ahmedabad</field>
+        <field
+            name="combination_rel_ids"
+            eval="[
+                Command.create({'combination_id': ref('pm_combo_vet_1')}),
+                Command.create({'combination_id': ref('pm_combo_vet_2')}),
+                Command.create({'combination_id': ref('pm_combo_vet_3')}),
+            ]"
+        />
+    </record>
+    <record id="pm_type_grooming" model="resource.booking.type">
+        <field name="name">Full Grooming</field>
+        <field name="company_id" ref="pashumitra_company" />
+        <field name="duration">1.5</field>
+        <field name="resource_calendar_id" ref="pm_calendar_clinic" />
+        <field name="location">Grooming Bay 1, PashuMitra Clinic</field>
+        <field
+            name="combination_rel_ids"
+            eval="[
+                Command.create({'combination_id': ref('pm_combo_groomer_1')}),
+                Command.create({'combination_id': ref('pm_combo_groomer_2')}),
+                Command.create({'combination_id': ref('pm_combo_groomer_3')}),
+                Command.create({'combination_id': ref('pm_combo_groomer_4')}),
+            ]"
+        />
+    </record>
+
+    <!-- Sample Indian Pet Families -->
+    <record id="pm_family_sharma" model="res.partner">
+        <field name="name">Kavita Sharma</field>
+        <field name="is_pet_family" eval="True" />
+        <field name="street">B-204, Shyamal Residency, Satellite</field>
+        <field name="city">Ahmedabad</field>
+        <field name="zip">380015</field>
+        <field name="state_id" ref="base.state_in_gj" />
+        <field name="country_id" ref="base.in" />
+        <field name="phone">+91 98251 34567</field>
+        <field name="email">kavita.sharma@example.com</field>
+        <field name="emergency_contact_name">Amit Sharma</field>
+        <field name="emergency_contact_phone">+91 98251 34568</field>
+        <field name="preferred_doctor_id" ref="pm_user_vet_1" />
+        <field name="upi_id">kavita.sharma@okaxis</field>
+    </record>
+    <record id="pm_family_patel" model="res.partner">
+        <field name="name">Siddharth Patel</field>
+        <field name="is_pet_family" eval="True" />
+        <field name="street">12, Gulmohar Park, Bodakdev</field>
+        <field name="city">Ahmedabad</field>
+        <field name="zip">380054</field>
+        <field name="state_id" ref="base.state_in_gj" />
+        <field name="country_id" ref="base.in" />
+        <field name="phone">+91 98790 45678</field>
+        <field name="email">siddharth.patel@example.com</field>
+        <field name="emergency_contact_name">Nidhi Patel</field>
+        <field name="emergency_contact_phone">+91 98790 45679</field>
+        <field name="preferred_doctor_id" ref="pm_user_vet_2" />
+        <field name="upi_id">sidpatel@ybl</field>
+    </record>
+    <record id="pm_family_iyer" model="res.partner">
+        <field name="name">Ananya Iyer</field>
+        <field name="is_pet_family" eval="True" />
+        <field name="street">7, Shanti Niketan Society, Vastrapur</field>
+        <field name="city">Ahmedabad</field>
+        <field name="zip">380015</field>
+        <field name="state_id" ref="base.state_in_gj" />
+        <field name="country_id" ref="base.in" />
+        <field name="phone">+91 98982 56789</field>
+        <field name="email">ananya.iyer@example.com</field>
+        <field name="emergency_contact_name">Karthik Iyer</field>
+        <field name="emergency_contact_phone">+91 98982 56790</field>
+        <field name="preferred_doctor_id" ref="pm_user_vet_1" />
+        <field name="upi_id">ananya.iyer@okhdfcbank</field>
+    </record>
+    <record id="pm_family_kapoor" model="res.partner">
+        <field name="name">Rohan Kapoor</field>
+        <field name="is_pet_family" eval="True" />
+        <field name="street">45, Prahlad Nagar Greens</field>
+        <field name="city">Ahmedabad</field>
+        <field name="zip">380015</field>
+        <field name="state_id" ref="base.state_in_gj" />
+        <field name="country_id" ref="base.in" />
+        <field name="phone">+91 99099 67890</field>
+        <field name="email">rohan.kapoor@example.com</field>
+        <field name="preferred_doctor_id" ref="pm_user_vet_3" />
+    </record>
+
+    <!-- Sample Family Member (secondary contact linked to Sharma family) -->
+    <record id="pm_family_sharma_member" model="res.partner">
+        <field name="name">Amit Sharma</field>
+        <field name="is_pet_family" eval="True" />
+        <field name="family_head_id" ref="pm_family_sharma" />
+        <field name="phone">+91 98251 34568</field>
+        <field name="email">amit.sharma@example.com</field>
+    </record>
+
+    <!-- Sample Pets -->
+    <record id="pm_pet_bruno" model="animal">
+        <field name="name">Bruno</field>
+        <field name="owner_id" ref="pm_family_sharma" />
+        <field name="species_id" ref="animal.dog" />
+        <field name="breed_id" ref="pet_care_management.breed_dog_unknown" />
+        <field name="gender">male</field>
+        <field name="neutered" eval="True" />
+        <field name="weight">28.5</field>
+        <field name="birth_date" eval="DateTime.today() - relativedelta(years=3, months=2)" />
+        <field name="temperament">calm</field>
+        <field name="feeding_schedule">2 meals/day — 8:00 AM and 7:30 PM</field>
+        <field name="diet_notes">Home-cooked rice, chicken &amp; kibble mix. No dairy.</field>
+        <field name="allergies">Chicken-free treats only during summer rash</field>
+    </record>
+    <record id="pm_pet_milo" model="animal">
+        <field name="name">Milo</field>
+        <field name="owner_id" ref="pm_family_patel" />
+        <field name="species_id" ref="animal.dog" />
+        <field name="breed_id" ref="animal.beagle" />
+        <field name="gender">male</field>
+        <field name="weight">10.4</field>
+        <field name="birth_date" eval="DateTime.today() - relativedelta(months=7)" />
+        <field name="temperament">energetic</field>
+        <field name="feeding_schedule">3 small meals/day (puppy schedule)</field>
+        <field name="diet_notes">Royal Canin Mini Puppy kibble</field>
+    </record>
+    <record id="pm_pet_simba" model="animal">
+        <field name="name">Simba</field>
+        <field name="owner_id" ref="pm_family_iyer" />
+        <field name="species_id" ref="animal.cat" />
+        <field name="breed_id" ref="pet_care_management.breed_cat_unknown" />
+        <field name="gender">male</field>
+        <field name="neutered" eval="True" />
+        <field name="weight">4.6</field>
+        <field name="birth_date" eval="DateTime.today() - relativedelta(years=2, months=4)" />
+        <field name="temperament">shy</field>
+        <field name="care_alert">Shy around loud dryers — use quiet grooming mode</field>
+        <field name="feeding_schedule">2 meals/day wet food + free dry grazing</field>
+    </record>
+    <record id="pm_pet_luna" model="animal">
+        <field name="name">Luna</field>
+        <field name="owner_id" ref="pm_family_iyer" />
+        <field name="species_id" ref="animal.cat" />
+        <field name="breed_id" ref="pet_care_management.breed_siamese" />
+        <field name="gender">female</field>
+        <field name="weight">3.8</field>
+        <field name="birth_date" eval="DateTime.today() - relativedelta(years=1, months=6)" />
+        <field name="temperament">calm</field>
+        <field name="feeding_schedule">2 meals/day — 8:30 AM and 8:00 PM</field>
+    </record>
+    <record id="pm_pet_sheru" model="animal">
+        <field name="name">Sheru</field>
+        <field name="owner_id" ref="pm_family_kapoor" />
+        <field name="species_id" ref="animal.dog" />
+        <field name="breed_id" ref="animal.german_shepard" />
+        <field name="gender">male</field>
+        <field name="weight">35.0</field>
+        <field name="birth_date" eval="DateTime.today() - relativedelta(years=5)" />
+        <field name="temperament">caution</field>
+        <field name="care_alert">Protective around strangers — slow introduction required</field>
+        <field name="handling_notes">Keep leash short near other dogs in lobby.</field>
+        <field name="feeding_schedule">2 meals/day — 7:30 AM and 7:00 PM</field>
+    </record>
+</odoo>

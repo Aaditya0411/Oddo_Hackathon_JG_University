@@ -1,0 +1,45 @@
+# PashuMitra - Local Odoo 18.0 Community + PostgreSQL 16 Stack
+# Usage: docker compose up --build
+name: pashumitra
+
+services:
+  odoo:
+    build: .
+    command: bash /mnt/pashumitra/docker/start-demo.sh
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${DB_PASSWORD:-odoo}
+      ODOO_PORT: ${ODOO_PORT:-8069}
+    ports:
+      - 127.0.0.1:${ODOO_PORT:-8069}:${ODOO_PORT:-8069}
+    volumes:
+      - .:/mnt/pashumitra:ro
+      - odoo-data:/var/lib/odoo
+    healthcheck:
+      test: curl --fail --silent --output /dev/null http://localhost:$$ODOO_PORT/web/login
+      interval: 5s
+      timeout: 30s
+      start_period: 15m
+      retries: 5
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-odoo}
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready --host=localhost --username=odoo
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  odoo-data:
+  db-data:

@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pet_medical_record_doctor,pet.medical.record.doctor,model_pet_medical_record,pet_care_management.group_doctor,1,1,1,0
+access_pet_medical_record_manager,pet.medical.record.manager,model_pet_medical_record,pet_care_management.group_manager,1,0,0,0
+access_pet_prescription_doctor,pet.prescription.doctor,model_pet_prescription,pet_care_management.group_doctor,1,1,1,0
+access_pet_prescription_receptionist,pet.prescription.receptionist,model_pet_prescription,pet_care_management.group_receptionist,1,1,0,0
+access_pet_prescription_line_doctor,pet.prescription.line.doctor,model_pet_prescription_line,pet_care_management.group_doctor,1,1,1,1
+access_pet_prescription_line_receptionist,pet.prescription.line.receptionist,model_pet_prescription_line,pet_care_management.group_receptionist,1,0,0,0
+access_pet_grooming_record_groomer,pet.grooming.record.groomer,model_pet_grooming_record,pet_care_management.group_groomer,1,1,1,0
+access_pet_grooming_record_doctor,pet.grooming.record.doctor,model_pet_grooming_record,pet_care_management.group_doctor,1,0,0,0
+access_pet_grooming_record_receptionist,pet.grooming.record.receptionist,model_pet_grooming_record,pet_care_management.group_receptionist,1,0,0,0
+access_pet_grooming_record_manager,pet.grooming.record.manager,model_pet_grooming_record,pet_care_management.group_manager,1,1,1,1
+access_pet_wellness_plan_doctor,pet.wellness.plan.doctor,model_pet_wellness_plan,pet_care_management.group_doctor,1,0,0,0
+access_pet_wellness_plan_receptionist,pet.wellness.plan.receptionist,model_pet_wellness_plan,pet_care_management.group_receptionist,1,1,1,0
+access_pet_wellness_plan_manager,pet.wellness.plan.manager,model_pet_wellness_plan,pet_care_management.group_manager,1,1,1,1

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="product_category_pharmacy" model="product.category">
+        <field name="name">Veterinary Pharmacy</field>
+    </record>
+
+    <record id="med_amoxicillin" model="product.template">
+        <field name="name">Amoxicillin-Clavulanate 250mg Tab</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True" />
+        <field name="tracking">lot</field>
+        <field name="use_expiration_date" eval="True" />
+        <field name="expiration_time">365</field>
+        <field name="alert_time">30</field>
+        <field name="categ_id" ref="product_category_pharmacy" />
+        <field name="is_pet_medicine" eval="True" />
+        <field name="medicine_category">antibiotic</field>
+        <field name="requires_prescription" eval="True" />
+        <field name="dosage_form">tablet</field>
+        <field name="active_ingredient">Amoxicillin 200mg + Clavulanic Acid 50mg</field>
+        <field name="list_price">280</field>
+        <field name="standard_price">160</field>
+        <field name="min_stock_alert_qty">15</field>
+    </record>
+
+    <record id="med_rabies_vaccine" model="product.template">
+        <field name="name">Nobivac Rabies Vaccine (1 Dose)</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True" />
+        <field name="tracking">lot</field>
+        <field name="use_expiration_date" eval="True" />
+        <field name="expiration_time">365</field>
+        <field name="alert_time">45</field>
+        <field name="categ_id" ref="product_category_pharmacy" />
+        <field name="is_pet_medicine" eval="True" />
+        <field name="medicine_category">vaccine</field>
+        <field name="requires_prescription" eval="True" />
+        <field name="dosage_form">injection</field>
+        <field name="active_ingredient">Inactivated Rabies Virus</field>
+        <field name="storage_instructions">Refrigerate at 2°C – 8°C. Do not freeze.</field>
+        <field name="list_price">450</field>
+        <field name="standard_price">240</field>
+        <field name="min_stock_alert_qty">12</field>
+    </record>
+
+    <record id="med_dewormer" model="product.template">
+        <field name="name">Drontal Plus Deworming Tablet</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True" />
+        <field name="tracking">lot</field>
+        <field name="use_expiration_date" eval="True" />
+        <field name="expiration_time">540</field>
+        <field name="alert_time">30</field>
+        <field name="categ_id" ref="product_category_pharmacy" />
+        <field name="is_pet_medicine" eval="True" />
+        <field name="medicine_category">parasiticide</field>
+        <field name="requires_prescription" eval="False" />
+        <field name="dosage_form">tablet</field>
+        <field name="active_ingredient">Praziquantel + Pyrantel + Febantel</field>
+        <field name="list_price">190</field>
+        <field name="standard_price">105</field>
+        <field name="min_stock_alert_qty">20</field>
+    </record>
+
+    <record id="med_ear_drops" model="product.template">
+        <field name="name">OtiCalm Veterinary Ear Drops (15ml)</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True" />
+        <field name="tracking">lot</field>
+        <field name="use_expiration_date" eval="True" />
+        <field name="expiration_time">365</field>
+        <field name="alert_time">30</field>
+        <field name="categ_id" ref="product_category_pharmacy" />
+        <field name="is_pet_medicine" eval="True" />
+        <field name="medicine_category">topical</field>
+        <field name="requires_prescription" eval="True" />
+        <field name="dosage_form">drops</field>
+        <field name="active_ingredient">Ofloxacin + Clotrimazole + Betamethasone</field>
+        <field name="list_price">320</field>
+        <field name="standard_price">175</field>
+        <field name="min_stock_alert_qty">8</field>
+    </record>
+
+    <record id="med_multivitamin" model="product.template">
+        <field name="name">PetCoat Omega &amp; Multivitamin Syrup (200ml)</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True" />
+        <field name="tracking">lot</field>
+        <field name="use_expiration_date" eval="True" />
+        <field name="expiration_time">365</field>
+        <field name="alert_time">30</field>
+        <field name="categ_id" ref="product_category_pharmacy" />
+        <field name="is_pet_medicine" eval="True" />
+        <field name="medicine_category">supplement</field>
+        <field name="requires_prescription" eval="False" />
+        <field name="dosage_form">syrup</field>
+        <field name="active_ingredient">Omega-3/6, Vitamin A/D3/E, Biotin</field>
+        <field name="list_price">420</field>
+        <field name="standard_price">230</field>
+        <field name="min_stock_alert_qty">10</field>
+    </record>
+</odoo>

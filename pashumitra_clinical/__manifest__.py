@@ -1,0 +1,32 @@
+{
+    "name": "PashuMitra Clinical & Grooming",
+    "summary": "Medical history, consultations, prescriptions with QWeb PDF, pharmacy dispensing, grooming records with photos, vaccination tracking, and wellness plans",
+    "version": "18.0.1.0.0",
+    "category": "Pet Care Management",
+    "author": "PashuMitra Team (JG University Hackathon)",
+    "license": "AGPL-3",
+    "depends": [
+        "pashumitra_core",
+        "pashumitra_pharmacy",
+        "sale_management",
+    ],
+    "data": [
+        "security/ir.model.access.csv",
+        "data/ir_sequence_data.xml",
+        "data/clinical_data.xml",
+        "report/prescription_report.xml",
+        "views/medical_record_views.xml",
+        "views/prescription_views.xml",
+        "views/grooming_record_views.xml",
+        "views/wellness_plan_views.xml",
+        "views/vaccination_views.xml",
+        "views/animal_views.xml",
+        "views/resource_booking_views.xml",
+        "views/clinical_menus.xml",
+    ],
+    "demo": [
+        "demo/clinical_demo.xml",
+    ],
+    "installable": True,
+    "application": False,
+}

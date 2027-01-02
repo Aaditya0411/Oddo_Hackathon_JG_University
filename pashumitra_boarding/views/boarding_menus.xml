@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_pet_kennels" model="ir.actions.act_window">
+        <field name="name">Kennel Availability (12)</field>
+        <field name="res_model">pet.kennel</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <record id="action_pet_boarding" model="ir.actions.act_window">
+        <field name="name">Boarding Stays</field>
+        <field name="res_model">pet.boarding</field>
+        <field name="view_mode">list,calendar,form,pivot,graph</field>
+    </record>
+
+    <menuitem
+        id="menu_boarding_kennels"
+        name="Kennel Board (8D / 4C)"
+        parent="pashumitra_core.menu_pashumitra_boarding"
+        action="action_pet_kennels"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_boarding_stays"
+        name="Boarding Stays"
+        parent="pashumitra_core.menu_pashumitra_boarding"
+        action="action_pet_boarding"
+        sequence="20"
+    />
+</odoo>

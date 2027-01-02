@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Unified PashuMitra top-level navigation hub -->
+    <record id="action_pashumitra_families" model="ir.actions.act_window">
+        <field name="name">Pet Families</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_pet_family', '=', True)]</field>
+        <field name="context">{'default_is_pet_family': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register a pet family</p>
+            <p>Manage household accounts, emergency contacts, and all their pets in one place.</p>
+        </field>
+    </record>
+
+    <record id="action_pashumitra_pets" model="ir.actions.act_window">
+        <field name="name">Pets</field>
+        <field name="res_model">animal</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register a pet</p>
+            <p>Track species, breed, health details, vaccinations, grooming, and boarding stays.</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_pashumitra_root"
+        name="PashuMitra"
+        sequence="1"
+        web_icon="pashumitra_core,static/description/icon.png"
+    />
+
+    <menuitem
+        id="menu_pashumitra_dashboard_root"
+        name="Overview"
+        parent="menu_pashumitra_root"
+        sequence="5"
+    />
+    <menuitem
+        id="menu_pashumitra_clients"
+        name="Families &amp; Pets"
+        parent="menu_pashumitra_root"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_pashumitra_families"
+        name="Pet Families"
+        parent="menu_pashumitra_clients"
+        action="action_pashumitra_families"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_pashumitra_pets"
+        name="Pets"
+        parent="menu_pashumitra_clients"
+        action="action_pashumitra_pets"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_pashumitra_appointments"
+        name="Appointments"
+        parent="menu_pashumitra_root"
+        action="resource_booking.resource_booking_action"
+        sequence="20"
+        groups="resource_booking.group_user"
+    />
+    <menuitem
+        id="menu_pashumitra_clinical"
+        name="Clinical &amp; Grooming"
+        parent="menu_pashumitra_root"
+        sequence="30"
+    />
+    <menuitem
+        id="menu_pashumitra_boarding"
+        name="Boarding"
+        parent="menu_pashumitra_root"
+        sequence="40"
+    />
+    <menuitem
+        id="menu_pashumitra_pharmacy"
+        name="Pharmacy"
+        parent="menu_pashumitra_root"
+        sequence="50"
+    />
+    <menuitem
+        id="menu_pashumitra_billing"
+        name="Billing &amp; Reports"
+        parent="menu_pashumitra_root"
+        sequence="60"
+        groups="pet_care_management.group_receptionist"
+    />
+    <menuitem
+        id="menu_pashumitra_config"
+        name="Configuration"
+        parent="menu_pashumitra_root"
+        sequence="90"
+        groups="pet_care_management.group_manager"
+    />
+    <menuitem
+        id="menu_pashumitra_booking_types"
+        name="Appointment Types"
+        parent="menu_pashumitra_config"
+        action="resource_booking.resource_booking_type_action"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_pashumitra_booking_combinations"
+        name="Staff &amp; Rooms"
+        parent="menu_pashumitra_config"
+        action="resource_booking.resource_booking_combination_action"
+        sequence="20"
+    />
+</odoo>

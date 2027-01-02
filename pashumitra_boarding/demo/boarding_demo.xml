@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Active & Upcoming Boarding Demo Stays -->
+    <record id="demo_boarding_bruno" model="pet.boarding">
+        <field name="pet_id" ref="pashumitra_core.pm_pet_bruno" />
+        <field name="kennel_id" ref="kennel_dog_01" />
+        <field name="check_in" eval="DateTime.today() - relativedelta(days=1)" />
+        <field name="check_out" eval="DateTime.today() + relativedelta(days=2)" />
+        <field name="state">checked_in</field>
+        <field name="feeding_instructions">Morning 8 AM &amp; Evening 7:30 PM — rice + kibble</field>
+        <field name="belongings">Blue leash, favorite rubber ball, blanket</field>
+    </record>
+    <record id="kennel_dog_01" model="pet.kennel">
+        <field name="state">occupied</field>
+    </record>
+
+    <record id="demo_boarding_simba" model="pet.boarding">
+        <field name="pet_id" ref="pashumitra_core.pm_pet_simba" />
+        <field name="kennel_id" ref="kennel_cat_01" />
+        <field name="check_in" eval="DateTime.today()" />
+        <field name="check_out" eval="DateTime.today() + relativedelta(days=3)" />
+        <field name="state">checked_in</field>
+        <field name="feeding_instructions">Wet food twice daily; quiet corner preferred</field>
+        <field name="belongings">Carrier bag, plush mouse</field>
+    </record>
+    <record id="kennel_cat_01" model="pet.kennel">
+        <field name="state">occupied</field>
+    </record>
+
+    <record id="demo_boarding_milo_upcoming" model="pet.boarding">
+        <field name="pet_id" ref="pashumitra_core.pm_pet_milo" />
+        <field name="kennel_id" ref="kennel_dog_07" />
+        <field name="check_in" eval="DateTime.today() + relativedelta(days=3)" />
+        <field name="check_out" eval="DateTime.today() + relativedelta(days=5)" />
+        <field name="state">reserved</field>
+        <field name="feeding_instructions">Puppy kibble 3 times/day</field>
+    </record>
+
+    <record id="demo_boarding_log_bruno_1" model="pet.boarding.log">
+        <field name="boarding_id" ref="demo_boarding_bruno" />
+        <field name="activity_type">meal</field>
+        <field name="mood">happy</field>
+        <field name="notes">Finished full morning meal happily.</field>
+    </record>
+</odoo>
