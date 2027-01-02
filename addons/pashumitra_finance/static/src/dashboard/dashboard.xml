@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pashumitra_finance.Dashboard">
+        <div class="o_pashumitra_fin_dashboard p-3 p-md-4 h-100 overflow-auto">
+            <div class="pmf_hero d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 p-4 rounded-3">
+                <div>
+                    <h2 class="mb-1 fw-bold">Pharmacy, Inventory &amp; Finance Dashboard</h2>
+                    <p class="mb-0 opacity-75" t-if="this.state.data">
+                        Live stock alerts, GST billing &amp; wellness plans for <t t-out="this.state.data.user_name"/>
+                    </p>
+                </div>
+                <button class="btn btn-light btn-sm fw-semibold" t-on-click="this.loadData">
+                    <i class="fa fa-refresh me-1"/> Refresh
+                </button>
+            </div>
+
+            <div t-if="this.state.loading" class="text-center py-5 text-muted">
+                <i class="fa fa-spinner fa-spin fa-2x mb-2"/>
+                <div>Loading finance &amp; inventory metrics...</div>
+            </div>
+
+            <div t-elif="this.state.error" class="alert alert-danger" role="alert">
+                <t t-out="this.state.error"/>
+            </div>
+
+            <t t-elif="this.state.data">
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-lg-3">
+                        <div class="pmf_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('product.template', 'Low-Stock Medicines', [['is_low_stock', '=', true]])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Low-Stock Medicines</div>
+                                <div class="fs-2 fw-bold text-warning mt-1" t-out="this.state.data.kpis.low_stock"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pmf_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('stock.lot', 'Expiring Batches', [['pashumitra_expiry_status', '=', 'expiring_soon']])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Expiring (30d)</div>
+                                <div class="fs-2 fw-bold text-warning mt-1" t-out="this.state.data.kpis.expiring_batches"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pmf_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('stock.lot', 'Expired Batches', [['pashumitra_expiry_status', '=', 'expired']])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Expired Batches</div>
+                                <div class="fs-2 fw-bold text-danger mt-1" t-out="this.state.data.kpis.expired_batches"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pmf_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pashumitra.wellness.subscription', 'Active Wellness Plans', [['state', '=', 'active']])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Active Wellness Plans</div>
+                                <div class="fs-2 fw-bold text-success mt-1" t-out="this.state.data.kpis.active_plans"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div t-if="this.state.data.can_account" class="row g-3">
+                    <div class="col-6 col-lg-3">
+                        <div class="pmf_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('account.move', 'Open Invoices', [['move_type', '=', 'out_invoice'], ['state', '=', 'posted'], ['payment_state', 'in', ['not_paid', 'partial']]])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Open Invoices</div>
+                                <div class="fs-2 fw-bold text-primary mt-1" t-out="this.state.data.kpis.open_invoices"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pmf_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('account.move', 'Vendor Bills', [['move_type', '=', 'in_invoice'], ['state', '=', 'posted'], ['payment_state', 'in', ['not_paid', 'partial']]])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Open Vendor Bills</div>
+                                <div class="fs-2 fw-bold text-danger mt-1" t-out="this.state.data.kpis.vendor_bills"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pmf_kpi card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Collected Revenue</div>
+                                <div class="fs-2 fw-bold text-success mt-1">
+                                    <t t-out="this.state.data.currency_symbol"/><t t-out="this.state.data.kpis.collected_revenue"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pmf_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pashumitra.wellness.subscription', 'Expiring Plans (30d)', [['state', '=', 'active']])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Expiring Plans (30d)</div>
+                                <div class="fs-2 fw-bold text-warning mt-1" t-out="this.state.data.kpis.expiring_plans"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

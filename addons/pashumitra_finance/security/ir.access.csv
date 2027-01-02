@@ -1,0 +1,18 @@
+id,name,model_id,group_id/id,operation,domain
+access_wellness_plan_portal,pashumitra.wellness.plan portal read active,pashumitra.wellness.plan,base.group_portal,r,"[('active', '=', True)]"
+access_wellness_plan_staff,pashumitra.wellness.plan staff read,pashumitra.wellness.plan,pashumitra_core.group_pashumitra_staff,r,
+access_wellness_plan_fd,pashumitra.wellness.plan front desk cru,pashumitra.wellness.plan,pashumitra_core.group_pashumitra_front_desk,cru,
+access_wellness_plan_mgr,pashumitra.wellness.plan manager crud,pashumitra.wellness.plan,pashumitra_core.group_pashumitra_manager,crud,
+access_wellness_plan_comp,pashumitra.wellness.plan company,pashumitra.wellness.plan,,crud,"[('company_id', 'in', company_ids)]"
+access_wellness_sub_portal,pashumitra.wellness.subscription portal read own,pashumitra.wellness.subscription,base.group_portal,r,"[('owner_id', '=', user.partner_id.id)]"
+access_wellness_sub_staff,pashumitra.wellness.subscription staff read,pashumitra.wellness.subscription,pashumitra_core.group_pashumitra_staff,r,
+access_wellness_sub_fd,pashumitra.wellness.subscription front desk cru,pashumitra.wellness.subscription,pashumitra_core.group_pashumitra_front_desk,cru,
+access_wellness_sub_vet,pashumitra.wellness.subscription vet cru,pashumitra.wellness.subscription,pashumitra_core.group_pashumitra_vet,cru,
+access_wellness_sub_mgr,pashumitra.wellness.subscription manager crud,pashumitra.wellness.subscription,pashumitra_core.group_pashumitra_manager,crud,
+access_wellness_sub_comp,pashumitra.wellness.subscription company,pashumitra.wellness.subscription,,crud,"[('company_id', 'in', company_ids)]"
+access_wellness_usage_portal,pashumitra.wellness.usage portal read own,pashumitra.wellness.usage,base.group_portal,r,"[('owner_id', '=', user.partner_id.id)]"
+access_wellness_usage_staff,pashumitra.wellness.usage staff read,pashumitra.wellness.usage,pashumitra_core.group_pashumitra_staff,r,
+access_wellness_usage_fd,pashumitra.wellness.usage front desk cr,pashumitra.wellness.usage,pashumitra_core.group_pashumitra_front_desk,cr,
+access_wellness_usage_vet,pashumitra.wellness.usage vet cr,pashumitra.wellness.usage,pashumitra_core.group_pashumitra_vet,cr,
+access_wellness_usage_mgr,pashumitra.wellness.usage manager crud,pashumitra.wellness.usage,pashumitra_core.group_pashumitra_manager,crud,
+access_wellness_usage_comp,pashumitra.wellness.usage company,pashumitra.wellness.usage,,crud,"[('company_id', 'in', company_ids)]"
