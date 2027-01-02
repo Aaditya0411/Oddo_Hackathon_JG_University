@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend Core Pet Detail Page via #pet_portal_appointments anchor -->
+    <template id="portal_pet_detail_appointments" inherit_id="pashumitra_core.portal_pet_detail" name="Pet Appointments Portal Section">
+        <xpath expr="//div[@id='pet_portal_appointments']" position="replace">
+            <div class="card border-0 shadow-sm mb-4" id="pet_portal_appointments">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold">Appointments</span>
+                    <a href="/my/appointments" class="btn btn-sm btn-outline-primary">All Appointments</a>
+                </div>
+                <t t-set="pet_apts" t-value="request.env['pashumitra.appointment'].search([('pet_id', '=', pet.id), ('owner_id', '=', request.env.user.partner_id.id)], order='scheduled_start desc', limit=5)"/>
+                <div t-if="not pet_apts" class="card-body text-muted small">
+                    No appointments scheduled for this pet yet.
+                </div>
+                <div t-else="" class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Reference</th>
+                                <th>Type</th>
+                                <th>Scheduled Time</th>
+                                <th>Status</th>
+                                <th class="text-end">View</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="pet_apts" t-as="apt">
+                                <tr>
+                                    <td class="fw-semibold" t-out="apt.name"/>
+                                    <td t-out="dict(apt._fields['appointment_type'].selection).get(apt.appointment_type, apt.appointment_type)"/>
+                                    <td t-out="apt._format_local_start()"/>
+                                    <td>
+                                        <span t-attf-class="badge #{'text-bg-success' if apt.state == 'completed' else ('text-bg-danger' if apt.state in ('cancelled', 'no_show') else ('text-bg-warning' if apt.state in ('checked_in', 'in_progress') else 'text-bg-info'))}"
+                                              t-out="dict(apt._fields['state'].selection).get(apt.state, apt.state)"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <a t-attf-href="/my/appointments/{{apt.id}}" class="btn btn-sm btn-outline-secondary">Details</a>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- My Appointments List -->
+    <template id="portal_my_appointments" name="My Appointments">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <t t-call="pashumitra_core.portal_pashumitra_nav"/>
+                <h2 class="mb-4">My Appointments</h2>
+                <div t-if="not appointments" class="alert alert-light border">
+                    You have no appointments recorded yet. Please contact the clinic front desk to book a visit.
+                </div>
+                <div t-else="" class="card border-0 shadow-sm">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>Pet</th>
+                                    <th>Type</th>
+                                    <th>Scheduled Time</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="appointments" t-as="apt">
+                                    <tr>
+                                        <td class="fw-semibold" t-out="apt.name"/>
+                                        <td><a t-attf-href="/my/pets/{{apt.pet_id.id}}" t-out="apt.pet_id.name"/></td>
+                                        <td>
+                                            <t t-out="dict(apt._fields['appointment_type'].selection).get(apt.appointment_type, apt.appointment_type)"/>
+                                            <span t-if="apt.is_emergency" class="badge text-bg-danger ms-1">Emergency</span>
+                                        </td>
+                                        <td t-out="apt._format_local_start()"/>
+                                        <td>
+                                            <span t-attf-class="badge #{'text-bg-success' if apt.state == 'completed' else ('text-bg-danger' if apt.state in ('cancelled', 'no_show') else ('text-bg-warning' if apt.state in ('checked_in', 'in_progress') else 'text-bg-info'))}"
+                                                  t-out="dict(apt._fields['state'].selection).get(apt.state, apt.state)"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <a t-attf-href="/my/appointments/{{apt.id}}" class="btn btn-sm btn-outline-primary">Details</a>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Appointment Detail (strictly excludes internal_notes & grooming_notes) -->
+    <template id="portal_appointment_detail" name="Appointment Detail">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <t t-call="pashumitra_core.portal_pashumitra_nav"/>
+                <div class="mb-3">
+                    <a href="/my/appointments" class="text-decoration-none">&amp;larr; Back to Appointments</a>
+                </div>
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <div class="text-muted small" t-out="appointment.name"/>
+                            <h4 class="mb-0">
+                                <t t-out="appointment.pet_id.name"/> — <t t-out="type_label"/>
+                                <span t-if="appointment.is_emergency" class="badge text-bg-danger ms-2">Emergency</span>
+                            </h4>
+                        </div>
+                        <span t-attf-class="badge fs-6 #{'text-bg-success' if appointment.state == 'completed' else ('text-bg-danger' if appointment.state in ('cancelled', 'no_show') else ('text-bg-warning' if appointment.state in ('checked_in', 'in_progress') else 'text-bg-info'))}"
+                              t-out="state_label"/>
+                    </div>
+                    <div class="card-body p-4">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-3 text-muted">Scheduled Time</dt>
+                            <dd class="col-sm-9 fw-semibold" t-out="local_start"/>
+                            <dt class="col-sm-3 text-muted">Duration</dt>
+                            <dd class="col-sm-9"><t t-out="appointment.duration_hours"/> hour(s)</dd>
+                            <dt class="col-sm-3 text-muted">Pet</dt>
+                            <dd class="col-sm-9"><a t-attf-href="/my/pets/{{appointment.pet_id.id}}" t-out="appointment.pet_id.name"/></dd>
+                            <dt class="col-sm-3 text-muted" t-if="appointment.staff_user_id">Assigned Staff</dt>
+                            <dd class="col-sm-9" t-if="appointment.staff_user_id" t-out="appointment.staff_user_id.name"/>
+                            <dt class="col-sm-3 text-muted" t-if="appointment.resource_id">Room / Bay</dt>
+                            <dd class="col-sm-9" t-if="appointment.resource_id" t-out="appointment.resource_id.name"/>
+                            <dt class="col-sm-3 text-muted" t-if="appointment.appointment_type == 'grooming' and appointment.grooming_service_ids">Grooming Services</dt>
+                            <dd class="col-sm-9" t-if="appointment.appointment_type == 'grooming' and appointment.grooming_service_ids"
+                                t-out="', '.join(appointment.grooming_service_ids.mapped('name'))"/>
+                            <dt class="col-sm-3 text-muted" t-if="appointment.reason">Reason</dt>
+                            <dd class="col-sm-9" t-if="appointment.reason" t-out="appointment.reason"/>
+                            <dt class="col-sm-3 text-muted" t-if="appointment.owner_notes">Notes for You</dt>
+                            <dd class="col-sm-9" t-if="appointment.owner_notes" t-out="appointment.owner_notes"/>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_appointment_reminder" model="mail.template">
+        <field name="name">PashuMitra: Appointment Reminder</field>
+        <field name="model_id" ref="model_pashumitra_appointment"/>
+        <field name="subject">Reminder: {{ object.pet_id.name }}'s Appointment ({{ object.name }})</field>
+        <field name="email_to">{{ object.owner_id.email }}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; color: #1f2937; line-height: 1.6;">
+                <h2 style="color: #0f766e;">PashuMitra Appointment Reminder</h2>
+                <p>Dear <t t-out="object.owner_id.name"/>,</p>
+                <p>This is a friendly reminder for <strong><t t-out="object.pet_id.name"/></strong>'s upcoming visit:</p>
+                <ul>
+                    <li><strong>Reference:</strong> <t t-out="object.name"/></li>
+                    <li><strong>Type:</strong> <t t-out="dict(object._fields['appointment_type'].selection).get(object.appointment_type, object.appointment_type)"/></li>
+                    <li><strong>Scheduled Time:</strong> <t t-out="object._format_local_start()"/></li>
+                    <li t-if="object.staff_user_id"><strong>Assigned Staff:</strong> <t t-out="object.staff_user_id.name"/></li>
+                    <li t-if="object.resource_id"><strong>Room / Bay:</strong> <t t-out="object.resource_id.name"/></li>
+                </ul>
+                <p>Please arrive 10 minutes early. Contact the clinic front desk if you need to reschedule.</p>
+                <p>Warm regards,<br/><strong>PashuMitra Veterinary Clinic</strong></p>
+            </div>
+        </field>
+    </record>
+</odoo>

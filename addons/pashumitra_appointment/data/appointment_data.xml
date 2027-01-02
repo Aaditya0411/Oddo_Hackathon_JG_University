@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Default Consultation Rooms & Grooming Bays -->
+    <record id="resource_consult_1" model="pashumitra.clinic.resource">
+        <field name="name">Consultation Room 1</field>
+        <field name="code">CR-01</field>
+        <field name="resource_type">consultation_room</field>
+    </record>
+    <record id="resource_consult_2" model="pashumitra.clinic.resource">
+        <field name="name">Consultation Room 2 (Emergency Ready)</field>
+        <field name="code">CR-02</field>
+        <field name="resource_type">consultation_room</field>
+    </record>
+    <record id="resource_groom_1" model="pashumitra.clinic.resource">
+        <field name="name">Grooming Bay 1</field>
+        <field name="code">GB-01</field>
+        <field name="resource_type">grooming_bay</field>
+    </record>
+    <record id="resource_groom_2" model="pashumitra.clinic.resource">
+        <field name="name">Grooming Bay 2 (Calm / Reactive)</field>
+        <field name="code">GB-02</field>
+        <field name="resource_type">grooming_bay</field>
+    </record>
+
+    <!-- Default Grooming Services -->
+    <record id="service_bath_brush" model="pashumitra.grooming.service">
+        <field name="name">Bath &amp; Brush</field>
+        <field name="code">GRM-BATH</field>
+        <field name="duration_hours">1.0</field>
+        <field name="suitable_for_reactive">True</field>
+    </record>
+    <record id="service_full_groom" model="pashumitra.grooming.service">
+        <field name="name">Full Grooming &amp; Styling</field>
+        <field name="code">GRM-FULL</field>
+        <field name="duration_hours">1.5</field>
+        <field name="suitable_for_reactive">True</field>
+    </record>
+    <record id="service_nail_trim" model="pashumitra.grooming.service">
+        <field name="name">Nail Trim &amp; Paw Care</field>
+        <field name="code">GRM-NAIL</field>
+        <field name="duration_hours">0.5</field>
+        <field name="suitable_for_reactive">True</field>
+    </record>
+    <record id="service_deshedding" model="pashumitra.grooming.service">
+        <field name="name">De-shedding Treatment</field>
+        <field name="code">GRM-DSHD</field>
+        <field name="duration_hours">1.0</field>
+        <field name="suitable_for_reactive">False</field>
+    </record>
+</odoo>

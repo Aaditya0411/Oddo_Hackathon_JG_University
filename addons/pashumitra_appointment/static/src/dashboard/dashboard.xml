@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pashumitra_appointment.Dashboard">
+        <div class="o_pashumitra_apt_dashboard p-3 p-md-4 h-100 overflow-auto">
+            <div class="pma_hero d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 p-4 rounded-3">
+                <div>
+                    <h2 class="mb-1 fw-bold">Appointments &amp; Grooming Dashboard</h2>
+                    <p class="mb-0 opacity-75" t-if="this.state.data">
+                        Live scheduling, emergencies, grooming &amp; staff workload for <t t-out="this.state.data.user_name"/>
+                    </p>
+                </div>
+                <button class="btn btn-light btn-sm fw-semibold" t-on-click="this.loadData">
+                    <i class="fa fa-refresh me-1"/> Refresh
+                </button>
+            </div>
+
+            <div t-if="this.state.loading" class="text-center py-5 text-muted">
+                <i class="fa fa-spinner fa-spin fa-2x mb-2"/>
+                <div>Loading appointment metrics...</div>
+            </div>
+
+            <div t-elif="this.state.error" class="alert alert-danger" role="alert">
+                <t t-out="this.state.error"/>
+            </div>
+
+            <t t-elif="this.state.data">
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-lg-2">
+                        <div class="pma_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAppointments('Today Appointments', this.state.data.domains.today)">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Today</div>
+                                <div class="fs-2 fw-bold text-primary mt-1" t-out="this.state.data.kpis.today"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <div class="pma_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAppointments('Upcoming Appointments', this.state.data.domains.upcoming)">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Upcoming</div>
+                                <div class="fs-2 fw-bold text-info mt-1" t-out="this.state.data.kpis.upcoming"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <div class="pma_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAppointments('Completed Appointments', [['state', '=', 'completed']])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Completed</div>
+                                <div class="fs-2 fw-bold text-success mt-1" t-out="this.state.data.kpis.completed"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <div class="pma_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAppointments('Cancelled Appointments', [['state', '=', 'cancelled']])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Cancelled</div>
+                                <div class="fs-2 fw-bold text-secondary mt-1" t-out="this.state.data.kpis.cancelled"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <div class="pma_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAppointments('Active Emergencies', [['is_emergency', '=', true], ['state', 'in', ['draft', 'confirmed', 'checked_in', 'in_progress']]])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Emergencies</div>
+                                <div class="fs-2 fw-bold text-danger mt-1" t-out="this.state.data.kpis.emergency"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <div class="pma_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAppointments('Grooming Schedule', [['appointment_type', '=', 'grooming'], ['state', '!=', 'cancelled']])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Grooming</div>
+                                <div class="fs-2 fw-bold text-warning mt-1" t-out="this.state.data.kpis.grooming"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-white fw-semibold">Active Staff Workload</div>
+                            <div class="card-body">
+                                <div t-if="!this.state.data.staff_workload.length" class="text-muted small">
+                                    No active staff assignments yet.
+                                </div>
+                                <div t-foreach="this.state.data.staff_workload" t-as="row" t-key="row.user_id" class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span t-out="row.name"/>
+                                        <span class="fw-semibold" t-out="row.count"/>
+                                    </div>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar bg-warning" t-attf-style="width: {{this.workloadPct(row.count)}}%"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <span class="fw-semibold">Active &amp; Upcoming Queue</span>
+                                <button class="btn btn-link btn-sm p-0"
+                                        t-on-click="() => this.openAppointments('All Appointments', [])">View Calendar &amp; List</button>
+                            </div>
+                            <div t-if="!this.state.data.upcoming_list.length" class="card-body text-muted small">
+                                No active or upcoming appointments scheduled.
+                            </div>
+                            <div t-else="" class="table-responsive">
+                                <table class="table table-hover mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Ref</th>
+                                            <th>Pet</th>
+                                            <th>Type</th>
+                                            <th>Time</th>
+                                            <th>Staff</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="this.state.data.upcoming_list" t-as="apt" t-key="apt.id"
+                                            class="pma_row_click"
+                                            t-on-click="() => this.openRecord(apt.id, apt.name)">
+                                            <td class="text-muted small" t-out="apt.name"/>
+                                            <td class="fw-semibold">
+                                                <t t-out="apt.pet_name"/>
+                                                <span t-if="apt.is_emergency" class="badge text-bg-danger ms-1">Emergency</span>
+                                                <span t-if="apt.is_reactive" class="badge text-bg-warning ms-1">Reactive</span>
+                                            </td>
+                                            <td t-out="apt.type_label"/>
+                                            <td class="small" t-out="apt.scheduled_local"/>
+                                            <td class="small" t-out="apt.staff_name || '—'"/>
+                                            <td>
+                                                <span t-attf-class="badge {{this.stateBadgeClass[apt.state] || 'text-bg-secondary'}}"
+                                                      t-out="apt.state_label"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="portal_entry_pashumitra_appointments" model="portal.entry">
+        <field name="name">My Appointments</field>
+        <field name="description">View upcoming and past veterinary &amp; grooming appointments</field>
+        <field name="url">/my/appointments</field>
+        <field name="image" type="bytes" file="pashumitra_appointment/static/src/img/appointments.svg"/>
+        <field name="placeholder_count">appointment_count</field>
+        <field name="category">client_category</field>
+        <field name="sequence" eval="25"/>
+    </record>
+</odoo>

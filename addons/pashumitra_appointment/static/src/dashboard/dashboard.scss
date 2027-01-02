@@ -1,0 +1,23 @@
+.o_pashumitra_apt_dashboard {
+    background-color: #f8fafc;
+
+    .pma_hero {
+        background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+        color: #ffffff;
+    }
+
+    .pma_kpi {
+        cursor: pointer;
+        border-radius: 0.75rem;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.1) !important;
+        }
+    }
+
+    .pma_row_click {
+        cursor: pointer;
+    }
+}
