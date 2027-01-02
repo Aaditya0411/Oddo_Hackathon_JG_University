@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_pashumitra_appointment" model="ir.ui.view">
+        <field name="name">res.users.form.pashumitra.appointment</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="PashuMitra Clinic" name="pashumitra_clinic_staff"
+                      groups="pashumitra_core.group_pashumitra_manager">
+                    <group>
+                        <field name="pashumitra_is_senior_groomer"/>
+                        <field name="pashumitra_specialty"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

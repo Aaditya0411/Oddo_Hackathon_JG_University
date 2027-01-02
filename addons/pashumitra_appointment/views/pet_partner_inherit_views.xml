@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pet_pet_form_appointments" model="ir.ui.view">
+        <field name="name">pet.pet.form.pashumitra.appointments</field>
+        <field name="model">pet.pet</field>
+        <field name="inherit_id" ref="pashumitra_core.view_pet_pet_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_appointments"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-calendar">
+                    <field name="appointment_count" widget="statinfo" string="Appointments"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_form_appointments" model="ir.ui.view">
+        <field name="name">res.partner.form.pashumitra.appointments</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="pashumitra_core.view_partner_form_pashumitra"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_appointments"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-calendar"
+                        groups="pashumitra_core.group_pashumitra_staff"
+                        invisible="not is_pet_owner and appointment_count == 0">
+                    <field name="appointment_count" widget="statinfo" string="Appointments"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

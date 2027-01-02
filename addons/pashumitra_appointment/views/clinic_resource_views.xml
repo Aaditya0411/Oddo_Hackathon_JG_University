@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_clinic_resource_list" model="ir.ui.view">
+        <field name="name">pashumitra.clinic.resource.list</field>
+        <field name="model">pashumitra.clinic.resource</field>
+        <field name="arch" type="xml">
+            <list string="Rooms &amp; Grooming Bays" editable="bottom">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="resource_type"/>
+                <field name="active"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_clinic_resource" model="ir.actions.act_window">
+        <field name="name">Rooms &amp; Grooming Bays</field>
+        <field name="res_model">pashumitra.clinic.resource</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

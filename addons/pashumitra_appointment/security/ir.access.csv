@@ -1,0 +1,25 @@
+id,name,model_id,group_id/id,operation,domain
+access_clinic_resource_staff,pashumitra.clinic.resource staff read,pashumitra.clinic.resource,pashumitra_core.group_pashumitra_staff,r,
+access_clinic_resource_fd,pashumitra.clinic.resource front desk cru,pashumitra.clinic.resource,pashumitra_core.group_pashumitra_front_desk,cru,
+access_clinic_resource_manager,pashumitra.clinic.resource manager crud,pashumitra.clinic.resource,pashumitra_core.group_pashumitra_manager,crud,
+access_clinic_resource_company,pashumitra.clinic.resource multi-company restriction,pashumitra.clinic.resource,,crud,"[('company_id', 'in', company_ids)]"
+access_grooming_service_staff,pashumitra.grooming.service staff read,pashumitra.grooming.service,pashumitra_core.group_pashumitra_staff,r,
+access_grooming_service_fd,pashumitra.grooming.service front desk cru,pashumitra.grooming.service,pashumitra_core.group_pashumitra_front_desk,cru,
+access_grooming_service_manager,pashumitra.grooming.service manager crud,pashumitra.grooming.service,pashumitra_core.group_pashumitra_manager,crud,
+access_grooming_service_company,pashumitra.grooming.service multi-company restriction,pashumitra.grooming.service,,crud,"[('company_id', 'in', company_ids)]"
+access_staff_availability_staff,pashumitra.staff.availability staff read,pashumitra.staff.availability,pashumitra_core.group_pashumitra_staff,r,
+access_staff_availability_fd,pashumitra.staff.availability front desk cru,pashumitra.staff.availability,pashumitra_core.group_pashumitra_front_desk,cru,
+access_staff_availability_manager,pashumitra.staff.availability manager crud,pashumitra.staff.availability,pashumitra_core.group_pashumitra_manager,crud,
+access_staff_availability_company,pashumitra.staff.availability multi-company restriction,pashumitra.staff.availability,,crud,"[('company_id', 'in', company_ids)]"
+access_appointment_portal,pashumitra.appointment portal read own,pashumitra.appointment,base.group_portal,r,"[('owner_id', '=', user.partner_id.id)]"
+access_appointment_caretaker,pashumitra.appointment caretaker read,pashumitra.appointment,pashumitra_core.group_pashumitra_caretaker,r,
+access_appointment_groomer_read,pashumitra.appointment groomer read,pashumitra.appointment,pashumitra_core.group_pashumitra_groomer,r,
+access_appointment_groomer_write_own,pashumitra.appointment groomer update own grooming,pashumitra.appointment,pashumitra_core.group_pashumitra_groomer,u,"[('appointment_type', '=', 'grooming'), ('staff_user_id', '=', user.id)]"
+access_appointment_fd,pashumitra.appointment front desk cru,pashumitra.appointment,pashumitra_core.group_pashumitra_front_desk,cru,
+access_appointment_vet,pashumitra.appointment vet cru,pashumitra.appointment,pashumitra_core.group_pashumitra_vet,cru,
+access_appointment_manager,pashumitra.appointment manager crud,pashumitra.appointment,pashumitra_core.group_pashumitra_manager,crud,
+access_appointment_company,pashumitra.appointment multi-company restriction,pashumitra.appointment,,crud,"[('company_id', 'in', company_ids)]"
+access_appointment_reminder_vet,pashumitra.appointment.reminder vet cr,pashumitra.appointment.reminder,pashumitra_core.group_pashumitra_vet,cr,
+access_appointment_reminder_fd,pashumitra.appointment.reminder front desk cru,pashumitra.appointment.reminder,pashumitra_core.group_pashumitra_front_desk,cru,
+access_appointment_reminder_manager,pashumitra.appointment.reminder manager crud,pashumitra.appointment.reminder,pashumitra_core.group_pashumitra_manager,crud,
+access_appointment_reminder_company,pashumitra.appointment.reminder multi-company restriction,pashumitra.appointment.reminder,,crud,"[('company_id', 'in', company_ids)]"

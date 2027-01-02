@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_pashumitra_appointment" model="ir.sequence">
+        <field name="name">PashuMitra Appointment</field>
+        <field name="code">pashumitra.appointment</field>
+        <field name="prefix">APT/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

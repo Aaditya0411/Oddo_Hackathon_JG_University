@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pashumitra_appointments_root"
+              name="Appointments"
+              parent="pashumitra_core.menu_pashumitra_root"
+              sequence="30"
+              groups="pashumitra_core.group_pashumitra_staff"/>
+
+    <menuitem id="menu_pashumitra_apt_dashboard"
+              name="Appointment Dashboard"
+              parent="menu_pashumitra_appointments_root"
+              action="action_pashumitra_appointment_dashboard"
+              sequence="5"/>
+
+    <menuitem id="menu_pashumitra_apt_all"
+              name="All Appointments"
+              parent="menu_pashumitra_appointments_root"
+              action="action_pashumitra_appointment"
+              sequence="10"/>
+
+    <menuitem id="menu_pashumitra_apt_grooming"
+              name="Grooming Schedule"
+              parent="menu_pashumitra_appointments_root"
+              action="action_pashumitra_grooming"
+              sequence="20"/>
+
+    <menuitem id="menu_pashumitra_cfg_resources"
+              name="Rooms &amp; Grooming Bays"
+              parent="pashumitra_core.menu_pashumitra_config"
+              action="action_clinic_resource"
+              sequence="10"/>
+
+    <menuitem id="menu_pashumitra_cfg_services"
+              name="Grooming Services"
+              parent="pashumitra_core.menu_pashumitra_config"
+              action="action_grooming_service"
+              sequence="20"/>
+
+    <menuitem id="menu_pashumitra_cfg_availability"
+              name="Staff Availability"
+              parent="pashumitra_core.menu_pashumitra_config"
+              action="action_staff_availability"
+              sequence="30"/>
+</odoo>
