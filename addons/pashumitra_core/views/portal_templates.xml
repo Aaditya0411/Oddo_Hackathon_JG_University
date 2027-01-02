@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Shared PashuMitra Portal Sub-Navigation -->
+    <template id="portal_pashumitra_nav" name="PashuMitra Portal Navigation">
+        <ul class="nav nav-pills flex-wrap gap-2 mb-4 pb-2 border-bottom">
+            <li class="nav-item">
+                <a href="/my/pashumitra"
+                   t-attf-class="nav-link #{'active' if page_name == 'pashumitra_dashboard' else ''}">
+                    Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/my/pets"
+                   t-attf-class="nav-link #{'active' if page_name in ('my_pets', 'pet_detail') else ''}">
+                    My Pets
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/my/documents"
+                   t-attf-class="nav-link #{'active' if page_name == 'my_documents' else ''}">
+                    My Documents
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/my/pashumitra/profile"
+                   t-attf-class="nav-link #{'active' if page_name == 'pashumitra_profile' else ''}">
+                    Profile
+                </a>
+            </li>
+        </ul>
+    </template>
+
+    <!-- Owner Dashboard -->
+    <template id="portal_pashumitra_dashboard" name="PashuMitra Owner Dashboard">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <t t-call="pashumitra_core.portal_pashumitra_nav"/>
+
+                <div class="p-4 rounded-3 mb-4 text-white" style="background: linear-gradient(135deg, #0f766e, #0d9488);">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                        <div>
+                            <h2 class="mb-1">Welcome back, <t t-out="owner.name"/>!</h2>
+                            <p class="mb-0 opacity-75">Manage your registered pets, health details, and shared clinic documents.</p>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <div class="bg-white bg-opacity-25 rounded px-3 py-2 text-center">
+                                <div class="fs-3 fw-bold" t-out="pet_count"/>
+                                <div class="small">Registered Pets</div>
+                            </div>
+                            <div class="bg-white bg-opacity-25 rounded px-3 py-2 text-center">
+                                <div class="fs-3 fw-bold" t-out="document_count"/>
+                                <div class="small">Shared Documents</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="mb-0">Your Pets</h4>
+                            <a href="/my/pets" class="btn btn-sm btn-outline-primary">View All</a>
+                        </div>
+                        <div t-if="not pets" class="alert alert-light border">
+                            No pets are registered under your account yet. Please contact the clinic front desk.
+                        </div>
+                        <div t-else="" class="row g-3">
+                            <t t-foreach="pets" t-as="pet">
+                                <div class="col-md-6">
+                                    <a t-attf-href="/my/pets/{{pet.id}}" class="text-decoration-none text-body">
+                                        <div class="card h-100 shadow-sm border-0">
+                                            <div class="card-body d-flex gap-3 align-items-center">
+                                                <img t-if="pet.image_128"
+                                                     t-attf-src="/web/image/pet.pet/{{pet.id}}/image_128"
+                                                     t-att-alt="pet.name"
+                                                     class="rounded-circle object-fit-cover border"
+                                                     style="width: 64px; height: 64px;"/>
+                                                <div t-else="" class="rounded-circle bg-light border d-flex align-items-center justify-content-center"
+                                                     style="width: 64px; height: 64px; font-size: 24px;">
+                                                    🐾
+                                                </div>
+                                                <div>
+                                                    <h5 class="mb-0" t-out="pet.name"/>
+                                                    <div class="text-muted small">
+                                                        <t t-out="pet.pet_code"/> · <t t-out="dict(pet._fields['species'].selection).get(pet.species, pet.species)"/>
+                                                    </div>
+                                                    <div class="small mt-1">
+                                                        <span t-if="pet.age_display" class="me-2" t-out="pet.age_display"/>
+                                                        <span t-if="pet.is_reactive" class="badge text-bg-warning">Special Handling</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <h4 class="mb-3">Recent Shared Documents</h4>
+                        <div class="card border-0 shadow-sm">
+                            <div t-if="not recent_documents" class="card-body text-muted small">
+                                No documents have been shared with your portal account yet.
+                            </div>
+                            <ul t-else="" class="list-group list-group-flush">
+                                <t t-foreach="recent_documents" t-as="doc">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                                        <div class="text-truncate">
+                                            <div class="fw-semibold text-truncate" t-out="doc.name"/>
+                                            <div class="small text-muted">
+                                                <t t-out="doc.pet_id.name"/>
+                                                <span t-if="doc.expiry_date"> · Exp: <t t-out="doc.expiry_date"/></span>
+                                            </div>
+                                        </div>
+                                        <a t-attf-href="/my/documents/{{doc.id}}/download" class="btn btn-sm btn-outline-secondary">
+                                            Download
+                                        </a>
+                                    </li>
+                                </t>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- My Pets List -->
+    <template id="portal_my_pets" name="My Pets">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <t t-call="pashumitra_core.portal_pashumitra_nav"/>
+                <h2 class="mb-4">My Pets</h2>
+                <div t-if="not pets" class="alert alert-light border">
+                    No pets are linked to your profile yet. Please reach out to PashuMitra front desk to register your pet.
+                </div>
+                <div t-else="" class="row g-4">
+                    <t t-foreach="pets" t-as="pet">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body d-flex flex-column">
+                                    <div class="d-flex align-items-center gap-3 mb-3">
+                                        <img t-if="pet.image_128"
+                                             t-attf-src="/web/image/pet.pet/{{pet.id}}/image_128"
+                                             t-att-alt="pet.name"
+                                             class="rounded-circle object-fit-cover border"
+                                             style="width: 64px; height: 64px;"/>
+                                        <div t-else="" class="rounded-circle bg-light border d-flex align-items-center justify-content-center"
+                                             style="width: 64px; height: 64px; font-size: 24px;">
+                                            🐾
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-0" t-out="pet.name"/>
+                                            <span class="text-muted small" t-out="pet.pet_code"/>
+                                        </div>
+                                    </div>
+                                    <dl class="row small mb-3">
+                                        <dt class="col-5 text-muted">Species</dt>
+                                        <dd class="col-7" t-out="dict(pet._fields['species'].selection).get(pet.species, pet.species)"/>
+                                        <dt class="col-5 text-muted" t-if="pet.breed">Breed</dt>
+                                        <dd class="col-7" t-if="pet.breed" t-out="pet.breed"/>
+                                        <dt class="col-5 text-muted" t-if="pet.age_display">Age</dt>
+                                        <dd class="col-7" t-if="pet.age_display" t-out="pet.age_display"/>
+                                        <dt class="col-5 text-muted">Weight</dt>
+                                        <dd class="col-7"><t t-out="pet.weight"/> kg</dd>
+                                    </dl>
+                                    <div class="mt-auto">
+                                        <a t-attf-href="/my/pets/{{pet.id}}" class="btn btn-sm btn-primary w-100">View Profile</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Pet Detail Page with Extension Anchors for Members 2, 3, 4 -->
+    <template id="portal_pet_detail" name="Pet Profile">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <t t-call="pashumitra_core.portal_pashumitra_nav"/>
+
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <div class="d-flex flex-column flex-md-row gap-4 align-items-md-center">
+                            <img t-if="pet.image_1920"
+                                 t-attf-src="/web/image/pet.pet/{{pet.id}}/image_256"
+                                 t-att-alt="pet.name"
+                                 class="rounded-3 object-fit-cover border"
+                                 style="width: 140px; height: 140px;"/>
+                            <div t-else="" class="rounded-3 bg-light border d-flex align-items-center justify-content-center"
+                                 style="width: 140px; height: 140px; font-size: 48px;">
+                                🐾
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="text-muted small mb-1" t-out="pet.pet_code"/>
+                                <h2 class="mb-2 d-flex align-items-center gap-2 flex-wrap">
+                                    <t t-out="pet.name"/>
+                                    <span t-if="pet.is_reactive" class="badge text-bg-warning fs-6">Special Handling</span>
+                                </h2>
+                                <div class="row g-2 small">
+                                    <div class="col-sm-4"><strong>Species:</strong> <t t-out="species_label"/></div>
+                                    <div class="col-sm-4" t-if="pet.breed"><strong>Breed:</strong> <t t-out="pet.breed"/></div>
+                                    <div class="col-sm-4"><strong>Gender:</strong> <t t-out="gender_label"/></div>
+                                    <div class="col-sm-4" t-if="pet.age_display"><strong>Age:</strong> <t t-out="pet.age_display"/></div>
+                                    <div class="col-sm-4"><strong>Weight:</strong> <t t-out="pet.weight"/> kg</div>
+                                    <div class="col-sm-4"><strong>Temperament:</strong> <t t-out="temperament_label"/></div>
+                                    <div class="col-sm-4" t-if="pet.color"><strong>Color:</strong> <t t-out="pet.color"/></div>
+                                    <div class="col-sm-4" t-if="pet.microchip_number"><strong>Microchip:</strong> <t t-out="pet.microchip_number"/></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-white fw-semibold">Allergies</div>
+                            <div class="card-body">
+                                <p t-if="pet.allergies" class="mb-0" t-out="pet.allergies"/>
+                                <p t-else="" class="mb-0 text-muted">No known allergies recorded.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-white fw-semibold">Care Instructions</div>
+                            <div class="card-body">
+                                <p t-if="pet.special_care_instructions" class="mb-0" t-out="pet.special_care_instructions"/>
+                                <p t-else="" class="mb-0 text-muted">No special care instructions recorded.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Permitted Documents -->
+                <div class="card border-0 shadow-sm mb-4" id="pet_portal_documents">
+                    <div class="card-header bg-white fw-semibold">Shared Documents</div>
+                    <div t-if="not documents" class="card-body text-muted small">
+                        No documents have been shared for this pet yet.
+                    </div>
+                    <div t-else="" class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Document</th>
+                                    <th>Type</th>
+                                    <th>Uploaded</th>
+                                    <th>Expiry</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="documents" t-as="doc">
+                                    <tr>
+                                        <td class="fw-semibold" t-out="doc.name"/>
+                                        <td t-out="dict(doc._fields['document_type'].selection).get(doc.document_type, doc.document_type)"/>
+                                        <td t-out="doc.upload_date"/>
+                                        <td>
+                                            <span t-if="doc.expiry_status == 'expired'" class="badge text-bg-danger">Expired (<t t-out="doc.expiry_date"/>)</span>
+                                            <span t-elif="doc.expiry_status == 'expiring_soon'" class="badge text-bg-warning">Expiring (<t t-out="doc.expiry_date"/>)</span>
+                                            <span t-elif="doc.expiry_date" class="badge text-bg-success" t-out="doc.expiry_date"/>
+                                            <span t-else="" class="text-muted">—</span>
+                                        </td>
+                                        <td class="text-end">
+                                            <a t-attf-href="/my/documents/{{doc.id}}/preview" target="_blank" class="btn btn-sm btn-outline-primary me-1">Preview</a>
+                                            <a t-attf-href="/my/documents/{{doc.id}}/download" class="btn btn-sm btn-outline-secondary">Download</a>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Integration Extension Anchors for Members 2, 3, and 4 -->
+                <div id="pet_portal_summary_extensions"/>
+                <div id="pet_portal_appointments"/>
+                <div id="pet_portal_medical"/>
+                <div id="pet_portal_boarding"/>
+                <div id="pet_portal_finance"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- My Documents List -->
+    <template id="portal_my_documents" name="My Pet Documents">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <t t-call="pashumitra_core.portal_pashumitra_nav"/>
+                <h2 class="mb-4">My Pet Documents</h2>
+                <div t-if="not documents" class="alert alert-light border">
+                    No documents have been shared with your account yet.
+                </div>
+                <div t-else="" class="card border-0 shadow-sm">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Document</th>
+                                    <th>Pet</th>
+                                    <th>Type</th>
+                                    <th>Uploaded</th>
+                                    <th>Expiry</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="documents" t-as="doc">
+                                    <tr>
+                                        <td class="fw-semibold" t-out="doc.name"/>
+                                        <td><a t-attf-href="/my/pets/{{doc.pet_id.id}}" t-out="doc.pet_id.name"/></td>
+                                        <td t-out="dict(doc._fields['document_type'].selection).get(doc.document_type, doc.document_type)"/>
+                                        <td t-out="doc.upload_date"/>
+                                        <td>
+                                            <span t-if="doc.expiry_status == 'expired'" class="badge text-bg-danger">Expired (<t t-out="doc.expiry_date"/>)</span>
+                                            <span t-elif="doc.expiry_status == 'expiring_soon'" class="badge text-bg-warning">Expiring (<t t-out="doc.expiry_date"/>)</span>
+                                            <span t-elif="doc.expiry_date" class="badge text-bg-success" t-out="doc.expiry_date"/>
+                                            <span t-else="" class="text-muted">—</span>
+                                        </td>
+                                        <td class="text-end">
+                                            <a t-attf-href="/my/documents/{{doc.id}}/preview" target="_blank" class="btn btn-sm btn-outline-primary me-1">Preview</a>
+                                            <a t-attf-href="/my/documents/{{doc.id}}/download" class="btn btn-sm btn-outline-secondary">Download</a>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Owner Profile (Editable Permitted Fields + Emergency Contact) -->
+    <template id="portal_owner_profile" name="My Owner Profile">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <t t-call="pashumitra_core.portal_pashumitra_nav"/>
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <h4 class="mb-0">Pet Owner Profile</h4>
+                            <div class="small text-muted">
+                                Update your phone, address, and emergency contact details.
+                            </div>
+                        </div>
+                        <a href="/my/account" class="btn btn-sm btn-outline-secondary">Account &amp; Email Settings</a>
+                    </div>
+                    <div class="card-body p-4">
+                        <div t-if="success_message" class="alert alert-success alert-dismissible fade show" role="alert">
+                            <t t-out="success_message"/>
+                        </div>
+                        <div t-if="errors" class="alert alert-danger" role="alert">
+                            <div class="fw-semibold mb-1">Please fix the following issue(s):</div>
+                            <ul class="mb-0 ps-3">
+                                <li t-foreach="errors.values()" t-as="err" t-out="err"/>
+                            </ul>
+                        </div>
+
+                        <dl class="row mb-4 pb-3 border-bottom">
+                            <dt class="col-sm-3 text-muted">Full Name</dt>
+                            <dd class="col-sm-9 fw-semibold" t-out="owner.name"/>
+                            <dt class="col-sm-3 text-muted">Email</dt>
+                            <dd class="col-sm-9" t-out="owner.email or '—'"/>
+                            <dt class="col-sm-3 text-muted">Registered Pets</dt>
+                            <dd class="col-sm-9" t-out="pet_count"/>
+                        </dl>
+
+                        <form action="/my/pashumitra/profile" method="post">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <h6 class="text-uppercase text-muted small fw-semibold mb-3">Contact &amp; Address</h6>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label for="pm_phone" class="form-label">Phone Number</label>
+                                    <input id="pm_phone" name="phone" type="tel"
+                                           t-attf-class="form-control #{'is-invalid' if errors.get('phone') else ''}"
+                                           t-att-value="form_values.get('phone', '')"
+                                           placeholder="+91 98250 12345"/>
+                                    <div t-if="errors.get('phone')" class="invalid-feedback" t-out="errors.get('phone')"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="pm_city" class="form-label">City</label>
+                                    <input id="pm_city" name="city" type="text" maxlength="80"
+                                           t-attf-class="form-control #{'is-invalid' if errors.get('city') else ''}"
+                                           t-att-value="form_values.get('city', '')"
+                                           placeholder="Ahmedabad"/>
+                                    <div t-if="errors.get('city')" class="invalid-feedback" t-out="errors.get('city')"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="pm_street" class="form-label">Address Line 1</label>
+                                    <input id="pm_street" name="street" type="text" maxlength="120"
+                                           t-attf-class="form-control #{'is-invalid' if errors.get('street') else ''}"
+                                           t-att-value="form_values.get('street', '')"
+                                           placeholder="Street / Society / Area"/>
+                                    <div t-if="errors.get('street')" class="invalid-feedback" t-out="errors.get('street')"/>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="pm_street2" class="form-label">Address Line 2</label>
+                                    <input id="pm_street2" name="street2" type="text" maxlength="120"
+                                           t-attf-class="form-control #{'is-invalid' if errors.get('street2') else ''}"
+                                           t-att-value="form_values.get('street2', '')"
+                                           placeholder="Landmark (optional)"/>
+                                    <div t-if="errors.get('street2')" class="invalid-feedback" t-out="errors.get('street2')"/>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="pm_zip" class="form-label">ZIP</label>
+                                    <input id="pm_zip" name="zip" type="text" maxlength="20"
+                                           t-attf-class="form-control #{'is-invalid' if errors.get('zip') else ''}"
+                                           t-att-value="form_values.get('zip', '')"
+                                           placeholder="380009"/>
+                                    <div t-if="errors.get('zip')" class="invalid-feedback" t-out="errors.get('zip')"/>
+                                </div>
+                            </div>
+
+                            <h6 class="text-uppercase text-muted small fw-semibold mb-3">Emergency Contact</h6>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label for="pm_ec_name" class="form-label">Emergency Contact Name</label>
+                                    <input id="pm_ec_name" name="emergency_contact_name" type="text" maxlength="120"
+                                           t-attf-class="form-control #{'is-invalid' if errors.get('emergency_contact_name') else ''}"
+                                           t-att-value="form_values.get('emergency_contact_name', '')"
+                                           placeholder="Spouse / Family Member"/>
+                                    <div t-if="errors.get('emergency_contact_name')" class="invalid-feedback" t-out="errors.get('emergency_contact_name')"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="pm_ec_phone" class="form-label">Emergency Contact Phone</label>
+                                    <input id="pm_ec_phone" name="emergency_contact_phone" type="tel"
+                                           t-attf-class="form-control #{'is-invalid' if errors.get('emergency_contact_phone') else ''}"
+                                           t-att-value="form_values.get('emergency_contact_phone', '')"
+                                           placeholder="+91 98250 54321"/>
+                                    <div t-if="errors.get('emergency_contact_phone')" class="invalid-feedback" t-out="errors.get('emergency_contact_phone')"/>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pashumitra_enquiry_list" model="ir.ui.view">
+        <field name="name">pashumitra.enquiry.list</field>
+        <field name="model">pashumitra.enquiry</field>
+        <field name="arch" type="xml">
+            <list string="Customer Enquiries"
+                  decoration-success="state == 'converted'"
+                  decoration-muted="state == 'lost'">
+                <field name="name"/>
+                <field name="customer_name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="pet_name"/>
+                <field name="pet_species"/>
+                <field name="enquiry_type"/>
+                <field name="source"/>
+                <field name="assigned_user_id" widget="many2one_avatar_user"/>
+                <field name="lead_id" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'new'"
+                       decoration-warning="state == 'contacted'"
+                       decoration-success="state == 'converted'"
+                       decoration-danger="state == 'lost'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pashumitra_enquiry_kanban" model="ir.ui.view">
+        <field name="name">pashumitra.enquiry.kanban</field>
+        <field name="model">pashumitra.enquiry</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" sample="1">
+                <field name="state"/>
+                <field name="is_converted"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <field name="customer_name" class="fw-bold fs-6"/>
+                            <field name="name" class="text-muted small"/>
+                        </div>
+                        <div class="text-muted small" invisible="not pet_name">
+                            <i class="oi oi-fw me-1" data-icon="pets" title="Pet"/>
+                            <field name="pet_name"/>
+                            <span invisible="not pet_species"> (<field name="pet_species"/>)</span>
+                        </div>
+                        <div class="small mt-1" invisible="not phone">
+                            <i class="oi oi-fw me-1 text-muted" data-icon="phone" title="Phone"/>
+                            <field name="phone"/>
+                        </div>
+                        <div class="small" invisible="not email">
+                            <i class="oi oi-fw me-1 text-muted" data-icon="mail" title="Email"/>
+                            <field name="email"/>
+                        </div>
+                        <footer class="d-flex justify-content-between align-items-center mt-2">
+                            <field name="source" widget="badge"/>
+                            <field name="assigned_user_id" widget="many2one_avatar_user"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_pashumitra_enquiry_form" model="ir.ui.view">
+        <field name="name">pashumitra.enquiry.form</field>
+        <field name="model">pashumitra.enquiry</field>
+        <field name="arch" type="xml">
+            <form string="Customer Enquiry">
+                <header>
+                    <button name="action_mark_contacted"
+                            string="Start / In Progress"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state != 'new'"/>
+                    <button name="action_convert_to_owner_pet"
+                            string="Convert to Owner &amp; Pet"
+                            type="object"
+                            class="oe_highlight"
+                            invisible="is_converted or state == 'lost'"
+                            confirm="Convert this enquiry into a Pet Owner (deduplicating by email/phone) and Pet profile?"/>
+                    <button name="action_create_crm_lead"
+                            string="Create CRM Lead"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="lead_id"
+                            groups="pashumitra_core.group_pashumitra_front_desk,pashumitra_core.group_pashumitra_manager"/>
+                    <button name="action_mark_lost"
+                            string="Cancel"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="is_converted or state == 'lost'"/>
+                    <button name="action_reset_to_new"
+                            string="Reset to New"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state != 'lost'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,contacted,converted"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_owner"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-user"
+                                invisible="not partner_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Owner</span>
+                            </div>
+                        </button>
+                        <button name="action_view_pet"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-paw"
+                                invisible="not pet_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Pet</span>
+                            </div>
+                        </button>
+                        <button name="action_view_crm_lead"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-star"
+                                invisible="not lead_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">CRM Lead</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Converted" bg_color="text-bg-success" invisible="not is_converted"/>
+                    <widget name="web_ribbon" title="Lost" bg_color="text-bg-danger" invisible="state != 'lost'"/>
+                    <div class="oe_title">
+                        <div class="text-muted small">
+                            <field name="name"/>
+                        </div>
+                        <h1>
+                            <field name="customer_name" placeholder="Prospective owner name" readonly="is_converted"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Contact Details">
+                            <field name="email" widget="email" placeholder="owner@example.com" readonly="is_converted"/>
+                            <field name="phone" widget="phone" placeholder="+91 98765 43210" readonly="is_converted"/>
+                            <field name="address" placeholder="Street / Area, Ahmedabad" readonly="is_converted"/>
+                            <field name="enquiry_type" readonly="is_converted"/>
+                            <field name="source" readonly="is_converted"/>
+                            <field name="existing_partner_id" readonly="is_converted" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Assignment &amp; Tracking">
+                            <field name="assigned_user_id"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="is_converted"/>
+                            <field name="lead_id" invisible="not lead_id"/>
+                            <field name="partner_id" invisible="not partner_id"/>
+                            <field name="pet_id" invisible="not pet_id"/>
+                            <field name="conversion_date" invisible="not conversion_date"/>
+                            <field name="is_converted" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Pet Details (Optional — provide both Name &amp; Species to create a pet)">
+                        <group>
+                            <field name="pet_name" placeholder="e.g. Bruno" readonly="is_converted"/>
+                            <field name="pet_species" readonly="is_converted"/>
+                            <field name="pet_breed" placeholder="e.g. Golden Retriever" readonly="is_converted"/>
+                        </group>
+                        <group>
+                            <field name="pet_gender" readonly="is_converted"/>
+                            <field name="pet_date_of_birth" readonly="is_converted"/>
+                            <field name="pet_microchip_number" readonly="is_converted"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" placeholder="Enquiry details, requested services, preferred callback time..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pashumitra_enquiry_search" model="ir.ui.view">
+        <field name="name">pashumitra.enquiry.search</field>
+        <field name="model">pashumitra.enquiry</field>
+        <field name="arch" type="xml">
+            <search string="Search Enquiries">
+                <field name="name"/>
+                <field name="customer_name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="pet_name"/>
+                <field name="assigned_user_id"/>
+                <separator/>
+                <filter string="New" name="filter_new" domain="[('state', '=', 'new')]"/>
+                <filter string="In Progress" name="filter_contacted" domain="[('state', '=', 'contacted')]"/>
+                <filter string="Converted" name="filter_converted" domain="[('state', '=', 'converted')]"/>
+                <filter string="Cancelled" name="filter_lost" domain="[('state', '=', 'lost')]"/>
+                <separator/>
+                <filter string="My Enquiries" name="filter_my" domain="[('assigned_user_id', '=', uid)]"/>
+                <filter string="With CRM Lead" name="filter_with_lead" domain="[('lead_id', '!=', False)]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Type" name="group_type" context="{'group_by': 'enquiry_type'}"/>
+                    <filter string="Source" name="group_source" context="{'group_by': 'source'}"/>
+                    <filter string="Assigned To" name="group_user" context="{'group_by': 'assigned_user_id'}"/>
+                    <filter string="Species" name="group_species" context="{'group_by': 'pet_species'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pashumitra_enquiry" model="ir.actions.act_window">
+        <field name="name">Enquiries</field>
+        <field name="res_model">pashumitra.enquiry</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_pashumitra_enquiry_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Log your first Customer Enquiry
+            </p>
+            <p>
+                Track prospective pet owners, link CRM opportunities, and convert enquiries into owners and pets without duplicates.
+            </p>
+        </field>
+    </record>
+</odoo>

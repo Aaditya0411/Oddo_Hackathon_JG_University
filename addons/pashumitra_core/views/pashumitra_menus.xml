@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pashumitra_root"
+              name="PashuMitra"
+              sequence="15"
+              groups="pashumitra_core.group_pashumitra_staff"/>
+
+    <menuitem id="menu_pashumitra_dashboard"
+              name="Dashboard"
+              parent="menu_pashumitra_root"
+              action="action_pashumitra_dashboard"
+              sequence="1"/>
+
+    <menuitem id="menu_pashumitra_pets"
+              name="Pets"
+              parent="menu_pashumitra_root"
+              action="action_pet_pet"
+              sequence="10"/>
+
+    <menuitem id="menu_pashumitra_enquiries"
+              name="Enquiries"
+              parent="menu_pashumitra_root"
+              action="action_pashumitra_enquiry"
+              groups="pashumitra_core.group_pashumitra_front_desk,pashumitra_core.group_pashumitra_vet,pashumitra_core.group_pashumitra_manager"
+              sequence="15"/>
+
+    <menuitem id="menu_pashumitra_owners"
+              name="Pet Owners"
+              parent="menu_pashumitra_root"
+              action="action_pashumitra_pet_owners"
+              sequence="20"/>
+
+    <menuitem id="menu_pashumitra_documents"
+              name="Pet Documents"
+              parent="menu_pashumitra_root"
+              action="action_pet_document"
+              sequence="25"/>
+
+    <menuitem id="menu_pashumitra_config"
+              name="Configuration"
+              parent="menu_pashumitra_root"
+              groups="pashumitra_core.group_pashumitra_manager"
+              sequence="90"/>
+</odoo>

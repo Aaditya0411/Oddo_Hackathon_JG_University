@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_pet_pet" model="ir.sequence">
+        <field name="name">Pet Profile</field>
+        <field name="code">pet.pet</field>
+        <field name="prefix">PET/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_pashumitra_enquiry" model="ir.sequence">
+        <field name="name">PashuMitra Enquiry</field>
+        <field name="code">pashumitra.enquiry</field>
+        <field name="prefix">ENQ/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

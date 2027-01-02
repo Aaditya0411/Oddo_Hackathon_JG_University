@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pet_pet_list" model="ir.ui.view">
+        <field name="name">pet.pet.list</field>
+        <field name="model">pet.pet</field>
+        <field name="arch" type="xml">
+            <list string="Pets" decoration-muted="not active">
+                <field name="pet_code"/>
+                <field name="name"/>
+                <field name="owner_id"/>
+                <field name="species"/>
+                <field name="breed"/>
+                <field name="gender"/>
+                <field name="age_display"/>
+                <field name="weight" optional="show"/>
+                <field name="temperament" widget="badge"
+                       decoration-danger="temperament == 'reactive'"
+                       decoration-warning="temperament in ('anxious', 'shy')"
+                       decoration-success="temperament in ('calm', 'friendly')"/>
+                <field name="microchip_number" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pet_pet_kanban" model="ir.ui.view">
+        <field name="name">pet.pet.kanban</field>
+        <field name="model">pet.pet</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="active"/>
+                <field name="temperament"/>
+                <field name="is_reactive"/>
+                <templates>
+                    <t t-name="card" class="flex-row gap-3">
+                        <aside class="o_kanban_aside_full">
+                            <field name="image_128" widget="image"
+                                   options="{'img_class': 'object-fit-cover rounded border'}"
+                                   class="w-100 h-100"/>
+                        </aside>
+                        <main class="d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex align-items-center justify-content-between gap-2">
+                                    <field name="name" class="fw-bold fs-5"/>
+                                    <span class="badge text-bg-danger" invisible="not is_reactive">Reactive</span>
+                                </div>
+                                <div class="text-muted small">
+                                    <field name="pet_code"/> · <field name="species"/>
+                                    <span invisible="not breed"> (<field name="breed"/>)</span>
+                                </div>
+                            </div>
+                            <div class="mt-2 small">
+                                <div>
+                                    <i class="oi oi-fw me-1 text-muted" data-icon="person" title="Owner"/>
+                                    <field name="owner_id"/>
+                                </div>
+                                <div invisible="not age_display">
+                                    <i class="oi oi-fw me-1 text-muted" data-icon="cake" title="Age"/>
+                                    <field name="age_display"/>
+                                </div>
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_pet_pet_form" model="ir.ui.view">
+        <field name="name">pet.pet.form</field>
+        <field name="model">pet.pet</field>
+        <field name="arch" type="xml">
+            <form string="Pet">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_owner"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-user">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Owner</span>
+                            </div>
+                        </button>
+                        <button name="action_view_documents"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-text-o">
+                            <field name="document_count" widget="statinfo" string="Documents"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Reactive Pet" bg_color="text-bg-warning" invisible="not is_reactive or not active"/>
+                    <div class="d-flex flex-column flex-md-row align-items-start gap-3 mb-3">
+                        <field name="image_1920" widget="image" class="oe_avatar"
+                               options="{'preview_image': 'image_128', 'size': [128, 128]}"/>
+                        <div class="oe_title flex-grow-1">
+                            <div class="text-muted small">
+                                <field name="pet_code"/>
+                            </div>
+                            <h1>
+                                <field name="name" placeholder="e.g. Bruno, Milo, Whiskers"/>
+                            </h1>
+                            <group class="mb-0">
+                                <field name="owner_id" options="{'no_quick_create': True}"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </div>
+                    </div>
+                    <group>
+                        <group string="Pet Details">
+                            <field name="species"/>
+                            <field name="breed" placeholder="e.g. Labrador Retriever"/>
+                            <field name="gender"/>
+                            <field name="is_neutered"/>
+                            <field name="color" placeholder="e.g. Golden"/>
+                        </group>
+                        <group string="Identification &amp; Biometrics">
+                            <field name="registration_date"/>
+                            <field name="date_of_birth"/>
+                            <field name="age_display"/>
+                            <field name="weight"/>
+                            <field name="microchip_number" placeholder="Optional unique microchip ID"/>
+                            <field name="temperament"/>
+                            <field name="is_reactive" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Care &amp; Allergies" name="care_allergies">
+                            <group>
+                                <field name="allergies" placeholder="Known food, medication, or environmental allergies..."/>
+                                <field name="special_care_instructions" placeholder="Handling, feeding, or grooming instructions..."/>
+                            </group>
+                        </page>
+                        <page string="Documents" name="pet_documents">
+                            <field name="document_ids" context="{'default_pet_id': id}">
+                                <list decoration-danger="expiry_status == 'expired'"
+                                      decoration-warning="expiry_status == 'expiring_soon'">
+                                    <field name="name"/>
+                                    <field name="document_type"/>
+                                    <field name="file" filename="filename" widget="binary"/>
+                                    <field name="filename" column_invisible="True"/>
+                                    <field name="upload_date"/>
+                                    <field name="expiry_date"/>
+                                    <field name="expiry_status" widget="badge"
+                                           decoration-danger="expiry_status == 'expired'"
+                                           decoration-warning="expiry_status == 'expiring_soon'"
+                                           decoration-success="expiry_status == 'valid'"
+                                           decoration-muted="expiry_status == 'no_expiry'"/>
+                                    <field name="is_portal_visible" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Internal Vet Notes" name="internal_notes"
+                              groups="pashumitra_core.group_pashumitra_vet,pashumitra_core.group_pashumitra_manager">
+                            <field name="internal_notes"
+                                   placeholder="Confidential veterinary notes (never visible on customer portal)..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pet_pet_search" model="ir.ui.view">
+        <field name="name">pet.pet.search</field>
+        <field name="model">pet.pet</field>
+        <field name="arch" type="xml">
+            <search string="Search Pets">
+                <field name="name"/>
+                <field name="pet_code"/>
+                <field name="owner_id"/>
+                <field name="breed"/>
+                <field name="microchip_number"/>
+                <separator/>
+                <filter string="Dogs" name="filter_dog" domain="[('species', '=', 'dog')]"/>
+                <filter string="Cats" name="filter_cat" domain="[('species', '=', 'cat')]"/>
+                <separator/>
+                <filter string="Reactive Pets" name="filter_reactive" domain="[('is_reactive', '=', True)]"/>
+                <separator/>
+                <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Species" name="group_species" context="{'group_by': 'species'}"/>
+                    <filter string="Owner" name="group_owner" context="{'group_by': 'owner_id'}"/>
+                    <filter string="Temperament" name="group_temperament" context="{'group_by': 'temperament'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pet_pet" model="ir.actions.act_window">
+        <field name="name">Pets</field>
+        <field name="res_model">pet.pet</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_pet_pet_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register your first Pet
+            </p>
+            <p>
+                Maintain complete pet profiles, allergies, temperament, and owner relationships.
+            </p>
+        </field>
+    </record>
+</odoo>

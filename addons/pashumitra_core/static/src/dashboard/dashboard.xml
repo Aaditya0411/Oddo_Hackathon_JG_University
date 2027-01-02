@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pashumitra_core.Dashboard">
+        <div class="o_pashumitra_dashboard p-3 p-md-4 h-100 overflow-auto">
+            <div class="pm_hero d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 p-4 rounded-3">
+                <div>
+                    <h2 class="mb-1 fw-bold">PashuMitra Clinic Dashboard</h2>
+                    <p class="mb-0 opacity-75" t-if="this.state.data">
+                        Welcome back, <t t-out="this.state.data.user_name"/> — live clinic overview
+                    </p>
+                </div>
+                <button class="btn btn-light btn-sm fw-semibold" t-on-click="this.loadData">
+                    <i class="fa fa-refresh me-1"/> Refresh
+                </button>
+            </div>
+
+            <div t-if="this.state.loading" class="text-center py-5 text-muted">
+                <i class="fa fa-spinner fa-spin fa-2x mb-2"/>
+                <div>Loading live clinic metrics...</div>
+            </div>
+
+            <div t-elif="this.state.error" class="alert alert-danger" role="alert">
+                <t t-out="this.state.error"/>
+            </div>
+
+            <t t-elif="this.state.data">
+                <!-- Core KPI Row -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-lg-3">
+                        <div class="pm_kpi_card card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('res.partner', 'Pet Owners', [['is_pet_owner', '=', true]], 'kanban,list,form')">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Pet Owners</div>
+                                <div class="fs-2 fw-bold text-primary mt-1" t-out="this.state.data.kpis.total_owners"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pm_kpi_card card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pet.pet', 'Registered Pets', [], 'kanban,list,form')">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Registered Pets</div>
+                                <div class="fs-2 fw-bold text-success mt-1" t-out="this.state.data.kpis.total_pets"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pm_kpi_card card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pet.pet', 'Reactive Pets', [['is_reactive', '=', true]], 'list,form')">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Reactive Pets</div>
+                                <div class="fs-2 fw-bold text-warning mt-1" t-out="this.state.data.kpis.reactive_pets"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pm_kpi_card card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pet.document', 'Expiring / Expired Documents', [['expiry_status', 'in', ['expired', 'expiring_soon']]], 'list,form')">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Expiring Docs (30d)</div>
+                                <div class="fs-2 fw-bold text-danger mt-1" t-out="this.state.data.kpis.expiring_docs"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enquiry KPI Row (only visible for Front Desk / Vet / Manager) -->
+                <div t-if="this.state.data.enquiries.visible" class="row g-3 mb-4">
+                    <div class="col-6 col-lg-3">
+                        <div class="pm_kpi_card card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pashumitra.enquiry', 'New Enquiries', [['state', '=', 'new']], 'kanban,list,form')">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">New Enquiries</div>
+                                <div class="fs-2 fw-bold text-info mt-1" t-out="this.state.data.enquiries.new"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pm_kpi_card card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pashumitra.enquiry', 'In Progress Enquiries', [['state', '=', 'contacted']], 'kanban,list,form')">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">In Progress</div>
+                                <div class="fs-2 fw-bold text-warning mt-1" t-out="this.state.data.enquiries.in_progress"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pm_kpi_card card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pashumitra.enquiry', 'Converted Enquiries', [['state', '=', 'converted']], 'list,form')">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Converted</div>
+                                <div class="fs-2 fw-bold text-success mt-1" t-out="this.state.data.enquiries.converted"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pm_kpi_card card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pashumitra.enquiry', 'Cancelled Enquiries', [['state', '=', 'lost']], 'list,form')">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Cancelled</div>
+                                <div class="fs-2 fw-bold text-danger mt-1" t-out="this.state.data.enquiries.cancelled"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Optional Integration Cards Slot (Members 2, 3, 4) -->
+                <div t-if="this.state.data.integration_cards.length" class="row g-3 mb-4">
+                    <t t-foreach="this.state.data.integration_cards" t-as="card" t-key="card.key">
+                        <div class="col-6 col-lg-3">
+                            <div class="pm_kpi_card card h-100 border-0 shadow-sm"
+                                 t-on-click="() => card.action_model and this.openAction(card.action_model, card.label, card.action_domain || [], 'list,form')">
+                                <div class="card-body">
+                                    <div class="text-muted small text-uppercase fw-semibold" t-out="card.label"/>
+                                    <div class="fs-2 fw-bold mt-1" t-out="card.value"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Overview Charts & Breakdown -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-white fw-semibold">Pets by Species</div>
+                            <div class="card-body">
+                                <div t-if="!this.state.data.species_breakdown.length" class="text-muted small">
+                                    No pets registered yet.
+                                </div>
+                                <div t-foreach="this.state.data.species_breakdown" t-as="row" t-key="row.key" class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span t-out="row.label"/>
+                                        <span class="fw-semibold" t-out="row.count"/>
+                                    </div>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar bg-success"
+                                             t-attf-style="width: {{this.percent(row.count, this.state.data.kpis.total_pets)}}%"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div t-if="this.state.data.enquiries.visible" class="col-lg-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-white fw-semibold">Enquiry Status Overview</div>
+                            <div class="card-body">
+                                <t t-set="totalEnq" t-value="this.state.data.enquiries.new + this.state.data.enquiries.in_progress + this.state.data.enquiries.converted + this.state.data.enquiries.cancelled"/>
+                                <div t-foreach="this.state.data.enquiries.status_overview" t-as="row" t-key="row.key" class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span t-out="row.label"/>
+                                        <span class="fw-semibold" t-out="row.count"/>
+                                    </div>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar bg-info"
+                                             t-attf-style="width: {{this.percent(row.count, totalEnq)}}%"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div t-if="this.state.data.enquiries.visible" class="col-lg-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-white fw-semibold">Enquiry Sources</div>
+                            <div class="card-body">
+                                <t t-set="totalSrc" t-value="this.state.data.enquiries.new + this.state.data.enquiries.in_progress + this.state.data.enquiries.converted + this.state.data.enquiries.cancelled"/>
+                                <div t-if="!this.state.data.enquiries.source_overview.length" class="text-muted small">
+                                    No enquiries logged yet.
+                                </div>
+                                <div t-foreach="this.state.data.enquiries.source_overview" t-as="row" t-key="row.key" class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span t-out="row.label"/>
+                                        <span class="fw-semibold" t-out="row.count"/>
+                                    </div>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar bg-primary"
+                                             t-attf-style="width: {{this.percent(row.count, totalSrc)}}%"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Lists -->
+                <div class="row g-4">
+                    <div t-attf-class="col-lg-{{this.state.data.enquiries.visible ? 6 : 12}}">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <span class="fw-semibold">Recently Registered Pets</span>
+                                <button class="btn btn-link btn-sm p-0"
+                                        t-on-click="() => this.openAction('pet.pet', 'Pets', [], 'kanban,list,form')">View All</button>
+                            </div>
+                            <div t-if="!this.state.data.recent_pets.length" class="card-body text-muted small">
+                                No pets registered yet.
+                            </div>
+                            <div t-else="" class="table-responsive">
+                                <table class="table table-hover mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Code</th>
+                                            <th>Pet</th>
+                                            <th>Species</th>
+                                            <th>Owner</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="this.state.data.recent_pets" t-as="pet" t-key="pet.id"
+                                            class="pm_row_click"
+                                            t-on-click="() => this.openRecord('pet.pet', pet.id, pet.name)">
+                                            <td class="text-muted small" t-out="pet.pet_code"/>
+                                            <td class="fw-semibold">
+                                                <t t-out="pet.name"/>
+                                                <span t-if="pet.is_reactive" class="badge text-bg-danger ms-1">Reactive</span>
+                                            </td>
+                                            <td t-out="pet.species"/>
+                                            <td t-out="pet.owner_name"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div t-if="this.state.data.enquiries.visible" class="col-lg-6">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <span class="fw-semibold">Recent Enquiries</span>
+                                <button class="btn btn-link btn-sm p-0"
+                                        t-on-click="() => this.openAction('pashumitra.enquiry', 'Enquiries', [], 'kanban,list,form')">View All</button>
+                            </div>
+                            <div t-if="!this.state.data.enquiries.recent.length" class="card-body text-muted small">
+                                No enquiries logged yet.
+                            </div>
+                            <div t-else="" class="table-responsive">
+                                <table class="table table-hover mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Ref</th>
+                                            <th>Customer</th>
+                                            <th>Type</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="this.state.data.enquiries.recent" t-as="enq" t-key="enq.id"
+                                            class="pm_row_click"
+                                            t-on-click="() => this.openRecord('pashumitra.enquiry', enq.id, enq.name)">
+                                            <td class="text-muted small" t-out="enq.name"/>
+                                            <td class="fw-semibold" t-out="enq.customer_name"/>
+                                            <td t-out="enq.enquiry_type"/>
+                                            <td>
+                                                <span t-attf-class="badge {{this.stateBadgeClass[enq.state] || 'text-bg-secondary'}}"
+                                                      t-out="enq.state_label"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OWL Widget Registry Extension Slot (Members 2, 3, 4) -->
+                <div t-if="this.extraWidgets.length" class="mt-4 row g-3">
+                    <t t-foreach="this.extraWidgets" t-as="Widget" t-key="Widget.name">
+                        <div class="col-12 col-lg-6">
+                            <t t-component="Widget"/>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

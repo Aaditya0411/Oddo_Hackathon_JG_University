@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_pashumitra" model="ir.ui.view">
+        <field name="name">res.partner.form.pashumitra</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_pets"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-paw"
+                        groups="pashumitra_core.group_pashumitra_staff"
+                        invisible="not is_pet_owner and pet_count == 0">
+                    <field name="pet_count" widget="statinfo" string="Pets"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Pet Owner" name="pashumitra_pet_owner"
+                      groups="pashumitra_core.group_pashumitra_staff">
+                    <div class="alert alert-warning" role="alert" invisible="not duplicate_owner_warning">
+                        <field name="duplicate_owner_warning" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group string="Owner Profile">
+                            <field name="is_pet_owner"/>
+                            <field name="owner_registration_date"/>
+                            <field name="emergency_contact_name" placeholder="e.g. Spouse / Family Member"/>
+                            <field name="emergency_contact_phone" widget="phone" placeholder="Emergency Phone"/>
+                            <field name="duplicate_owner_warning" invisible="1"/>
+                        </group>
+                        <group string="Clinic Notes">
+                            <field name="clinic_notes" nolabel="1" placeholder="Internal staff notes (never visible on portal)..."/>
+                        </group>
+                    </group>
+                    <separator string="Registered Pets"/>
+                    <field name="pet_ids" context="{'default_owner_id': id}">
+                        <list>
+                            <field name="pet_code"/>
+                            <field name="name"/>
+                            <field name="species"/>
+                            <field name="breed"/>
+                            <field name="gender"/>
+                            <field name="age_display"/>
+                            <field name="temperament" widget="badge"
+                                   decoration-danger="temperament == 'reactive'"
+                                   decoration-warning="temperament in ('anxious', 'shy')"
+                                   decoration-success="temperament in ('calm', 'friendly')"/>
+                            <field name="microchip_number" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_pashumitra" model="ir.ui.view">
+        <field name="name">res.partner.select.pashumitra</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_vat_set']" position="after">
+                <filter string="Pet Owners" name="filter_pet_owners"
+                        domain="[('is_pet_owner', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_pashumitra_pet_owners" model="ir.actions.act_window">
+        <field name="name">Pet Owners</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_pet_owner', '=', True)]</field>
+        <field name="context">{'default_is_pet_owner': True, 'default_is_company': False}</field>
+        <field name="search_view_id" ref="base.view_res_partner_filter"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register your first Pet Owner
+            </p>
+            <p>
+                Track owner contact details, emergency contacts, and all registered pets in one place.
+            </p>
+        </field>
+    </record>
+</odoo>

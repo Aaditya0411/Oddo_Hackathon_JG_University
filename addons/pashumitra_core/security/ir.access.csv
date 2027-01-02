@@ -1,0 +1,21 @@
+id,name,model_id,group_id/id,operation,domain
+access_pet_pet_portal,pet.pet portal read own,pet.pet,base.group_portal,r,"[('owner_id', '=', user.partner_id.id)]"
+access_pet_pet_caretaker,pet.pet caretaker read,pet.pet,pashumitra_core.group_pashumitra_caretaker,r,
+access_pet_pet_groomer,pet.pet groomer read,pet.pet,pashumitra_core.group_pashumitra_groomer,r,
+access_pet_pet_front_desk,pet.pet front desk cru,pet.pet,pashumitra_core.group_pashumitra_front_desk,cru,
+access_pet_pet_vet,pet.pet vet cru,pet.pet,pashumitra_core.group_pashumitra_vet,cru,
+access_pet_pet_manager,pet.pet manager crud,pet.pet,pashumitra_core.group_pashumitra_manager,crud,
+access_pet_pet_company_rule,pet.pet multi-company restriction,pet.pet,,crud,"[('company_id', 'in', company_ids)]"
+access_pet_document_portal,pet.document portal read own visible,pet.document,base.group_portal,r,"[('owner_id', '=', user.partner_id.id), ('is_portal_visible', '=', True)]"
+access_pet_document_caretaker,pet.document caretaker read,pet.document,pashumitra_core.group_pashumitra_caretaker,r,
+access_pet_document_groomer,pet.document groomer read,pet.document,pashumitra_core.group_pashumitra_groomer,r,
+access_pet_document_front_desk,pet.document front desk cru,pet.document,pashumitra_core.group_pashumitra_front_desk,cru,
+access_pet_document_vet,pet.document vet crud,pet.document,pashumitra_core.group_pashumitra_vet,crud,
+access_pet_document_manager,pet.document manager crud,pet.document,pashumitra_core.group_pashumitra_manager,crud,
+access_pet_document_company_rule,pet.document multi-company restriction,pet.document,,crud,"[('company_id', 'in', company_ids)]"
+access_res_partner_pashumitra_staff,res.partner pashumitra staff read,res.partner,pashumitra_core.group_pashumitra_staff,r,
+access_res_partner_pashumitra_front_desk,res.partner pashumitra front desk cru,res.partner,pashumitra_core.group_pashumitra_front_desk,cru,
+access_pashumitra_enquiry_vet,pashumitra.enquiry vet read,pashumitra.enquiry,pashumitra_core.group_pashumitra_vet,r,
+access_pashumitra_enquiry_front_desk,pashumitra.enquiry front desk cru,pashumitra.enquiry,pashumitra_core.group_pashumitra_front_desk,cru,
+access_pashumitra_enquiry_manager,pashumitra.enquiry manager crud,pashumitra.enquiry,pashumitra_core.group_pashumitra_manager,crud,
+access_pashumitra_enquiry_company_rule,pashumitra.enquiry multi-company restriction,pashumitra.enquiry,,crud,"[('company_id', 'in', company_ids)]"

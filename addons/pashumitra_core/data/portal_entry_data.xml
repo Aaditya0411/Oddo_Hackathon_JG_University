@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="portal_entry_pashumitra_pets" model="portal.entry">
+        <field name="name">My Pets</field>
+        <field name="description">View your pets, profiles, allergies, and clinic details</field>
+        <field name="url">/my/pets</field>
+        <field name="image" type="bytes" file="pashumitra_core/static/src/img/pets.svg"/>
+        <field name="placeholder_count">pet_count</field>
+        <field name="category">client_category</field>
+        <field name="sequence" eval="15"/>
+    </record>
+
+    <record id="portal_entry_pashumitra_documents" model="portal.entry">
+        <field name="name">Pet Documents</field>
+        <field name="description">Access and download shared vaccination and medical documents</field>
+        <field name="url">/my/documents</field>
+        <field name="image" type="bytes" file="pashumitra_core/static/src/img/documents.svg"/>
+        <field name="placeholder_count">pet_document_count</field>
+        <field name="category">client_category</field>
+        <field name="sequence" eval="20"/>
+    </record>
+</odoo>
