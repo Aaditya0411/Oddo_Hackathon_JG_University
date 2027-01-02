@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_form_pashumitra" model="ir.ui.view">
+        <field name="name">product.template.form.pashumitra</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="PashuMitra Pharmacy" name="pashumitra_pharmacy">
+                    <group>
+                        <group string="Classification &amp; GST">
+                            <field name="is_medicine"/>
+                            <field name="pashumitra_service_category"/>
+                            <field name="hsn_sac_code" placeholder="e.g. 3004 / 9983"/>
+                        </group>
+                        <group string="Pharmacy Details" invisible="not is_medicine">
+                            <field name="active_ingredient"/>
+                            <field name="prescription_required"/>
+                            <field name="min_stock_qty"/>
+                            <field name="is_low_stock"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_pashumitra_pharmacy_products" model="ir.actions.act_window">
+        <field name="name">Pharmacy Medicines</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('is_medicine', '=', True)]</field>
+        <field name="context">{'default_is_medicine': True, 'default_is_storable': True, 'default_tracking': 'lot', 'default_pashumitra_service_category': 'pharmacy'}</field>
+    </record>
+</odoo>

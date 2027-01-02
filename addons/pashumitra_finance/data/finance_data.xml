@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Differentiated GST Tax Group & Rates (never one blanket GST rule!) -->
+    <record id="tax_group_pashumitra_gst" model="account.tax.group">
+        <field name="name">PashuMitra GST</field>
+        <field name="country_id" ref="base.in"/>
+    </record>
+
+    <record id="tax_gst_0_vet" model="account.tax">
+        <field name="name">GST 0% (Vet Healthcare Exempt)</field>
+        <field name="type_tax_use">sale</field>
+        <field name="amount_type">percent</field>
+        <field name="amount">0.0</field>
+        <field name="country_id" ref="base.in"/>
+        <field name="tax_group_id" ref="tax_group_pashumitra_gst"/>
+        <field name="description">0% Exempt — Vet Care</field>
+    </record>
+
+    <record id="tax_gst_12_pharmacy" model="account.tax">
+        <field name="name">GST 12% (Veterinary Pharmacy)</field>
+        <field name="type_tax_use">sale</field>
+        <field name="amount_type">percent</field>
+        <field name="amount">12.0</field>
+        <field name="country_id" ref="base.in"/>
+        <field name="tax_group_id" ref="tax_group_pashumitra_gst"/>
+        <field name="description">12% GST — Pharmacy</field>
+    </record>
+
+    <record id="tax_gst_18_services" model="account.tax">
+        <field name="name">GST 18% (Grooming / Boarding / Packages)</field>
+        <field name="type_tax_use">sale</field>
+        <field name="amount_type">percent</field>
+        <field name="amount">18.0</field>
+        <field name="country_id" ref="base.in"/>
+        <field name="tax_group_id" ref="tax_group_pashumitra_gst"/>
+        <field name="description">18% GST — Services</field>
+    </record>
+
+    <!-- Default Wellness Plans -->
+    <record id="plan_annual_puppy" model="pashumitra.wellness.plan">
+        <field name="name">Puppy Care Annual Plan</field>
+        <field name="code">WP-PUPPY</field>
+        <field name="duration_days">365</field>
+        <field name="total_sessions">8</field>
+        <field name="price">5999.0</field>
+        <field name="tax_id" ref="tax_gst_18_services"/>
+        <field name="description">Core vaccinations, 4 checkups, and 2 basic grooming sessions.</field>
+    </record>
+
+    <record id="plan_adult_wellness" model="pashumitra.wellness.plan">
+        <field name="name">Adult Wellness &amp; Grooming Plan</field>
+        <field name="code">WP-ADULT</field>
+        <field name="duration_days">365</field>
+        <field name="total_sessions">6</field>
+        <field name="price">4999.0</field>
+        <field name="tax_id" ref="tax_gst_18_services"/>
+        <field name="description">Annual booster, 3 vet consultations, and 2 grooming sessions.</field>
+    </record>
+</odoo>

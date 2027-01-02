@@ -1,0 +1,19 @@
+.o_pashumitra_fin_dashboard {
+    background-color: #f8fafc;
+
+    .pmf_hero {
+        background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+        color: #ffffff;
+    }
+
+    .pmf_kpi {
+        cursor: pointer;
+        border-radius: 0.75rem;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.1) !important;
+        }
+    }
+}

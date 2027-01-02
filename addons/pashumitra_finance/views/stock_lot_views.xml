@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_production_lot_form_pashumitra" model="ir.ui.view">
+        <field name="name">stock.lot.form.pashumitra</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='inventory_group']" position="inside">
+                <field name="pashumitra_expiry_date"/>
+                <field name="pashumitra_expiry_status" widget="badge"
+                       decoration-danger="pashumitra_expiry_status == 'expired'"
+                       decoration-warning="pashumitra_expiry_status == 'expiring_soon'"
+                       decoration-success="pashumitra_expiry_status == 'valid'"
+                       decoration-muted="pashumitra_expiry_status == 'no_expiry'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_production_lot_list_pashumitra" model="ir.ui.view">
+        <field name="name">stock.lot.list.pashumitra</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_qty']" position="after">
+                <field name="pashumitra_expiry_date" optional="show"/>
+                <field name="pashumitra_expiry_status" widget="badge" optional="show"
+                       decoration-danger="pashumitra_expiry_status == 'expired'"
+                       decoration-warning="pashumitra_expiry_status == 'expiring_soon'"
+                       decoration-success="pashumitra_expiry_status == 'valid'"
+                       decoration-muted="pashumitra_expiry_status == 'no_expiry'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_pashumitra_expiring_lots" model="ir.actions.act_window">
+        <field name="name">Expiring / Expired Batches</field>
+        <field name="res_model">stock.lot</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('pashumitra_expiry_status', 'in', ['expired', 'expiring_soon'])]</field>
+    </record>
+</odoo>

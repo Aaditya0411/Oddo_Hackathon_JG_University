@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pashumitra_finance_root" name="Pharmacy &amp; Finance" parent="pashumitra_core.menu_pashumitra_root" sequence="50" groups="pashumitra_core.group_pashumitra_staff"/>
+    <menuitem id="menu_pm_fin_dashboard" name="Finance Dashboard" parent="menu_pashumitra_finance_root" action="action_pashumitra_finance_dashboard" sequence="5"/>
+    <menuitem id="menu_pm_fin_meds" name="Pharmacy Medicines" parent="menu_pashumitra_finance_root" action="action_pashumitra_pharmacy_products" sequence="10" groups="stock.group_stock_user,pashumitra_core.group_pashumitra_manager"/>
+    <menuitem id="menu_pm_fin_expiring" name="Expiring Batches" parent="menu_pashumitra_finance_root" action="action_pashumitra_expiring_lots" sequence="20" groups="stock.group_stock_user,pashumitra_core.group_pashumitra_manager"/>
+    <menuitem id="menu_pm_fin_invoices" name="Customer Invoices" parent="menu_pashumitra_finance_root" action="action_pashumitra_invoices" sequence="30" groups="account.group_account_invoice,pashumitra_core.group_pashumitra_manager"/>
+    <menuitem id="menu_pm_fin_bills" name="Vendor Bills" parent="menu_pashumitra_finance_root" action="action_pashumitra_vendor_bills" sequence="35" groups="account.group_account_invoice,pashumitra_core.group_pashumitra_manager"/>
+    <menuitem id="menu_pm_fin_wellness" name="Wellness Subscriptions" parent="menu_pashumitra_finance_root" action="action_wellness_subscription" sequence="40"/>
+    <menuitem id="menu_pm_cfg_wellness" name="Wellness Plans" parent="pashumitra_core.menu_pashumitra_config" action="action_wellness_plan" sequence="50"/>
+</odoo>

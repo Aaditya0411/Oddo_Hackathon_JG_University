@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend Core Pet Detail Page via #pet_portal_finance -->
+    <template id="portal_pet_detail_finance" inherit_id="pashumitra_core.portal_pet_detail" name="Pet Finance Portal Section">
+        <xpath expr="//div[@id='pet_portal_finance']" position="replace">
+            <div class="card border-0 shadow-sm mb-4" id="pet_portal_finance">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold">Wellness Plans &amp; Invoices</span>
+                    <div class="d-flex gap-2">
+                        <a href="/my/wellness" class="btn btn-sm btn-outline-primary">Wellness Plans</a>
+                        <a href="/my/invoices?filterby=invoices" class="btn btn-sm btn-outline-secondary">My Invoices</a>
+                    </div>
+                </div>
+                <t t-set="pet_plans" t-value="request.env['pashumitra.wellness.subscription'].search([('pet_id', '=', pet.id), ('owner_id', '=', request.env.user.partner_id.id)], order='start_date desc', limit=5)"/>
+                <div t-if="not pet_plans" class="card-body text-muted small">
+                    No wellness plans linked to this pet yet.
+                </div>
+                <div t-else="" class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr><th>Reference</th><th>Plan</th><th>Expiry</th><th>Sessions Left</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="pet_plans" t-as="sub">
+                                <tr>
+                                    <td class="fw-semibold" t-out="sub.name"/>
+                                    <td t-out="sub.plan_id.name"/>
+                                    <td t-out="sub.expiry_date"/>
+                                    <td><t t-out="sub.remaining_sessions"/> / <t t-out="sub.total_sessions"/></td>
+                                    <td>
+                                        <span t-attf-class="badge #{'text-bg-success' if sub.state == 'active' else 'text-bg-secondary'}"
+                                              t-out="dict(sub._fields['state'].selection).get(sub.state, sub.state)"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- My Wellness Plans List -->
+    <template id="portal_my_wellness" name="My Wellness Plans">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <t t-call="pashumitra_core.portal_pashumitra_nav"/>
+                <h2 class="mb-4">My Wellness Plans</h2>
+                <div t-if="not subscriptions" class="alert alert-light border">
+                    No wellness plans are active under your account yet.
+                </div>
+                <div t-else="" class="card border-0 shadow-sm">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr><th>Ref</th><th>Pet</th><th>Plan</th><th>Expiry</th><th>Remaining</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="subscriptions" t-as="sub">
+                                    <tr>
+                                        <td class="fw-semibold" t-out="sub.name"/>
+                                        <td><a t-attf-href="/my/pets/{{sub.pet_id.id}}" t-out="sub.pet_id.name"/></td>
+                                        <td t-out="sub.plan_id.name"/>
+                                        <td t-out="sub.expiry_date"/>
+                                        <td><t t-out="sub.remaining_sessions"/> / <t t-out="sub.total_sessions"/></td>
+                                        <td>
+                                            <span t-attf-class="badge #{'text-bg-success' if sub.state == 'active' else 'text-bg-secondary'}"
+                                                  t-out="dict(sub._fields['state'].selection).get(sub.state, sub.state)"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
