@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pet_weight_history_list" model="ir.ui.view">
+        <field name="name">pet.weight.history.list</field>
+        <field name="model">pet.weight.history</field>
+        <field name="arch" type="xml">
+            <list string="Weight History" editable="bottom">
+                <field name="recorded_date"/>
+                <field name="pet_id"/>
+                <field name="owner_id"/>
+                <field name="weight_kg"/>
+                <field name="recorded_by_id" widget="many2one_avatar_user"/>
+                <field name="notes"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pet_weight_history" model="ir.actions.act_window">
+        <field name="name">Weight History</field>
+        <field name="res_model">pet.weight.history</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

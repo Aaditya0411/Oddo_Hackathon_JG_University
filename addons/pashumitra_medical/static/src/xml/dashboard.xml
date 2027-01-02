@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pashumitra_medical.Dashboard">
+        <div class="o_pashumitra_med_dashboard p-3 p-md-4 h-100 overflow-auto">
+            <div class="pmm_hero d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 p-4 rounded-3">
+                <div>
+                    <h2 class="mb-1 fw-bold">Medical &amp; Boarding Dashboard</h2>
+                    <p class="mb-0 opacity-75" t-if="this.state.data">
+                        Live clinical, vaccination &amp; boarding operations for <t t-out="this.state.data.user_name"/>
+                    </p>
+                </div>
+                <button class="btn btn-light btn-sm fw-semibold" t-on-click="this.loadData">
+                    <i class="fa fa-refresh me-1"/> Refresh
+                </button>
+            </div>
+
+            <div t-if="this.state.loading" class="text-center py-5 text-muted">
+                <i class="fa fa-spinner fa-spin fa-2x mb-2"/>
+                <div>Loading medical metrics...</div>
+            </div>
+
+            <div t-elif="this.state.error" class="alert alert-danger" role="alert">
+                <t t-out="this.state.error"/>
+            </div>
+
+            <t t-elif="this.state.data">
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-lg-3">
+                        <div class="pmm_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pet.medical.record', 'Medical Records', [])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Medical Records</div>
+                                <div class="fs-2 fw-bold text-primary mt-1" t-out="this.state.data.kpis.medical_records"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pmm_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pet.prescription', 'Issued Prescriptions', [['state', '=', 'issued']])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Issued Rx</div>
+                                <div class="fs-2 fw-bold text-info mt-1" t-out="this.state.data.kpis.issued_rx"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pmm_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pet.vaccination', 'Overdue Vaccines', [['due_status', '=', 'overdue']])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Overdue Vaccines</div>
+                                <div class="fs-2 fw-bold text-danger mt-1" t-out="this.state.data.kpis.overdue_vax"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pmm_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pet.vaccination', 'Due Soon Vaccines', [['due_status', '=', 'due_soon']])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Due Soon (30d)</div>
+                                <div class="fs-2 fw-bold text-warning mt-1" t-out="this.state.data.kpis.due_soon_vax"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-lg-3">
+                        <div class="pmm_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pet.boarding', 'Active Boardings', [['state', '=', 'checked_in']])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Active Boardings</div>
+                                <div class="fs-2 fw-bold text-success mt-1" t-out="this.state.data.kpis.active_boardings"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pmm_kpi card h-100 border-0 shadow-sm"
+                             t-on-click="() => this.openAction('pet.kennel', 'Kennels', [])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Available Kennels</div>
+                                <div class="fs-2 fw-bold text-primary mt-1" t-out="this.state.data.kpis.available_kennels"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pmm_kpi card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Pending Feedings (Today)</div>
+                                <div class="fs-2 fw-bold text-warning mt-1" t-out="this.state.data.kpis.pending_feed"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="pmm_kpi card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Pending Meds (Today)</div>
+                                <div class="fs-2 fw-bold text-danger mt-1" t-out="this.state.data.kpis.pending_meds"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white fw-semibold">Overdue &amp; Due Soon Vaccinations</div>
+                    <div t-if="!this.state.data.due_vaccinations.length" class="card-body text-muted small">
+                        No overdue or upcoming vaccinations within 30 days.
+                    </div>
+                    <div t-else="" class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr><th>Ref</th><th>Pet</th><th>Vaccine</th><th>Next Due</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="this.state.data.due_vaccinations" t-as="v" t-key="v.id"
+                                    class="pmm_row_click"
+                                    t-on-click="() => this.openRecord('pet.vaccination', v.id, v.name)">
+                                    <td class="text-muted small" t-out="v.name"/>
+                                    <td class="fw-semibold" t-out="v.pet_name"/>
+                                    <td t-out="v.vaccine_name"/>
+                                    <td t-out="v.next_due_date"/>
+                                    <td>
+                                        <span t-attf-class="badge {{v.due_status === 'overdue' ? 'text-bg-danger' : 'text-bg-warning'}}"
+                                              t-out="v.due_status === 'overdue' ? 'Overdue' : 'Due Soon'"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

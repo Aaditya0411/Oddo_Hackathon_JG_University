@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pet_pet_form_medical" model="ir.ui.view">
+        <field name="name">pet.pet.form.pashumitra.medical</field>
+        <field name="model">pet.pet</field>
+        <field name="inherit_id" ref="pashumitra_core.view_pet_pet_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_medical_records" type="object" class="oe_stat_button" icon="fa-stethoscope"
+                        groups="pashumitra_core.group_pashumitra_front_desk,pashumitra_core.group_pashumitra_vet,pashumitra_core.group_pashumitra_manager">
+                    <field name="medical_record_count" widget="statinfo" string="Medical"/>
+                </button>
+                <button name="action_view_vaccinations" type="object" class="oe_stat_button" icon="fa-shield">
+                    <field name="vaccination_count" widget="statinfo" string="Vaccines"/>
+                </button>
+                <button name="action_view_prescriptions" type="object" class="oe_stat_button" icon="fa-medkit"
+                        groups="pashumitra_core.group_pashumitra_front_desk,pashumitra_core.group_pashumitra_vet,pashumitra_core.group_pashumitra_manager">
+                    <field name="prescription_count" widget="statinfo" string="Rx"/>
+                </button>
+                <button name="action_view_boarding" type="object" class="oe_stat_button" icon="fa-home"
+                        groups="pashumitra_core.group_pashumitra_caretaker,pashumitra_core.group_pashumitra_front_desk,pashumitra_core.group_pashumitra_vet,pashumitra_core.group_pashumitra_manager">
+                    <field name="boarding_count" widget="statinfo" string="Boarding"/>
+                </button>
+                <button name="action_view_weight_history" type="object" class="oe_stat_button" icon="fa-line-chart">
+                    <field name="weight_history_count" widget="statinfo" string="Weights"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

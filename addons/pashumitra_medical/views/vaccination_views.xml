@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pet_vaccination_list" model="ir.ui.view">
+        <field name="name">pet.vaccination.list</field>
+        <field name="model">pet.vaccination</field>
+        <field name="arch" type="xml">
+            <list string="Vaccinations"
+                  decoration-danger="due_status == 'overdue'"
+                  decoration-warning="due_status == 'due_soon'">
+                <field name="name"/>
+                <field name="pet_id"/>
+                <field name="owner_id"/>
+                <field name="vaccine_name"/>
+                <field name="vaccine_type"/>
+                <field name="vaccination_date"/>
+                <field name="next_due_date"/>
+                <field name="due_status" widget="badge"
+                       decoration-danger="due_status == 'overdue'"
+                       decoration-warning="due_status == 'due_soon'"
+                       decoration-info="due_status == 'upcoming'"
+                       decoration-success="due_status == 'completed'"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pet_vaccination_form" model="ir.ui.view">
+        <field name="name">pet.vaccination.form</field>
+        <field name="model">pet.vaccination</field>
+        <field name="arch" type="xml">
+            <form string="Vaccination">
+                <header>
+                    <button name="action_mark_administered" string="Mark Administered" type="object" class="oe_highlight" invisible="state != 'scheduled'"/>
+                    <button name="action_cancel" string="Cancel" type="object" class="btn-secondary" invisible="state == 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="scheduled,administered"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <div class="text-muted small"><field name="name"/></div>
+                        <h1><field name="vaccine_name" placeholder="e.g. Rabies, DHPPi"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="pet_id"/>
+                            <field name="owner_id"/>
+                            <field name="vaccine_type"/>
+                            <field name="vet_user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="vaccination_date"/>
+                            <field name="next_due_date"/>
+                            <field name="due_status" widget="badge"
+                                   decoration-danger="due_status == 'overdue'"
+                                   decoration-warning="due_status == 'due_soon'"
+                                   decoration-info="due_status == 'upcoming'"
+                                   decoration-success="due_status == 'completed'"/>
+                            <field name="batch_number"/>
+                            <field name="certificate_file" filename="certificate_filename"/>
+                            <field name="certificate_filename" invisible="1"/>
+                            <field name="reminder_sent_at"/>
+                        </group>
+                    </group>
+                    <field name="notes" placeholder="Vaccine notes or reactions observed..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pet_vaccination_search" model="ir.ui.view">
+        <field name="name">pet.vaccination.search</field>
+        <field name="model">pet.vaccination</field>
+        <field name="arch" type="xml">
+            <search string="Search Vaccinations">
+                <field name="vaccine_name"/>
+                <field name="pet_id"/>
+                <field name="owner_id"/>
+                <field name="batch_number"/>
+                <separator/>
+                <filter string="Overdue" name="f_overdue" domain="[('due_status', '=', 'overdue')]"/>
+                <filter string="Due Soon (30d)" name="f_due_soon" domain="[('due_status', '=', 'due_soon')]"/>
+                <filter string="Upcoming" name="f_upcoming" domain="[('due_status', '=', 'upcoming')]"/>
+                <group>
+                    <filter string="Pet" name="g_pet" context="{'group_by': 'pet_id'}"/>
+                    <filter string="Vaccine Type" name="g_type" context="{'group_by': 'vaccine_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pet_vaccination" model="ir.actions.act_window">
+        <field name="name">Vaccinations</field>
+        <field name="res_model">pet.vaccination</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pet_vaccination_search"/>
+    </record>
+</odoo>

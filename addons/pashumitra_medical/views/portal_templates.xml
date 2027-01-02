@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend Core Pet Detail Page via #pet_portal_medical and #pet_portal_boarding -->
+    <template id="portal_pet_detail_medical" inherit_id="pashumitra_core.portal_pet_detail" name="Pet Medical Portal Section">
+        <xpath expr="//div[@id='pet_portal_medical']" position="replace">
+            <div class="card border-0 shadow-sm mb-4" id="pet_portal_medical">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold">Vaccinations &amp; Health Card</span>
+                    <a t-attf-href="/my/pets/{{pet.id}}/health-card" class="btn btn-sm btn-outline-primary">Digital Health Card</a>
+                </div>
+                <t t-set="pet_vax" t-value="request.env['pet.vaccination'].search([('pet_id', '=', pet.id), ('owner_id', '=', request.env.user.partner_id.id), ('state', '!=', 'cancelled')], order='next_due_date asc', limit=5)"/>
+                <div t-if="not pet_vax" class="card-body text-muted small">
+                    No vaccinations recorded for this pet yet.
+                </div>
+                <div t-else="" class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr><th>Vaccine</th><th>Date</th><th>Next Due</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="pet_vax" t-as="v">
+                                <tr>
+                                    <td class="fw-semibold" t-out="v.vaccine_name"/>
+                                    <td t-out="v.vaccination_date"/>
+                                    <td t-out="v.next_due_date or '—'"/>
+                                    <td>
+                                        <span t-if="v.due_status == 'overdue'" class="badge text-bg-danger">Overdue</span>
+                                        <span t-elif="v.due_status == 'due_soon'" class="badge text-bg-warning">Due Soon</span>
+                                        <span t-elif="v.due_status == 'upcoming'" class="badge text-bg-info">Upcoming</span>
+                                        <span t-else="" class="badge text-bg-success">Recorded</span>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@id='pet_portal_boarding']" position="replace">
+            <div class="card border-0 shadow-sm mb-4" id="pet_portal_boarding">
+                <div class="card-header bg-white fw-semibold">Boarding Stays &amp; Photos</div>
+                <t t-set="pet_stays" t-value="request.env['pet.boarding'].search([('pet_id', '=', pet.id), ('owner_id', '=', request.env.user.partner_id.id)], order='check_in_date desc', limit=5)"/>
+                <div t-if="not pet_stays" class="card-body text-muted small">
+                    No boarding stays recorded for this pet yet.
+                </div>
+                <div t-else="" class="card-body">
+                    <div t-foreach="pet_stays" t-as="stay" class="border rounded p-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <strong><t t-out="stay.name"/> (<t t-out="stay.check_in_date"/> → <t t-out="stay.check_out_date"/>)</strong>
+                            <span class="badge text-bg-info" t-out="dict(stay._fields['state'].selection).get(stay.state, stay.state)"/>
+                        </div>
+                        <t t-set="shared_photos" t-value="request.env['pet.boarding.photo'].search([('boarding_id', '=', stay.id), ('owner_id', '=', request.env.user.partner_id.id), ('is_portal_visible', '=', True)], limit=4)"/>
+                        <div t-if="shared_photos" class="d-flex flex-wrap gap-2 mt-2">
+                            <a t-foreach="shared_photos" t-as="ph" t-attf-href="/my/boarding/{{stay.id}}/photo/{{ph.id}}" target="_blank" class="btn btn-sm btn-outline-secondary">
+                                <t t-out="ph.caption"/>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Digital Health Card Portal Page -->
+    <template id="portal_pet_health_card" name="Digital Health Card">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <t t-call="pashumitra_core.portal_pashumitra_nav"/>
+                <div class="mb-3">
+                    <a t-attf-href="/my/pets/{{pet.id}}" class="text-decoration-none">&amp;larr; Back to <t t-out="pet.name"/></a>
+                </div>
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">Digital Health Card — <t t-out="pet.name"/> (<t t-out="pet.pet_code"/>)</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-2 mb-4">
+                            <div class="col-md-4"><strong>Species:</strong> <t t-out="species_label"/></div>
+                            <div class="col-md-4"><strong>Breed:</strong> <t t-out="pet.breed or '—'"/></div>
+                            <div class="col-md-4"><strong>Weight:</strong> <t t-out="pet.weight"/> kg</div>
+                            <div class="col-md-4"><strong>Microchip:</strong> <t t-out="pet.microchip_number or '—'"/></div>
+                            <div class="col-md-8"><strong>Allergies:</strong> <t t-out="pet.allergies or 'None recorded'"/></div>
+                        </div>
+                        <h5>Vaccination Record</h5>
+                        <div t-if="not vaccinations" class="text-muted small mb-4">No vaccinations recorded.</div>
+                        <table t-else="" class="table table-sm table-bordered mb-4">
+                            <thead class="table-light"><tr><th>Vaccine</th><th>Date</th><th>Next Due</th><th>Batch</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="vaccinations" t-as="v">
+                                    <td t-out="v.vaccine_name"/>
+                                    <td t-out="v.vaccination_date"/>
+                                    <td t-out="v.next_due_date or '—'"/>
+                                    <td t-out="v.batch_number or '—'"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h5>Recent Weight Log</h5>
+                        <div t-if="not weights" class="text-muted small">No weight entries logged.</div>
+                        <table t-else="" class="table table-sm table-bordered mb-0">
+                            <thead class="table-light"><tr><th>Date</th><th>Weight (kg)</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="weights" t-as="w">
+                                    <td t-out="w.recorded_date"/>
+                                    <td t-out="w.weight_kg"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

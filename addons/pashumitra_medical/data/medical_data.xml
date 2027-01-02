@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="kennel_small_1" model="pet.kennel">
+        <field name="name">Small Dog Kennel 1</field>
+        <field name="code">KS-01</field>
+        <field name="kennel_type">small</field>
+    </record>
+    <record id="kennel_medium_1" model="pet.kennel">
+        <field name="name">Medium Dog Kennel 1</field>
+        <field name="code">KM-01</field>
+        <field name="kennel_type">medium</field>
+    </record>
+    <record id="kennel_large_1" model="pet.kennel">
+        <field name="name">Large Dog Kennel 1</field>
+        <field name="code">KL-01</field>
+        <field name="kennel_type">large</field>
+    </record>
+    <record id="kennel_cat_1" model="pet.kennel">
+        <field name="name">Cat Suite 1</field>
+        <field name="code">CS-01</field>
+        <field name="kennel_type">cat_suite</field>
+    </record>
+    <record id="kennel_iso_1" model="pet.kennel">
+        <field name="name">Isolation Suite 1</field>
+        <field name="code">ISO-01</field>
+        <field name="kennel_type">isolation</field>
+    </record>
+</odoo>

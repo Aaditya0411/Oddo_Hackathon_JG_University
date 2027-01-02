@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_pet_health_card" model="ir.actions.report">
+        <field name="name">Digital Health Card</field>
+        <field name="model">pet.pet</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">pashumitra_medical.report_pet_health_card</field>
+        <field name="print_report_name">'Health Card - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="pashumitra_core.model_pet_pet"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_pet_health_card">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="pet">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 style="color: #0f766e;">PashuMitra Digital Health Card</h2>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Pet:</strong> <t t-out="pet.name"/> (<t t-out="pet.pet_code"/>)<br/>
+                                <strong>Species / Breed:</strong> <t t-out="pet.species"/> <span t-if="pet.breed">/ <t t-out="pet.breed"/></span><br/>
+                                <strong>Age:</strong> <t t-out="pet.age_display or '—'"/> | <strong>Weight:</strong> <t t-out="pet.weight"/> kg
+                            </div>
+                            <div class="col-6">
+                                <strong>Owner:</strong> <t t-out="pet.owner_id.name"/><br/>
+                                <strong>Microchip:</strong> <t t-out="pet.microchip_number or '—'"/><br/>
+                                <strong>Allergies:</strong> <t t-out="pet.allergies or 'None recorded'"/>
+                            </div>
+                        </div>
+                        <h4>Vaccination History</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr><th>Vaccine</th><th>Date</th><th>Next Due</th><th>Batch</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="pet.vaccination_ids.filtered(lambda v: v.state != 'cancelled')" t-as="v">
+                                    <td><t t-out="v.vaccine_name"/></td>
+                                    <td><t t-out="v.vaccination_date"/></td>
+                                    <td><t t-out="v.next_due_date or '—'"/></td>
+                                    <td><t t-out="v.batch_number or '—'"/></td>
+                                    <td><t t-out="v.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
