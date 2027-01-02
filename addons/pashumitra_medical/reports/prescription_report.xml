@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_pet_prescription" model="ir.actions.report">
+        <field name="name">Prescription</field>
+        <field name="model">pet.prescription</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">pashumitra_medical.report_pet_prescription</field>
+        <field name="print_report_name">'Prescription - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_pet_prescription"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_pet_prescription">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 style="color: #0f766e;">PashuMitra Veterinary Prescription</h2>
+                        <p><strong>Reference:</strong> <t t-out="o.name"/> | <strong>Date:</strong> <t t-out="o.prescribed_date"/></p>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Pet:</strong> <t t-out="o.pet_id.name"/> (<t t-out="o.pet_id.pet_code"/>)<br/>
+                                <strong>Species:</strong> <t t-out="o.pet_id.species"/> <span t-if="o.pet_id.breed">(<t t-out="o.pet_id.breed"/>)</span>
+                            </div>
+                            <div class="col-6">
+                                <strong>Owner:</strong> <t t-out="o.owner_id.name"/><br/>
+                                <strong>Veterinarian:</strong> <t t-out="o.vet_user_id.name"/>
+                            </div>
+                        </div>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Medicine</th>
+                                    <th>Dosage</th>
+                                    <th>Frequency</th>
+                                    <th>Duration</th>
+                                    <th>Route</th>
+                                    <th>Instructions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td><t t-out="line.medicine_name"/></td>
+                                    <td><t t-out="line.dosage"/></td>
+                                    <td><t t-out="line.frequency"/></td>
+                                    <td><t t-out="line.duration"/></td>
+                                    <td><t t-out="line.route"/></td>
+                                    <td><t t-out="line.instructions or '—'"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="o.notes"><strong>Owner Instructions:</strong> <t t-out="o.notes"/></p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

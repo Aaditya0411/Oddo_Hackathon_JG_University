@@ -1,0 +1,23 @@
+.o_pashumitra_med_dashboard {
+    background-color: #f8fafc;
+
+    .pmm_hero {
+        background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+        color: #ffffff;
+    }
+
+    .pmm_kpi {
+        cursor: pointer;
+        border-radius: 0.75rem;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.1) !important;
+        }
+    }
+
+    .pmm_row_click {
+        cursor: pointer;
+    }
+}

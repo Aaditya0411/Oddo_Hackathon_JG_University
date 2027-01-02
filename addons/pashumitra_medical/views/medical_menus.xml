@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pashumitra_medical_root" name="Medical &amp; Boarding" parent="pashumitra_core.menu_pashumitra_root" sequence="40" groups="pashumitra_core.group_pashumitra_staff"/>
+    <menuitem id="menu_pm_med_dashboard" name="Medical Dashboard" parent="menu_pashumitra_medical_root" action="action_pashumitra_medical_dashboard" sequence="5"/>
+    <menuitem id="menu_pm_med_records" name="Medical Records" parent="menu_pashumitra_medical_root" action="action_pet_medical_record" sequence="10" groups="pashumitra_core.group_pashumitra_front_desk,pashumitra_core.group_pashumitra_vet,pashumitra_core.group_pashumitra_manager"/>
+    <menuitem id="menu_pm_rx" name="Prescriptions" parent="menu_pashumitra_medical_root" action="action_pet_prescription" sequence="20" groups="pashumitra_core.group_pashumitra_front_desk,pashumitra_core.group_pashumitra_vet,pashumitra_core.group_pashumitra_manager"/>
+    <menuitem id="menu_pm_vax" name="Vaccinations" parent="menu_pashumitra_medical_root" action="action_pet_vaccination" sequence="30"/>
+    <menuitem id="menu_pm_weight" name="Weight History" parent="menu_pashumitra_medical_root" action="action_pet_weight_history" sequence="40"/>
+    <menuitem id="menu_pm_boarding" name="Boarding Stays" parent="menu_pashumitra_medical_root" action="action_pet_boarding" sequence="50" groups="pashumitra_core.group_pashumitra_caretaker,pashumitra_core.group_pashumitra_front_desk,pashumitra_core.group_pashumitra_vet,pashumitra_core.group_pashumitra_manager"/>
+    <menuitem id="menu_pm_cfg_kennels" name="Kennels &amp; Suites" parent="pashumitra_core.menu_pashumitra_config" action="action_pet_kennel" sequence="40"/>
+</odoo>

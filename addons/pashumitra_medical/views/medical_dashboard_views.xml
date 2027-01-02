@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_pashumitra_medical_dashboard" model="ir.actions.client">
+        <field name="name">Medical &amp; Boarding Dashboard</field>
+        <field name="tag">pashumitra_medical.dashboard</field>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_vaccination_reminder" model="mail.template">
+        <field name="name">PashuMitra: Vaccination Reminder</field>
+        <field name="model_id" ref="model_pet_vaccination"/>
+        <field name="subject">Vaccination Reminder: {{ object.pet_id.name }} — {{ object.vaccine_name }}</field>
+        <field name="email_to">{{ object.owner_id.email }}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; color: #1f2937; line-height: 1.6;">
+                <h2 style="color: #1d4ed8;">PashuMitra Vaccination Reminder</h2>
+                <p>Dear <t t-out="object.owner_id.name"/>,</p>
+                <p><strong><t t-out="object.pet_id.name"/></strong> is due for vaccination <strong><t t-out="object.vaccine_name"/></strong> on <strong><t t-out="object.next_due_date"/></strong>.</p>
+                <p>Please contact PashuMitra front desk to schedule your visit.</p>
+                <p>Warm regards,<br/><strong>PashuMitra Veterinary Clinic</strong></p>
+            </div>
+        </field>
+    </record>
+</odoo>

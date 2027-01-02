@@ -1,0 +1,54 @@
+id,name,model_id,group_id/id,operation,domain
+access_med_record_fd,pet.medical.record front desk read,pet.medical.record,pashumitra_core.group_pashumitra_front_desk,r,
+access_med_record_vet,pet.medical.record vet crud,pet.medical.record,pashumitra_core.group_pashumitra_vet,crud,
+access_med_record_mgr,pet.medical.record manager crud,pet.medical.record,pashumitra_core.group_pashumitra_manager,crud,
+access_med_record_comp,pet.medical.record company,pet.medical.record,,crud,"[('company_id', 'in', company_ids)]"
+access_rx_portal,pet.prescription portal read own,pet.prescription,base.group_portal,r,"[('owner_id', '=', user.partner_id.id), ('state', '=', 'issued')]"
+access_rx_fd,pet.prescription front desk read,pet.prescription,pashumitra_core.group_pashumitra_front_desk,r,
+access_rx_vet,pet.prescription vet crud,pet.prescription,pashumitra_core.group_pashumitra_vet,crud,
+access_rx_mgr,pet.prescription manager crud,pet.prescription,pashumitra_core.group_pashumitra_manager,crud,
+access_rx_comp,pet.prescription company,pet.prescription,,crud,"[('company_id', 'in', company_ids)]"
+access_rx_line_portal,pet.prescription.line portal read own,pet.prescription.line,base.group_portal,r,"[('owner_id', '=', user.partner_id.id), ('prescription_id.state', '=', 'issued')]"
+access_rx_line_fd,pet.prescription.line front desk read,pet.prescription.line,pashumitra_core.group_pashumitra_front_desk,r,
+access_rx_line_vet,pet.prescription.line vet crud,pet.prescription.line,pashumitra_core.group_pashumitra_vet,crud,
+access_rx_line_mgr,pet.prescription.line manager crud,pet.prescription.line,pashumitra_core.group_pashumitra_manager,crud,
+access_rx_line_comp,pet.prescription.line company,pet.prescription.line,,crud,"[('company_id', 'in', company_ids)]"
+access_vax_portal,pet.vaccination portal read own,pet.vaccination,base.group_portal,r,"[('owner_id', '=', user.partner_id.id), ('state', '!=', 'cancelled')]"
+access_vax_staff,pet.vaccination staff read,pet.vaccination,pashumitra_core.group_pashumitra_staff,r,
+access_vax_fd,pet.vaccination front desk cru,pet.vaccination,pashumitra_core.group_pashumitra_front_desk,cru,
+access_vax_vet,pet.vaccination vet crud,pet.vaccination,pashumitra_core.group_pashumitra_vet,crud,
+access_vax_mgr,pet.vaccination manager crud,pet.vaccination,pashumitra_core.group_pashumitra_manager,crud,
+access_vax_comp,pet.vaccination company,pet.vaccination,,crud,"[('company_id', 'in', company_ids)]"
+access_weight_portal,pet.weight.history portal read own,pet.weight.history,base.group_portal,r,"[('owner_id', '=', user.partner_id.id)]"
+access_weight_staff,pet.weight.history staff read,pet.weight.history,pashumitra_core.group_pashumitra_staff,r,
+access_weight_care,pet.weight.history caretaker cru,pet.weight.history,pashumitra_core.group_pashumitra_caretaker,cru,
+access_weight_fd,pet.weight.history front desk cru,pet.weight.history,pashumitra_core.group_pashumitra_front_desk,cru,
+access_weight_vet,pet.weight.history vet crud,pet.weight.history,pashumitra_core.group_pashumitra_vet,crud,
+access_weight_mgr,pet.weight.history manager crud,pet.weight.history,pashumitra_core.group_pashumitra_manager,crud,
+access_weight_comp,pet.weight.history company,pet.weight.history,,crud,"[('company_id', 'in', company_ids)]"
+access_kennel_staff,pet.kennel staff read,pet.kennel,pashumitra_core.group_pashumitra_staff,r,
+access_kennel_fd,pet.kennel front desk cru,pet.kennel,pashumitra_core.group_pashumitra_front_desk,cru,
+access_kennel_mgr,pet.kennel manager crud,pet.kennel,pashumitra_core.group_pashumitra_manager,crud,
+access_kennel_comp,pet.kennel company,pet.kennel,,crud,"[('company_id', 'in', company_ids)]"
+access_boarding_portal,pet.boarding portal read own,pet.boarding,base.group_portal,r,"[('owner_id', '=', user.partner_id.id)]"
+access_boarding_care,pet.boarding caretaker cru,pet.boarding,pashumitra_core.group_pashumitra_caretaker,cru,
+access_boarding_fd,pet.boarding front desk cru,pet.boarding,pashumitra_core.group_pashumitra_front_desk,cru,
+access_boarding_vet,pet.boarding vet cru,pet.boarding,pashumitra_core.group_pashumitra_vet,cru,
+access_boarding_mgr,pet.boarding manager crud,pet.boarding,pashumitra_core.group_pashumitra_manager,crud,
+access_boarding_comp,pet.boarding company,pet.boarding,,crud,"[('company_id', 'in', company_ids)]"
+access_feed_care,pet.boarding.feeding caretaker cru,pet.boarding.feeding,pashumitra_core.group_pashumitra_caretaker,cru,
+access_feed_fd,pet.boarding.feeding front desk cru,pet.boarding.feeding,pashumitra_core.group_pashumitra_front_desk,cru,
+access_feed_vet,pet.boarding.feeding vet crud,pet.boarding.feeding,pashumitra_core.group_pashumitra_vet,crud,
+access_feed_mgr,pet.boarding.feeding manager crud,pet.boarding.feeding,pashumitra_core.group_pashumitra_manager,crud,
+access_feed_comp,pet.boarding.feeding company,pet.boarding.feeding,,crud,"[('company_id', 'in', company_ids)]"
+access_med_chk_care,pet.boarding.medication caretaker cru,pet.boarding.medication,pashumitra_core.group_pashumitra_caretaker,cru,
+access_med_chk_fd,pet.boarding.medication front desk r,pet.boarding.medication,pashumitra_core.group_pashumitra_front_desk,r,
+access_med_chk_vet,pet.boarding.medication vet crud,pet.boarding.medication,pashumitra_core.group_pashumitra_vet,crud,
+access_med_chk_mgr,pet.boarding.medication manager crud,pet.boarding.medication,pashumitra_core.group_pashumitra_manager,crud,
+access_med_chk_comp,pet.boarding.medication company,pet.boarding.medication,,crud,"[('company_id', 'in', company_ids)]"
+access_brd_photo_portal,pet.boarding.photo portal read own visible,pet.boarding.photo,base.group_portal,r,"[('owner_id', '=', user.partner_id.id), ('is_portal_visible', '=', True)]"
+access_brd_photo_care,pet.boarding.photo caretaker cru,pet.boarding.photo,pashumitra_core.group_pashumitra_caretaker,cru,
+access_brd_photo_fd,pet.boarding.photo front desk cru,pet.boarding.photo,pashumitra_core.group_pashumitra_front_desk,cru,
+access_brd_photo_vet,pet.boarding.photo vet crud,pet.boarding.photo,pashumitra_core.group_pashumitra_vet,crud,
+access_brd_photo_mgr,pet.boarding.photo manager crud,pet.boarding.photo,pashumitra_core.group_pashumitra_manager,crud,
+access_brd_photo_comp,pet.boarding.photo company,pet.boarding.photo,,crud,"[('company_id', 'in', company_ids)]"
